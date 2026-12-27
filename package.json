@@ -10,7 +10,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check --minimumSeverity warning",
-    "format": "prettier --write src"
+    "format": "prettier --write src",
+    "drawings": "node tools/drawings/make.mjs",
+    "photos": "node tools/photos.mjs"
   },
   "dependencies": {
     "astro": "^7.5.3"

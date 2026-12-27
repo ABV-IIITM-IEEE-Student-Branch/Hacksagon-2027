@@ -4,6 +4,7 @@ import Screen from '../components/Screen.astro';
 import Lines from '../components/Lines.astro';
 import NextPage from '../components/NextPage.astro';
 import { partners } from '../content/partners';
+import { logoFile } from '../content/sponsors';
 ---
 
 <Page
@@ -25,7 +26,7 @@ import { partners } from '../content/partners';
     {partners.map(({ name, text, logo }) => (
       <article class="mate">
         <div class="paper">
-          <img src={`/assets/logos/${logo.file}.webp`} width={logo.width} height={logo.height} alt="" />
+          <img src={logoFile(logo)} width={logo.width} height={logo.height} alt="" />
         </div>
         <div>
           <h2 class="big" data-p>

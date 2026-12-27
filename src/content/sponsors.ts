@@ -1,5 +1,6 @@
 /** A logo in public/assets/logos. Keep its own colours and proportions; width and height are its size on the page. */
 export interface Logo {
+  /** The file's name. Without an ending it is a .webp; otherwise write it out: 'acme.svg'. */
   file: string;
   name: string;
   href?: string;
@@ -8,6 +9,9 @@ export interface Logo {
   /** Write the name under it, for logos that are only a sign. */
   caption?: boolean;
 }
+
+/** Where the browser finds a logo. */
+export const logoFile = ({ file }: Logo) => `/assets/logos/${file.includes('.') ? file : file + '.webp'}`;
 
 export const tiers = [
   {
