@@ -17,22 +17,28 @@ const wordart = new Image();
 const P1 = new Path2D('M0 0H.5V.118H0ZM0 .228H.5V.342H0ZM.02 .5H.205L.52 1H.33L.02 .57Z');
 const P2 = new Path2D('M.04 .059H.16C.32 .059 .385 .15 .385 .285C.385 .43 .31 .535 .15 .535H.02');
 
-/** Two pens to letter with. In some browsers it is far quicker when the graphics chip letters, in others when the processor does, so the first lines try both. */
-const pens = [false, true].map((slow) => {
+interface Pen {
+  paper: HTMLCanvasElement;
+  g: CanvasRenderingContext2D;
+}
+/** Two pens to letter with: the graphics chip, which is often far quicker, and the processor, whose letters are exactly as bold as the browser's own. */
+const pens = [false, true].map((slow): Pen => {
   const paper = document.createElement('canvas');
-  return {
-    paper,
-    g: paper.getContext('2d', { willReadFrequently: slow, alpha: false })!,
-    lines: 0,
-    ms: 0,
-    area: 1,
-  };
+  return { paper, g: paper.getContext('2d', { willReadFrequently: slow, alpha: false })! };
 });
-/** The first line of each pen does not count, because the browser gets it ready then. */
-const TRIES = 4;
-const pick = () =>
-  pens.find((p) => p.lines < TRIES) ||
-  (pens[0].ms / pens[0].area <= pens[1].ms / pens[1].area ? pens[0] : pens[1]);
+/** One pen letters everything, because the chip makes letters bolder on ordinary screens. */
+let pen: Pen | null = null;
+/** The quicker pen, tried out on one line. */
+const choose = (t: Word, digit: number) => {
+  const [chip, processor] = pens.map((p) => {
+    paint(p, t, digit); // the browser gets the pen ready, which does not count
+    const from = performance.now();
+    paint(p, t, digit);
+    paint(p, t, digit);
+    return performance.now() - from;
+  });
+  return pens[chip <= processor ? 0 : 1];
+};
 
 /** A line of text and everything the canvas needs to letter it. */
 export type Word = Record<string, any>;
@@ -250,15 +256,20 @@ export function tend(v: number) {
   }
 }
 
-/** Letters one line, or one digit of a counting figure, and puts it on the picture of its screen. Red: the letters. Green: the gap cut round them. Blue: their outline. */
-export function draw(t) {
-  const from = performance.now(),
-    pen = pick(),
-    { g, paper } = pen,
-    q = dpr,
+/** Letters one line, or one digit of a counting figure. */
+export function draw(t: Word) {
+  const digit = --t.left;
+  // on sharp screens, as on phones, nobody can tell the two apart, so there the quicker one may do it
+  if (!pen && !t.mark) pen = devicePixelRatio < 2 ? pens[1] : choose(t, digit);
+  paint(pen || pens[0], t, digit);
+  t.done = !t.left;
+}
+
+/** Paints a line and puts it on the picture of its screen. Red: the letters. Green: the gap cut round them. Blue: their outline. */
+function paint({ g, paper }: Pen, t: Word, digit: number) {
+  const q = dpr,
     pad = t.pad,
     fs = t.fs,
-    digit = --t.left,
     width = t.digits ? t.cell : t.pw;
   paper.width = width;
   paper.height = t.ph;
@@ -357,11 +368,6 @@ export function draw(t) {
   }
   gl.bindTexture(gl.TEXTURE_2D, t.page.tex);
   gl.texSubImage2D(gl.TEXTURE_2D, 0, t.ax + digit * width, t.ay, gl.RGB, gl.UNSIGNED_BYTE, paper);
-  t.done = !t.left;
-  if (pen.lines++ && pen.lines <= TRIES) {
-    pen.ms += performance.now() - from;
-    pen.area += width * t.ph;
-  }
 }
 
 /** Paints the lines of the screen you are on, then the others while there is time. */
@@ -375,7 +381,7 @@ export const letter = async (ms: number) => {
   queue.sort((a, b) => far(a) - far(b));
   while (queue.length && (far(queue[0]) < 1 || performance.now() < until)) {
     await breath();
-    draw(queue.shift());
+    draw(queue.shift()!);
   }
 };
 
