@@ -189,7 +189,7 @@
     margin-top: 0.7em;
   }
   .strips {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 58px 40px;
     margin-left: 8px;
     margin-right: 8px;
@@ -528,7 +528,7 @@
 }
 @media (max-aspect-ratio: 3/4) {
   .tiers {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 56px 40px;
     margin: 0 8px;
   }
@@ -710,4 +710,39 @@ a:hover .l.big,
   font-family: Montserrat, Arial, sans-serif;
   font-weight: 700;
   font-size: 0.8em;
+}
+/* phones: the sponsors' papers hang one under the other, because their words are long */
+@media (max-width: 480px) {
+  .tiers {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0 7px;
+  }
+  .tier {
+    padding: 34px 20px 38px;
+  }
+}
+/* narrow phones: thinner margins, then one column here too */
+@media (max-width: 400px) {
+  .strips {
+    column-gap: 26px;
+    margin-left: 6px;
+    margin-right: 6px;
+  }
+  .strip,
+  .strip:nth-child(3n + 2) {
+    padding-left: 9px;
+    padding-right: 9px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 349px) {
+  .strips {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .strip,
+  .strip:nth-child(3n + 2) {
+    padding-left: 17px;
+    padding-right: 17px;
+    font-size: 15px;
+  }
 }

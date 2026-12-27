@@ -9,14 +9,17 @@ interface Props {
   ground: 'ink' | 'red' | 'paper';
   sun: 'ink' | 'red' | 'paper';
   label?: string;
+  /** The label is the page's own title, on a page that has nothing else. */
+  heading?: boolean;
 }
-const { href, name, ground, sun, label = 'Next' } = Astro.props;
+const { href, name, ground, sun, label = 'Next', heading } = Astro.props;
+const Label = heading ? 'h1' : 'span';
 const number = { ink: 0, red: 1, paper: 2 };
 ---
 
 <Screen name="next" ground={ground} height={1.8} data-g={number[ground]} data-n={number[sun]}>
   <a class="at sun next" href={href}>
-    <span class="say l t">{label}</span>
+    <Label class="say l t">{label}</Label>
     <span class="big l t">{name}</span>
   </a>
 </Screen>
