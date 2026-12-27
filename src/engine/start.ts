@@ -115,7 +115,7 @@ export function start() {
           now.scroll = v * vh;
           for (const p of papers) p.o = p.el.classList.contains('off') ? 0 : 1;
           tend(v);
-          while (queue.length) draw(queue.shift());
+          while (queue.length) draw(queue.shift()!);
           scrollTo(0, v * vh);
           now.clock = t;
           now.live = 1;
