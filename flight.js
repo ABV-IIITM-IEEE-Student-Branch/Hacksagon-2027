@@ -14,7 +14,8 @@
    b, w  1 = count v and at from the last screen of a tall section, 1 = the point is a true position in space
 
    suns  each sun swells until it is the next page.  way: where it travels.  ball: [starts to settle, settled].  swell: [starts, fills the screen] */
-window.FLIGHT = (() => {
+window.FLIGHT = window.FLIGHT || { L0: 4030, SCREENS: {} };
+(() => {
   const K = 0, R = 1, W = 2;
   const ring = (from, to, step, z0, z1, o) => { const l = []; for (let a = from; a <= to + .01; a += step) { const q = (a - from) / (to - from), r = a * Math.PI / 180; l.push([720 + 325 * Math.cos(r), 500 + 325 * Math.sin(r), z0 + (z1 - z0) * q, { c: 1, at: 0, n: 1, m: .8, a: .3, ...o }]); } return l; };
   const closed = ring(-88, 278, 18.3, -40, 40); closed[closed.length - 1][3].v = .72;
@@ -102,5 +103,5 @@ window.FLIGHT = (() => {
       [716, 202, 110, { b: 1, at: 0, v: .2, m: .76, look: [-1, .04, .1], n: -1, S: [846, 202, 130], N: [397, 512, 90] }], [690, 188, 105, { b: 1, at: 0, v: .6, m: .76, look: [-1, .04, .1], n: -1, S: [824, 188, 125], N: [376, 500, 90] }]],
       suns: [{ ground: R, sun: W, z: -2500, ball: [-.4, .1], way: [[-.3, 1010, 380, 230], [.45, 1010, 360, 220], [1.1, 650, 214, 132]], N: { way: [[-.3, 740, 400, 230], [.4, 740, 440, 220], [1.05, 237, 512, 145]] }, S: { way: [[-.3, 1060, 380, 210], [.45, 1060, 360, 200], [1.1, 880, 215, 150]] } }] }
   ];
-  return { SECTIONS, L0: 4030 };
+  for (const s of SECTIONS) window.FLIGHT.SCREENS[s.id] = s;
 })();
