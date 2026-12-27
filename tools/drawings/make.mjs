@@ -1,10 +1,10 @@
-/* npm run drawings: draws every character and writes public/assets/ink.webp and src/engine/draw/sheet.ts */
+/* npm run drawings: draws every character and writes public/assets/ink.webp, src/engine/draw/sheet.ts and the catalogue in docs/pictures */
 import { readFileSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { openBrowser, savePicture } from '../browser.mjs';
 
 const here = (file) => fileURLToPath(new URL(file, import.meta.url));
-const code = ['pen.js', 'animals.js', 'people.js', 'castle.js', 'rewards.js', 'sheet.js']
+const code = ['pen.js', 'animals.js', 'people.js', 'castle.js', 'rewards.js', 'sheet.js', 'catalogue.js']
   .map((file) => readFileSync(here(file), 'utf8'))
   .join('\n');
 const pictures = Object.fromEntries(
@@ -15,7 +15,7 @@ const pictures = Object.fromEntries(
 );
 
 const browser = await openBrowser();
-const { sheet, places, left, full } = await browser.run(`(async () => {
+const { sheet, places, left, full, catalogue } = await browser.run(`(async () => {
   ${code}
   const pictures = {};
   for (const [name, address] of Object.entries(${JSON.stringify(pictures)})) {
@@ -23,7 +23,8 @@ const { sheet, places, left, full } = await browser.run(`(async () => {
     pictures[name].src = address;
     await pictures[name].decode();
   }
-  return makeSheet(pictures);
+  const made = await makeSheet(pictures);
+  return { ...made, catalogue: await makeCatalogue(made.sheet, made.places) };
 })()`);
 await browser.close();
 
@@ -34,6 +35,7 @@ if (left.length) {
   process.exit(1);
 }
 savePicture(here('../../public/assets/ink.webp'), sheet);
+savePicture(here('../../docs/pictures/drawings.webp'), catalogue);
 writeFileSync(
   here('../../src/engine/draw/sheet.ts'),
   `/** Where each drawing is on public/assets/ink.webp: x, y, width, height on the sheet; left, top of that cut in the drawing; width, height of the whole drawing; scale. Written by \`npm run drawings\`. */
