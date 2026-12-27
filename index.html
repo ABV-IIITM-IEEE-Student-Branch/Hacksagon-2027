@@ -48,7 +48,7 @@ header a{padding:8px 0}
 .ask{left:8vw;top:35%}.ask button{display:block;padding:.1em 0}.ask .big{font-size:min(calc(var(--s)*.066),9.4vw);line-height:1.02}
 .ans{position:absolute;left:54vw;top:39%;font-weight:700;font-size:clamp(16px,1.75vw,28px);line-height:1.36;visibility:hidden}.ans.on{visibility:visible}
 .sun{left:50%;top:calc(50% + min(calc(var(--s)*.0555),5.97vw));width:min(59.5vh,64vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-content:center}.sun .l{margin:0 auto}
-.bye{left:8vw;top:43%;font-size:min(calc(var(--s)*.155),11.4vw)}.who{left:8vw;top:60.5%;display:grid;grid-template-columns:auto auto;gap:14px 3.4vw;font-size:clamp(14px,1.15vw,17px)}.who b{font-weight:700}
+.bye{left:8vw;top:43%;font-size:min(calc(var(--s)*.155),11.4vw)}.who{left:8vw;top:61%;font-weight:700;font-size:clamp(15px,1.75vw,28px);line-height:1.45}
 .live .t{color:transparent}.live .mark{background:none}
 a:focus-visible,button:focus-visible,li:focus-visible{outline:3px solid #fff;outline-offset:6px;box-shadow:0 0 0 12px #0D0D0D}
 #open{position:fixed;z-index:4;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;background:#B0121B;border:3px solid #fff;box-shadow:0 0 0 2px #0D0D0D;transition:transform .25s}#open:hover{transform:scale(1.12)}
@@ -60,8 +60,8 @@ dialog{border:0;width:100vw;height:100vh;max-width:none;max-height:none;backgrou
 #map li a:hover::before,#map li a[aria-current]::before{background:#B0121B;border-color:#B0121B;transform:scale(1.5)}
 .shut{position:fixed;right:8vw;top:26px;font-weight:700;font-size:15px;padding:8px 0;z-index:2}
 .flat #gl{display:none}.flat section{background:#0D0D0D;color:#fff}.flat section.r{background:#B0121B}.flat section.w{background:#fff;color:#0D0D0D}.flat .names,.flat .caps{display:none}.flat .ans{position:static;visibility:visible}.flat .faq .in{height:auto;min-height:var(--s);position:static;padding:22vh 8vw}.flat .faq{height:auto}.flat .faq .ask{position:static}
-@media (max-aspect-ratio:1/1){.mj{font-size:10vw!important}.bye{font-size:10vw}.who{grid-template-columns:auto;gap:7px;top:59%;font-size:13px}.num{font-size:min(calc(var(--s)*.46),42vw);top:50%}.sub{left:auto;right:8vw;bottom:calc(10% + var(--gap))}.day .big{font-size:min(calc(var(--s)*.24),23vw)}.mid{top:56%}.clock{font-size:min(calc(var(--s)*.26),32vw);top:36%}.clocksay{left:38vw;top:45%}.ask .big{font-size:min(calc(var(--s)*.055),6.4vw)}}
-@media (max-aspect-ratio:3/4){.mj{font-size:17vw!important}.title{font-size:min(calc(var(--s)*.13),21vw)}.tracks{top:35%;bottom:calc(5% + var(--gap))}.tracks li{font-size:min(calc(var(--s)*.05),11.6vw)}.num{top:52%}.clock{top:31%;font-size:38vw}.clocksay{left:8vw;top:47%}.ask{top:24%}.ask .big{font-size:min(calc(var(--s)*.044),9vw);line-height:1.06}.ans{left:14vw;top:65.5%;font-size:clamp(15px,4.1vw,20px)}.bye{top:12.5%;font-size:14.6vw}.who{top:21.5%;font-size:14px;gap:9px;grid-template-columns:auto}.since{bottom:calc(20% + var(--gap))}.sub{left:8vw;right:auto}.mj{top:10.5%!important}.mjs{top:25.5%!important}.cta{bottom:auto;top:23%}#open{width:46px;height:46px;right:16px}#map li{margin-left:calc((1 + var(--x))*14vw)}}
+@media (max-aspect-ratio:1/1){.mj{font-size:10vw!important}.bye{font-size:10vw}.who{top:60%}.num{font-size:min(calc(var(--s)*.46),42vw);top:50%}.sub{left:auto;right:8vw;bottom:calc(10% + var(--gap))}.day .big{font-size:min(calc(var(--s)*.24),23vw)}.mid{top:56%}.clock{font-size:min(calc(var(--s)*.26),32vw);top:36%}.clocksay{left:38vw;top:45%}.ask .big{font-size:min(calc(var(--s)*.055),6.4vw)}}
+@media (max-aspect-ratio:3/4){.mj{font-size:17vw!important}.title{font-size:min(calc(var(--s)*.13),21vw)}.tracks{top:35%;bottom:calc(5% + var(--gap))}.tracks li{font-size:min(calc(var(--s)*.05),11.6vw)}.num{top:52%}.clock{top:31%;font-size:38vw}.clocksay{left:8vw;top:47%}.ask{top:24%}.ask .big{font-size:min(calc(var(--s)*.044),9vw);line-height:1.06}.ans{left:14vw;top:65.5%;font-size:clamp(15px,4.1vw,20px)}.bye{top:12.5%;font-size:14.6vw}.who{top:21.5%;font-size:16px}.since{bottom:calc(20% + var(--gap))}.sub{left:8vw;right:auto}.mj{top:10.5%!important}.mjs{top:25.5%!important}.cta{bottom:auto;top:23%}#open{width:46px;height:46px;right:16px}#map li{margin-left:calc((1 + var(--x))*14vw)}}
 </style>
 </head>
 <body>
@@ -148,12 +148,7 @@ dialog{border:0;width:100vw;height:100vh;max-width:none;max-height:none;backgrou
 
 <section class="r" style="--h:1.7"><i id="contact" class="stop" style="--q:.7"></i><div class="in">
   <h2 class="at big title bye"><span class="l t">See you in Gwalior</span></h2>
-  <div class="at who">
-    <p><b class="l t">Dr. Somesh Kumar</b><span class="l t">Faculty Coordinator</span></p>
-    <p><b class="l t">Jayant Chaudhary</b><span class="l t">Vice Chairperson</span></p>
-    <p><b class="l t">Lohitaksh Shindhe</b><span class="l t">Vice Secretary</span></p>
-    <p><a href="mailto:ieeestudentbranch@iiitm.ac.in"><b class="l t">ieeestudentbranch@iiitm.ac.in</b></a><span class="l t">ABV-IIITM IEEE Student Branch</span></p>
-  </div>
+  <p class="at who"><a href="mailto:ieeestudentbranch@iiitm.ac.in"><span class="l t">ieeestudentbranch@iiitm.ac.in</span></a><span class="l t">ABV-IIITM IEEE Student Branch</span></p>
 </div></section>
 </main>
 
