@@ -225,17 +225,4 @@
     bottom: auto;
     top: 23%;
   }
-  #open {
-    width: 48px;
-    height: 48px;
-    right: 16px;
-  }
-  #open i {
-    left: 12px;
-    right: 12px;
-    top: 12.5px;
-  }
-  #map li {
-    margin-left: calc((1 + var(--x)) * 14vw);
-  }
 }

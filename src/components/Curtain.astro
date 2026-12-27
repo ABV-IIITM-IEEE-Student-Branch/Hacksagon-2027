@@ -1,6 +1,6 @@
 ---
-/** The cloth curtain across the top, and the map behind the red sun. Its behaviour is in engine/curtain. */
-import { pages, map } from '../content/pages';
+/** The cloth curtain across the top, and the menu that drops from it. What they do is in src/engine/curtain. */
+import { pages, menu } from '../content/pages';
 import { registerLink } from '../content/site';
 
 const rod = pages.filter((page) => !page.more);
@@ -8,8 +8,6 @@ const under = pages.filter((page) => page.more || page.spare);
 const here = Astro.url.pathname.replace(/(\/index\.html|\/)$/, '') || '/';
 const current = (href: string) => (href === here ? 'page' : undefined);
 const outside = !registerLink.startsWith('/');
-// the map's pages lie along one bend, like the dragon
-const bend = (i: number) => (Math.sin((i / (map.length - 1)) * 5.6 - 1.35) * 0.95).toFixed(2);
 ---
 
 <header class="rail">
@@ -51,20 +49,28 @@ const bend = (i: number) => (Math.sin((i / (map.length - 1)) * 5.6 - 1.35) * 0.9
   >
     Register
   </a>
+  <button class="flap burger" data-menu aria-haspopup="dialog">
+    Menu
+  </button>
 </header>
 
-<button id="open" aria-label="Open the map of every page">
+<button class="sunbutton" data-menu aria-haspopup="dialog" aria-label="Menu">
   <i></i>
 </button>
-<dialog id="map" aria-label="Map of every page">
-  <button class="shut">Close</button>
-  <ol>
-    {map.map((page, i) => (
-      <li style={`--x:${bend(i)}`}>
-        <a href={page.href} aria-current={current(page.href)}>
-          {page.name}
-        </a>
-      </li>
-    ))}
-  </ol>
+
+<dialog id="menu" aria-label="Menu">
+  <div class="fall">
+    <div class="drape">
+      <button class="flap shut">Close</button>
+      <ul>
+        {menu.map((page) => (
+          <li>
+            <a href={page.href} aria-current={current(page.href)}>
+              {page.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
 </dialog>
