@@ -1,5 +1,5 @@
 /* npm run photos -- <folder> <name> [across]
-   Puts every photograph of a folder, in the order of their names, on one sheet: public/assets/<name>.webp.
+   Puts every photograph of a folder, in the order of their names, on one sheet: src/pictures/<name>.webp.
    One sheet is a single download, and the canvas can show all of them at once. */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -56,12 +56,12 @@ const sheet = await browser.run(`(async () => {
 })()`);
 await browser.close();
 
-const target = fileURLToPath(new URL(`../public/assets/${name}.webp`, import.meta.url));
+const target = fileURLToPath(new URL(`../src/pictures/${name}.webp`, import.meta.url));
 savePicture(target, sheet);
 const share = Math.round((Math.min(height / down, 1024 / 3) / (height / down)) * 1000) / 1000;
 console.log(
-  `${files.length} photographs on public/assets/${name}.webp, ${Math.round(statSync(target).size / 1024)} KB.`,
+  `${files.length} photographs on src/pictures/${name}.webp, ${Math.round(statSync(target).size / 1024)} KB.`,
 );
-console.log(
-  `On the page that shows them: photos={{ sheet: '/assets/${name}.webp', grid: [${across}, ${down}, ${share}] }}`,
-);
+console.log(`On the page that shows them:
+  import sheet from '../pictures/${name}.webp?url';
+  photos={{ sheet, grid: [${across}, ${down}, ${share}] }}`);

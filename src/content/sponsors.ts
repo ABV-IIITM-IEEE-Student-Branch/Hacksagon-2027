@@ -1,4 +1,4 @@
-/** A logo in public/assets/logos. Keep its own colours and proportions; width and height are its size on the page. */
+/** A logo in src/pictures/logos. Keep its own colours and proportions; width and height are its size on the page. */
 export interface Logo {
   /** The file's name. Without an ending it is a .webp; otherwise write it out: 'acme.svg'. */
   file: string;
@@ -10,8 +10,18 @@ export interface Logo {
   caption?: boolean;
 }
 
+const files = import.meta.glob<string>('../pictures/logos/*', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+
 /** Where the browser finds a logo. */
-export const logoFile = ({ file }: Logo) => `/assets/logos/${file.includes('.') ? file : file + '.webp'}`;
+export const logoFile = ({ file, name }: Logo) => {
+  const found = files[`../pictures/logos/${file.includes('.') ? file : file + '.webp'}`];
+  if (!found) throw new Error(`The logo of ${name} is missing: there is no "${file}" in src/pictures/logos.`);
+  return found;
+};
 
 export const tiers = [
   {

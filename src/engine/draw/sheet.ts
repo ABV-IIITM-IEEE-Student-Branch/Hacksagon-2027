@@ -1,4 +1,4 @@
-/** Where each drawing is on public/assets/ink.webp: x, y, width, height on the sheet; left, top of that cut in the drawing; width, height of the whole drawing; scale. Written by `npm run drawings`. */
+/** Where each drawing is on src/pictures/ink.webp: x, y, width, height on the sheet; left, top of that cut in the drawing; width, height of the whole drawing; scale. Written by `npm run drawings`. */
 export const RECT: Record<string, number[]> = {
   ridge: [0, 0, 1024, 240, 0, 0, 1024, 240, 1],
   cloud: [1029, 0, 563, 193, 1, 4, 576, 210, 1],

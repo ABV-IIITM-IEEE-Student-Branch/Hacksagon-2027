@@ -6,8 +6,8 @@
   aspect-ratio: 1822/348;
   transform: translateY(-50%);
   background: #fff;
-  -webkit-mask: url(/assets/wordmark.webp) center/contain no-repeat;
-  mask: url(/assets/wordmark.webp) center/contain no-repeat;
+  -webkit-mask: url(../pictures/wordmark.webp) center/contain no-repeat;
+  mask: url(../pictures/wordmark.webp) center/contain no-repeat;
 }
 .live .mark {
   background: none;

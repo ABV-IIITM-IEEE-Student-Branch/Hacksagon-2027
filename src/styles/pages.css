@@ -336,7 +336,7 @@
   padding-top: 120px;
 }
 .flat .wall li {
-  background: url(/assets/winners.webp) calc(var(--x) * 33.33%) calc(var(--y) * 50%) / 400% auto;
+  background: url(../pictures/winners.webp) calc(var(--x) * 33.33%) calc(var(--y) * 50%) / 400% auto;
 }
 .flat .gifts li,
 .flat .floor {

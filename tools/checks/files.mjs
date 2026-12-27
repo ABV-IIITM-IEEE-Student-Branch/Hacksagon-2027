@@ -32,14 +32,25 @@ export async function files(site, check) {
   within(`the largest page, ${largest}`, packed(largest), limits.page);
   const fonts = total(ending('.woff2'), size);
   within('fonts', fonts, limits.fonts);
-  within('the drawings', size('assets/ink.webp'), limits.drawings);
+  // where a picture went: ink.webp is published as _astro/ink.4fK2x9Qa.webp
+  const named = (name) => all.find((file) => new RegExp(`^_astro/${name}\\.[\\w-]{8}\\.webp$`).test(file));
+  within('the drawings', size(named('ink')), limits.drawings);
   for (const sheet of ['prints', 'winners'])
-    within(`photographs, ${sheet}`, size(`assets/${sheet}.webp`), limits.photographs);
-  const logo = all.filter((file) => file.startsWith('assets/logos/') && /\.\w+$/.test(file));
-  const heaviest = logo.sort((a, b) => size(b) - size(a))[0];
-  within(`the heaviest logo, ${heaviest.split('/').pop()}`, size(heaviest), limits.logo);
-  const pictures = ['ink', 'wordmark', 'prints'].reduce((sum, name) => sum + size(`assets/${name}.webp`), 0);
+    within(`photographs, ${sheet}`, size(named(sheet)), limits.photographs);
+  const weight = (file) => statSync(`src/pictures/logos/${file}`).size;
+  const heaviest = readdirSync('src/pictures/logos').sort((a, b) => weight(b) - weight(a))[0];
+  within(`the heaviest logo, ${heaviest}`, weight(heaviest), limits.logo);
+  const pictures = total(['ink', 'wordmark', 'prints'].map(named), size);
   within('a first visit to the home page', packed('index.html') + engine + fonts + pictures, limits.visit);
+
+  // browsers keep a file for a year, so a file that may change must get a new name when it does
+  const settled = all.filter(
+    (file) =>
+      /\.\w+$/.test(file) &&
+      !/^_astro\/.+\.[\w-]{8}\.\w+$/.test(file) &&
+      !/\.html$|^favicon\.svg$/.test(file),
+  );
+  check('every picture has a name that changes with it', !settled.length, settled.slice(0, 4).join(', '));
 
   const { dependencies } = JSON.parse(readFileSync('package.json', 'utf8'));
   const names = Object.keys(dependencies);

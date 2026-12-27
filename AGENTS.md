@@ -91,7 +91,7 @@ These are strict. They hold for everything that is reached from `draw(G)`, `tick
     | one logo | 16 KB | 14 KB |
     | a first visit to the home page, everything | 450 KB | 415 KB |
 
-12. **Pictures are WebP,** as large as they are shown and no larger, with `width`, `height` and `loading="lazy"`.
+12. **Pictures are WebP,** as large as they are shown and no larger, with `width`, `height` and `loading="lazy"`. They live in `src/pictures/` and are imported with `?url`, never in `public/`: browsers keep files for a year, and only an imported picture gets a new address when it changes. *Checked.*
 13. **The first screen comes first.** What it does not need waits until it is near. Cut long work into pieces with `breath()`.
 
 **In styles**
@@ -150,7 +150,7 @@ A new flight for the dragon needs no 3D code at all: change the `points` of the 
 - **Lettering is invisible until it is drawn.** Lines with class `t`, `<Lines>` and `data-p` must be inside a `<Screen>`.
 - **Two things with the same depth** flicker or swap. Keep them at least `0.5` apart.
 - **The font files hold Latin letters, with their accents.** There is no arrow and no Hindi. The rupee sign has a small file of its own, and `<Rupee />` draws it in the large typeface.
-- **`src/engine/draw/sheet.ts` and `public/assets/ink.webp` are generated.** Change `tools/drawings/` instead.
+- **`src/engine/draw/sheet.ts` and `src/pictures/ink.webp` are generated.** Change `tools/drawings/` instead.
 - **One hidden browser runs one page at full speed.** In your own scripts, open a second browser for a second page.
 
 ## Before you say it is done
