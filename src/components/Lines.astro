@@ -1,0 +1,11 @@
+---
+/** Lettering the canvas draws, one line per entry. For text that should wrap by itself use <p data-p> instead. */
+interface Props {
+  of: string[];
+  /** Lettering that starts on red ground. */
+  red?: boolean;
+}
+const { of, red } = Astro.props;
+---
+
+{of.map((line) => <span class="l t" data-hue={red ? 'red' : undefined}>{line}</span>)}

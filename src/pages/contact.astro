@@ -1,0 +1,38 @@
+---
+import Page from '../layouts/Page.astro';
+import Screen from '../components/Screen.astro';
+import Lines from '../components/Lines.astro';
+import NextPage from '../components/NextPage.astro';
+import { site } from '../content/site';
+---
+
+<Page
+  title="Contact, Hacksagon 2027"
+  description="Where to find Hacksagon in Gwalior, and how to write to the ABV-IIITM IEEE Student Branch."
+  ground="red"
+  reading
+>
+  <Screen name="x-open" ground="red" height={1.7}>
+    <h1 class="at big title left head"><Lines of={['Reach us']} /></h1>
+    <address class="at reach" style="font-style:normal">
+      <p class="say" data-p>{site.address}</p>
+      <p class="say" style="margin-top:.7em">
+        <a class="u" href={site.directions} target="_blank" rel="noopener"><Lines of={['Get directions']} /></a>
+      </p>
+      <a href={`mailto:${site.email}`} id="mail"><span class="big l t">{site.email}</span></a>
+      <ul class="social say">
+        {
+          site.social.map(({ name, href }) => (
+            <li>
+              <a class="u" href={href} target="_blank" rel="noopener">
+                <span class="l t">{name}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </address>
+  </Screen>
+
+  <NextPage href="/" name="Start" label="Back to the" ground="red" sun="ink" />
+</Page>

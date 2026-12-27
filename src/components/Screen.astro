@@ -1,0 +1,31 @@
+---
+/** One screen of a page. `name` picks its dragon flight and its characters in src/engine/screens. */
+interface Props {
+  name: string;
+  /** The colour the screen starts on. Also its plain background when the canvas cannot run. */
+  ground?: 'ink' | 'red' | 'paper';
+  /** How long the screen stays while you scroll, in window heights. Leave it out for a screen as long as its text. */
+  height?: number;
+  /** Two windows tall instead of one. */
+  tall?: boolean;
+  /** A place links can lead to: its name, and how far into the screen it is. */
+  stop?: { id: string; at: number };
+  class?: string;
+  /** Class of the inner box, for layout. */
+  inner?: string;
+  'data-g'?: number;
+  'data-n'?: number;
+}
+
+const { name, ground = 'ink', height, tall, stop, class: extra, inner, ...rest } = Astro.props;
+---
+
+<section
+  data-s={name}
+  class:list={[{ r: ground === 'red', w: ground === 'paper', run: !height && !extra?.includes('bench') }, extra]}
+  style={height ? `--h:${height}` : undefined}
+  {...rest}
+>
+  {stop && <i id={stop.id} class="stop" style={`--q:${stop.at}`} />}
+  <div class:list={['in', { tall }, inner]}><slot /></div>
+</section>

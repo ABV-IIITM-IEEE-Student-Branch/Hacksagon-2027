@@ -1,0 +1,22 @@
+---
+/** The last screen of a page: a sun that leads to the next one. */
+import Screen from './Screen.astro';
+
+interface Props {
+  href: string;
+  name: string;
+  /** The colour of this screen, and of its sun: the colour the next page opens on. */
+  ground: 'ink' | 'red' | 'paper';
+  sun: 'ink' | 'red' | 'paper';
+  label?: string;
+}
+const { href, name, ground, sun, label = 'Next' } = Astro.props;
+const number = { ink: 0, red: 1, paper: 2 };
+---
+
+<Screen name="next" ground={ground} height={1.8} data-g={number[ground]} data-n={number[sun]}>
+  <a class="at sun next" href={href}>
+    <span class="say l t">{label}</span>
+    <span class="big l t">{name}</span>
+  </a>
+</Screen>

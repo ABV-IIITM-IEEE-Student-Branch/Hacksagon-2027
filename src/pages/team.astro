@@ -1,0 +1,35 @@
+---
+import Page from '../layouts/Page.astro';
+import Screen from '../components/Screen.astro';
+import Lines from '../components/Lines.astro';
+import NextPage from '../components/NextPage.astro';
+import { team } from '../content/team';
+---
+
+<Page
+  title="Meet our team, Hacksagon 2027"
+  description="The people who run Hacksagon 2027."
+  reading
+>
+  <Screen name="m-open" height={2.2}>
+    <h1 class="at big title left head"><Lines of={['Meet', 'our team']} /></h1>
+    <p class="at lead left low" data-p style="width:min(84vw,19em)">
+      The people behind Dragonverse. Their names go up here soon.
+    </p>
+  </Screen>
+
+  <Screen name="m-crew" ground="red" inner="hung">
+    <ul class="crew">
+      {
+        team.map(({ name, role }) => (
+          <li data-box="crew">
+            <h2 class="big l t">{name}</h2>
+            <p class="say l t">{role}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Screen>
+
+  <NextPage href="/brochure" name="Brochure" ground="red" sun="paper" />
+</Page>

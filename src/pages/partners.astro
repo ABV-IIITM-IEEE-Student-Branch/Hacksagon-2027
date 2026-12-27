@@ -1,0 +1,43 @@
+---
+import Page from '../layouts/Page.astro';
+import Screen from '../components/Screen.astro';
+import Lines from '../components/Lines.astro';
+import NextPage from '../components/NextPage.astro';
+import { partners } from '../content/partners';
+---
+
+<Page
+  title="Partners, Hacksagon 2027"
+  description="The technical partners of Hacksagon: IEEE India Council, IEEE MP Section and the ABV-IIITM IEEE Student Branch."
+  ground="red"
+  reading
+>
+  <Screen name="p-open" ground="red" height={2.2}>
+    <h1 class="at big title left head"><Lines of={['Partners']} /></h1>
+    <p class="at lead left low" data-p>
+      Three branches of IEEE stand behind Hacksagon as technical partners.
+    </p>
+  </Screen>
+
+  <Screen name="p-list" ground="paper" inner="mates">
+    {
+      partners.map(({ name, text, logo }) => (
+        <article class="mate">
+          <div class="paper">
+            <img src={`/assets/logos/${logo.file}.webp`} width={logo.width} height={logo.height} alt="" />
+          </div>
+          <div>
+            <h2 class="big" data-p>
+              {name}
+            </h2>
+            <p class="say" data-p>
+              {text}
+            </p>
+          </div>
+        </article>
+      ))
+    }
+  </Screen>
+
+  <NextPage href="/team" name="Our team" ground="paper" sun="ink" />
+</Page>

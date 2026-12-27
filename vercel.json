@@ -1,7 +1,6 @@
 {
+  "framework": "astro",
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [
-    { "source": "/committees", "destination": "/team", "permanent": false }
-  ]
+  "redirects": [{ "source": "/committees", "destination": "/team", "permanent": false }]
 }

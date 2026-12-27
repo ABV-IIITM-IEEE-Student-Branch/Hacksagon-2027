@@ -1,0 +1,62 @@
+---
+import Page from '../layouts/Page.astro';
+import Screen from '../components/Screen.astro';
+import NextPage from '../components/NextPage.astro';
+import { tracks } from '../content/tracks';
+
+const groups = [
+  { title: 'Software', list: tracks.filter((track) => track.kind === 'software') },
+  { title: 'Software and hardware', list: tracks.filter((track) => track.kind === 'hardware') },
+];
+---
+
+<Page
+  title="Themes, Hacksagon 2027"
+  description="Ten tracks across software and hardware: what each is about, the technology it uses and ideas to start from."
+  ground="red"
+  reading
+>
+  <Screen name="t-bench" ground="red" class="bench">
+    <div class="at list">
+      <h1 class="big title l t">Themes</h1>
+      {
+        groups.map(({ title, list }) => (
+          <div>
+            <h2 class="say l t">{title}</h2>
+            <ul>
+              {list.map((track) => (
+                <li>
+                  <a href={`#${track.id}`}>
+                    <span class="big l t">{track.short}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+    {
+      tracks.map((track, i) => (
+        <article class:list={['paper', 'track', i ? 'off' : 'on']} data-box="track" id={track.id}>
+          <h3>{track.name}</h3>
+          <p>{track.goal}</p>
+          <h4>Technology stack</h4>
+          <ul>
+            {track.stack.map((line) => (
+              <li>{line}</li>
+            ))}
+          </ul>
+          <h4>Ideas to start from</h4>
+          <ul>
+            {track.ideas.map((line) => (
+              <li>{line}</li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </Screen>
+
+  <NextPage href="/rewards" name="Rewards" ground="red" sun="paper" />
+</Page>
