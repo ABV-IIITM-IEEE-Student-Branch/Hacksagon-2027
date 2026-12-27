@@ -208,6 +208,18 @@ To fly it round elements of the page, make `points` a function. It gets the page
 
 Draw it with code in `tools/drawings/` and run `npm run drawings`. [tools/README.md](../tools/README.md) explains how. It also updates the catalogue.
 
+### Replace or add a picture
+
+Pictures live in `src/pictures/`. To replace one, put the new file there under the old name. To use a new one in a page, import it:
+
+```astro
+import map from '../pictures/map.webp?url';
+…
+<img src={map} width="600" height="400" alt="The way to the campus" loading="lazy" />
+```
+
+When the site is built, `map.webp` becomes something like `map.C4k9xQ2a.webp`. The letters change whenever the picture does. That is why browsers can keep every picture for a year, which saves data, and still nobody sees an old one. Files in `public/` get no such name, so keep pictures out of it.
+
 ### Add a screen to a page
 
 1. Add `<Screen name="t-prizes" ground="red" height={2}>` with its text to the page.
@@ -265,4 +277,4 @@ Styles are in `src/styles/`, one file per area. They are loaded in the order wri
 | Text is there but cannot be seen | lettering (`t`, `Lines`, `data-p`) must be inside a `Screen` |
 | A flash of the wrong colour between screens or pages | the sun before it has another colour. `npm test -- files pages` names the place |
 | Fine on a computer, slow on a phone | `npm test -- speed` names the page and the reason |
-| It ignores what I changed in a drawing | run `npm run drawings`, then reload without the cache |
+| It ignores what I changed in a drawing | run `npm run drawings`, then reload |

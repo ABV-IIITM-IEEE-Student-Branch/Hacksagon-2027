@@ -47,7 +47,7 @@ Everything a team member is likely to change is in `src/content/`. Open the file
 | dates and what happens on them | `schedule.ts` |
 | the ten tracks | `tracks.ts` |
 | the team | `team.ts` |
-| sponsors and their logos | `sponsors.ts`, with the logo in `public/assets/logos/` |
+| sponsors and their logos | `sponsors.ts`, with the logo in `src/pictures/logos/` |
 | technical partners | `partners.ts` |
 | questions and answers | `questions.ts` |
 | rewards | `rewards.ts` |
@@ -61,6 +61,8 @@ Everything a team member is likely to change is in `src/content/`. Open the file
 ```
 
 `with` can be `laptop`, `robot`, `drone`, `lantern`, `tea`, `pouch`, `brush`, `letter`, `crane`, or `cheer` for raised arms.
+
+**To replace a picture,** such as the wordmark or a logo, put the new file in `src/pictures/` under the old name. It gets a new address when the site is built, so everyone sees it at once, even people whose browser has kept the old one.
 
 ## Publish a change
 
@@ -79,7 +81,7 @@ Everything a team member is likely to change is in `src/content/`. Open the file
 | `src/styles/` | type, layout and colours |
 | `src/engine/` | the engine that draws the dragon and the characters |
 | `src/engine/screens/` | one file per page: where the dragon flies, how the sun grows, what the characters do |
-| `public/assets/` | the drawings on one sheet, photographs and logos |
+| `src/pictures/` | the drawings on one sheet, the wordmark, photographs and logos |
 | `docs/` | the guides, and a [catalogue of every drawing](docs/pictures/drawings.webp) |
 | `tools/` | drawings, photographs, pictures, tests |
 
@@ -91,5 +93,5 @@ Everything a team member is likely to change is in `src/content/`. Open the file
 - **Brochures:** both links lead to the 2026 files.
 - **Sponsors:** the logos are from 2026 and earlier, and are labelled so.
 - **Mentors and judges:** empty places until names are confirmed.
-- **Wordmark:** the bulb still reads "Hacksagon 2025".
+- **Wordmark:** the bulb still reads "Hacksagon 2025". It is `src/pictures/wordmark.webp`. Keep its proportions, 1822 to 348, or change them for `.mark` in `src/styles/home.css` too.
 - **Dates:** all tentative.

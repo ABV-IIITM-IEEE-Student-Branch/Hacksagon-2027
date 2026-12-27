@@ -65,4 +65,4 @@ Put them in a folder, named in the order you want, and run
 npm run photos -- path/to/folder winners
 ```
 
-It prints the line to put on the page. For the winners, also set the number of photographs in `src/content/rewards.ts`.
+It puts the sheet in `src/pictures/` and prints the lines to put on the page. For the winners, also set the number of photographs in `src/content/rewards.ts`.
