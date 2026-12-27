@@ -1,0 +1,241 @@
+/* The home page. */
+.mark {
+  left: 8vw;
+  width: 84vw;
+  top: 50%;
+  aspect-ratio: 1822/348;
+  transform: translateY(-50%);
+  background: #fff;
+  -webkit-mask: url(/assets/wordmark.webp) center/contain no-repeat;
+  mask: url(/assets/wordmark.webp) center/contain no-repeat;
+}
+.live .mark {
+  background: none;
+}
+.num {
+  right: 8vw;
+  top: 13%;
+  font-size: min(calc(var(--s) * 0.46), 28.7vw);
+}
+.sub {
+  left: 47vw;
+  bottom: calc(12% + var(--gap));
+}
+.clock {
+  left: 8vw;
+  top: 37%;
+  font-size: min(calc(var(--s) * 0.31), 20vw);
+}
+.clocksay {
+  left: 24.5vw;
+  top: 47%;
+}
+.caps {
+  left: 8vw;
+  top: 64%;
+}
+.tracks {
+  left: 8vw;
+  top: max(11%, 76px);
+  bottom: calc(9% + var(--gap));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.tracks li {
+  font-size: min(calc(var(--s) * 0.086), 12vw);
+  line-height: 0.92;
+  cursor: pointer;
+}
+.day {
+  transform: translateY(-50%);
+}
+.day .big {
+  font-size: min(calc(var(--s) * 0.27), 17vw);
+}
+.day .say {
+  margin-top: 0.5em;
+}
+.mid {
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.mid .l {
+  margin: 0 auto;
+}
+.rs {
+  display: inline-block;
+  width: 0.37em;
+}
+.names {
+  left: 50%;
+  top: 50%;
+}
+.road {
+  left: 50%;
+  top: 40%;
+}
+.road .big {
+  font-size: min(calc(var(--s) * 0.1), 9vw);
+}
+.ask {
+  left: 8vw;
+  top: 35%;
+}
+.ask button {
+  display: block;
+  padding: 0.1em 0;
+}
+.ask .big {
+  font-size: min(calc(var(--s) * 0.066), 9.4vw);
+  line-height: 1.02;
+}
+.ans {
+  position: absolute;
+  left: 54vw;
+  top: 39%;
+  font-weight: 700;
+  font-size: clamp(16px, 1.75vw, 28px);
+  line-height: 1.36;
+  visibility: hidden;
+}
+.ans.on {
+  visibility: visible;
+}
+.sun {
+  left: 50%;
+  top: calc(50% + min(calc(var(--s) * 0.0555), 5.97vw));
+  width: min(59.5vh, 64vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+}
+.sun .l {
+  margin: 0 auto;
+}
+.bye {
+  left: 8vw;
+  top: max(55.5%, calc(50% + 74px));
+  font-size: min(calc(var(--s) * 0.15), 11.4vw);
+}
+.who {
+  left: 8vw;
+  top: 70.5%;
+  font-weight: 700;
+  font-size: clamp(14px, 1.35vw, 21px);
+  line-height: 1.5;
+}
+@media (max-aspect-ratio: 1/1) {
+  .mj {
+    font-size: 10vw !important;
+  }
+  .who {
+    top: 67%;
+  }
+  .num {
+    font-size: min(calc(var(--s) * 0.46), 42vw);
+    top: 50%;
+  }
+  .sub {
+    left: auto;
+    right: 8vw;
+    bottom: calc(10% + var(--gap));
+  }
+  .day .big {
+    font-size: min(calc(var(--s) * 0.24), 23vw);
+  }
+  .mid {
+    top: 56%;
+  }
+  .clock {
+    font-size: min(calc(var(--s) * 0.26), 32vw);
+    top: 36%;
+  }
+  .clocksay {
+    left: 38vw;
+    top: 45%;
+  }
+  .ask .big {
+    font-size: min(calc(var(--s) * 0.055), 6.4vw);
+  }
+}
+@media (max-aspect-ratio: 3/4) {
+  .mj {
+    font-size: 17vw !important;
+  }
+  .title {
+    font-size: min(calc(var(--s) * 0.13), 21vw);
+  }
+  .tracks {
+    top: 35%;
+    bottom: calc(5% + var(--gap));
+  }
+  .tracks li {
+    font-size: min(calc(var(--s) * 0.05), 11.6vw);
+  }
+  .num {
+    top: 52%;
+  }
+  .clock {
+    top: 31%;
+    font-size: 38vw;
+  }
+  .clocksay {
+    left: 8vw;
+    top: 47%;
+  }
+  .ask {
+    top: 24%;
+  }
+  .ask .big {
+    font-size: min(calc(var(--s) * 0.044), 9vw);
+    line-height: 1.06;
+  }
+  .ans {
+    left: 14vw;
+    top: 65.5%;
+    font-size: clamp(15px, 4.1vw, 20px);
+  }
+  .bye {
+    top: max(54%, calc(50% + 70px));
+    font-size: min(18vw, calc(var(--s) * 0.083));
+  }
+  .who {
+    top: 62.4%;
+    font-size: 15px;
+  }
+  .since {
+    bottom: calc(20% + var(--gap));
+  }
+  .sub {
+    left: 8vw;
+    right: auto;
+  }
+  .mj {
+    top: 10.5% !important;
+  }
+  .mjs {
+    top: 25.5% !important;
+  }
+  .cta {
+    bottom: auto;
+    top: 23%;
+  }
+  #open {
+    width: 48px;
+    height: 48px;
+    right: 16px;
+  }
+  #open i {
+    left: 12px;
+    right: 12px;
+    top: 12.5px;
+  }
+  #map li {
+    margin-left: calc((1 + var(--x)) * 14vw);
+  }
+}

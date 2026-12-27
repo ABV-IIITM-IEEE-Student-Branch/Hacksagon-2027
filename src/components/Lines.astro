@@ -8,4 +8,8 @@ interface Props {
 const { of, red } = Astro.props;
 ---
 
-{of.map((line) => <span class="l t" data-hue={red ? 'red' : undefined}>{line}</span>)}
+{of.map((line) => (
+  <span class="l t" data-hue={red ? 'red' : undefined}>
+    {line}
+  </span>
+))}

@@ -32,83 +32,85 @@ const outside = site.register ? { target: '_blank', rel: 'noopener' } : {};
   </Screen>
 
   <Screen name="crowd" ground="red" height={2.4} stop={{ id: 'numbers', at: 0.7 }}>
-    <p class="big at num l t" data-hue="red">4,900+</p>
+    <p class="big at num l t" data-hue="red">
+      4,900+
+    </p>
     <p class="at sub lead">
       <Lines red of={['people came to build in 2026.', '1,000+ teams. 180+ made the finale.']} />
     </p>
   </Screen>
 
   <Screen name="hours" ground="paper" height={4.2} stop={{ id: 'hours', at: 0.4 }}>
-    <p class="at clock big l t" data-digits data-id="clock">36</p>
+    <p class="at clock big l t" data-digits data-id="clock">
+      36
+    </p>
     <p class="at clocksay lead">
       <Lines of={['hours of building.', 'Hardware at one end of the table,', 'software at the other.']} />
     </p>
   </Screen>
 
   <Screen name="prints" height={3} stop={{ id: 'past', at: 0.8 }}>
-    <h2 class="at big title left low since"><Lines of={['Since 2020']} /></h2>
+    <h2 class="at big title left low since">
+      <Lines of={['Since 2020']} />
+    </h2>
     <p class="at sub lead">
       <Lines of={['2,700+ people came in 2025.', 'A year later it was 4,900+.']} />
     </p>
     <ul class="caps at say">
-      {
-        ['Opening, 2026', 'Prize giving', 'Teams at work', 'Hardware review'].map((caption, i) => (
-          <li class="l t" data-id={`cap${i}`}>
-            {caption}
-          </li>
-        ))
-      }
+      {['Opening, 2026', 'Prize giving', 'Teams at work', 'Hardware review'].map((caption, i) => (
+        <li class="l t" data-id={`cap${i}`}>
+          {caption}
+        </li>
+      ))}
     </ul>
   </Screen>
 
   <Screen name="tracks" ground="paper" height={2.4} stop={{ id: 'tracks', at: 0.7 }}>
     <ul class="tracks at big">
-      {
-        tracks.map((track) => (
-          <li class="l t" tabindex="0">
-            {track.short}
-          </li>
-        ))
-      }
+      {tracks.map((track) => (
+        <li class="l t" tabindex="0">
+          {track.short}
+        </li>
+      ))}
     </ul>
   </Screen>
 
   <Screen name="dates" height={2.9} tall stop={{ id: 'dates', at: 0.02 }}>
-    {
-      dates.map((stage, i) => (
-        <div class={`at day ${places[i][0]}`} style={`top:${places[i][1]}`}>
-          <p class="big l t" data-out>
-            {stage.home!.date ?? stage.date}
-          </p>
-          <p class="say l t">{stage.home!.text}</p>
-        </div>
-      ))
-    }
+    {dates.map((stage, i) => (
+      <div class={`at day ${places[i][0]}`} style={`top:${places[i][1]}`}>
+        <p class="big l t" data-out>
+          {stage.home!.date ?? stage.date}
+        </p>
+        <p class="say l t">{stage.home!.text}</p>
+      </div>
+    ))}
   </Screen>
 
   <Screen name="prize" ground="red" height={2.5} stop={{ id: 'prizes', at: 0.6 }}>
     <div class="at mid">
-      <p class="big l t" data-hue="red" data-text="2.5L+" style="font-size:min(calc(var(--s)*.245),25vw)"><Rupee />2.5L+</p>
-      <p class="say l t" data-hue="red" style="font-size:clamp(16px,1.5vw,24px)">prize pool</p>
+      <p class="big l t" data-hue="red" data-text="2.5L+" style="font-size:min(calc(var(--s)*.245),25vw)">
+        <Rupee />
+        2.5L+
+      </p>
+      <p class="say l t" data-hue="red" style="font-size:clamp(16px,1.5vw,24px)">
+        prize pool
+      </p>
     </div>
   </Screen>
 
   <Screen name="masters" ground="paper" height={2.4} stop={{ id: 'mentors', at: 0.7 }}>
-    <h2
-      class="at big title left mj"
-      style="top:max(11.5%,78px);font-size:min(calc(var(--s)*.155),12vw)"
-    >
+    <h2 class="at big title left mj" style="top:max(11.5%,78px);font-size:min(calc(var(--s)*.155),12vw)">
       <Lines of={['Mentors', 'and judges']} />
     </h2>
-    <p class="at say left mjs" style="top:42.5%"><Lines of={['Their names go up here first.']} /></p>
+    <p class="at say left mjs" style="top:42.5%">
+      <Lines of={['Their names go up here first.']} />
+    </p>
     <p class="at names say" aria-hidden="true">
-      {
-        [0, 1, 2, 3].map((i) => (
-          <span class="l t" data-on="0" data-id={`m${i}`}>
-            Soon
-          </span>
-        ))
-      }
+      {[0, 1, 2, 3].map((i) => (
+        <span class="l t" data-on="0" data-id={`m${i}`}>
+          Soon
+        </span>
+      ))}
     </p>
   </Screen>
 
@@ -117,13 +119,11 @@ const outside = site.register ? { target: '_blank', rel: 'noopener' } : {};
       <Lines of={['Sponsors']} />
     </h2>
     <ul class="at road">
-      {
-        ['Title', 'Platinum', 'Diamond', 'Gold', 'Silver', 'Partners'].map((tier, i) => (
-          <li class="big l t" data-on="0" data-id={`s${i}`}>
-            {tier}
-          </li>
-        ))
-      }
+      {['Title', 'Platinum', 'Diamond', 'Gold', 'Silver', 'Partners'].map((tier, i) => (
+        <li class="big l t" data-on="0" data-id={`s${i}`}>
+          {tier}
+        </li>
+      ))}
     </ul>
     <a class="at say left low cta" href={`mailto:${site.email}?subject=Sponsoring%20Hacksagon%202027`}>
       <Lines of={['Put your name on a banner']} />
@@ -131,28 +131,26 @@ const outside = site.register ? { target: '_blank', rel: 'noopener' } : {};
   </Screen>
 
   <Screen name="faq" ground="red" class="faq" height={2.4} stop={{ id: 'questions', at: 0.5 }}>
-    <h2 class="at big title left" style="top:max(12%,78px)"><Lines of={['Questions']} /></h2>
+    <h2 class="at big title left" style="top:max(12%,78px)">
+      <Lines of={['Questions']} />
+    </h2>
     <div class="at ask">
-      {
-        questions.map((question, i) => (
-          <button aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`a${i}`}>
-            <span class="big l t">{question.ask}</span>
-          </button>
-        ))
-      }
+      {questions.map((question, i) => (
+        <button aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`a${i}`}>
+          <span class="big l t">{question.ask}</span>
+        </button>
+      ))}
     </div>
     <div aria-live="polite">
-      {
-        questions.map((question, i) => (
-          <p class:list={['ans', { on: i === 0 }]} id={`a${i}`}>
-            {question.answer.map(({ line, red }) => (
-              <span class="l t" data-on={red ? '1' : '0'}>
-                {line}
-              </span>
-            ))}
-          </p>
-        ))
-      }
+      {questions.map((question, i) => (
+        <p class:list={['ans', { on: i === 0 }]} id={`a${i}`}>
+          {question.answer.map(({ line, red }) => (
+            <span class="l t" data-on={red ? '1' : '0'}>
+              {line}
+            </span>
+          ))}
+        </p>
+      ))}
     </div>
   </Screen>
 
@@ -168,9 +166,13 @@ const outside = site.register ? { target: '_blank', rel: 'noopener' } : {};
   </Screen>
 
   <Screen name="end" ground="red" height={2.7} tall stop={{ id: 'contact', at: 1.6 }}>
-    <h2 class="at big title bye"><Lines of={['See you', 'in Gwalior']} /></h2>
+    <h2 class="at big title bye">
+      <Lines of={['See you', 'in Gwalior']} />
+    </h2>
     <p class="at who">
-      <a href={`mailto:${site.email}`}><Lines of={[site.email]} /></a>
+      <a href={`mailto:${site.email}`}>
+        <Lines of={[site.email]} />
+      </a>
       <Lines of={['ABV-IIITM IEEE Student Branch']} />
     </p>
   </Screen>

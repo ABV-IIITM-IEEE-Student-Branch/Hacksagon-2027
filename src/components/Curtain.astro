@@ -13,45 +13,58 @@ const bend = (i: number) => (Math.sin((i / (map.length - 1)) * 5.6 - 1.35) * 0.9
 ---
 
 <header class="rail">
-  <a class="flap brand" href="/">{here === '/' ? 'Dragonverse 2027' : 'Hacksagon 2027'}</a>
+  <a class="flap brand" href="/">
+    {here === '/' ? 'Dragonverse 2027' : 'Hacksagon 2027'}
+  </a>
   <nav aria-label="Pages">
-    {
-      rod.map((page, i) => (
-        <a class:list={['flap', page.spare && 'wide']} style={`--i:${i}`} href={page.href} aria-current={current(page.href)}>
-          {page.name}
-        </a>
-      ))
-    }
+    {rod.map((page, i) => (
+      <a
+        class:list={['flap', page.spare && 'wide']}
+        style={`--i:${i}`}
+        href={page.href}
+        aria-current={current(page.href)}
+      >
+        {page.name}
+      </a>
+    ))}
     <span class="more">
       <button class="flap" style={`--i:${rod.length}`} aria-expanded="false" aria-controls="drop">
-        More<svg width="11" height="8" aria-hidden="true"><path d="M1.5 1.5L5.5 6L9.5 1.5" fill="none" stroke="currentColor" stroke-width="2.4"></path></svg>
+        More
+        <svg width="11" height="8" aria-hidden="true">
+          <path d="M1.5 1.5L5.5 6L9.5 1.5" fill="none" stroke="currentColor" stroke-width="2.4"></path>
+        </svg>
       </button>
       <span id="drop" class="drop">
-        {
-          under.map((page) => (
-            <a class={page.spare ? 'spare' : undefined} href={page.href} aria-current={current(page.href)}>
-              {page.name}
-            </a>
-          ))
-        }
+        {under.map((page) => (
+          <a class={page.spare ? 'spare' : undefined} href={page.href} aria-current={current(page.href)}>
+            {page.name}
+          </a>
+        ))}
       </span>
     </span>
   </nav>
-  <a class="flap reg" href={registerLink} target={outside ? '_blank' : undefined} rel={outside ? 'noopener' : undefined}>Register</a>
+  <a
+    class="flap reg"
+    href={registerLink}
+    target={outside ? '_blank' : undefined}
+    rel={outside ? 'noopener' : undefined}
+  >
+    Register
+  </a>
 </header>
 
-<button id="open" aria-label="Open the map of every page"><i></i></button>
+<button id="open" aria-label="Open the map of every page">
+  <i></i>
+</button>
 <dialog id="map" aria-label="Map of every page">
   <button class="shut">Close</button>
   <ol>
-    {
-      map.map((page, i) => (
-        <li style={`--x:${bend(i)}`}>
-          <a href={page.href} aria-current={current(page.href)}>
-            {page.name}
-          </a>
-        </li>
-      ))
-    }
+    {map.map((page, i) => (
+      <li style={`--x:${bend(i)}`}>
+        <a href={page.href} aria-current={current(page.href)}>
+          {page.name}
+        </a>
+      </li>
+    ))}
   </ol>
 </dialog>

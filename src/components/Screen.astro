@@ -22,10 +22,15 @@ const { name, ground = 'ink', height, tall, stop, class: extra, inner, ...rest }
 
 <section
   data-s={name}
-  class:list={[{ r: ground === 'red', w: ground === 'paper', run: !height && !extra?.includes('bench') }, extra]}
+  class:list={[
+    { r: ground === 'red', w: ground === 'paper', run: !height && !extra?.includes('bench') },
+    extra,
+  ]}
   style={height ? `--h:${height}` : undefined}
   {...rest}
 >
   {stop && <i id={stop.id} class="stop" style={`--q:${stop.at}`} />}
-  <div class:list={['in', { tall }, inner]}><slot /></div>
+  <div class:list={['in', { tall }, inner]}>
+    <slot />
+  </div>
 </section>

@@ -1,0 +1,142 @@
+/* Shared by every page. --s is one screen, --gap the strip a phone browser's toolbar can cover */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  background: #0d0d0d;
+  color: #fff;
+  --s: 100vh;
+  --gap: 0px;
+}
+@supports (height: 1lvh) {
+  html {
+    --s: 100lvh;
+  }
+}
+@supports (height: 1svh) {
+  html {
+    --gap: calc(100lvh - 100svh);
+  }
+}
+body {
+  font:
+    500 16px/1.4 Montserrat,
+    Arial,
+    sans-serif;
+  overflow-x: hidden;
+}
+a,
+li,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul,
+ol {
+  list-style: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+main {
+  outline: 0;
+}
+#gl {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: var(--s);
+  display: block;
+  pointer-events: none;
+}
+#probe {
+  position: absolute;
+  width: 0;
+  height: var(--s);
+}
+
+/* a section is a stretch of scrolling. .in is what you see while you scroll through it: one screen that waits, two (.tall), or as long as its content (.run) */
+section {
+  position: relative;
+  height: calc(var(--h) * var(--s));
+}
+.stop {
+  position: absolute;
+  top: calc(var(--q) * var(--s));
+}
+.in {
+  position: sticky;
+  top: 0;
+  height: var(--s);
+  overflow: hidden;
+}
+.tall {
+  height: calc(2 * var(--s));
+  top: calc(-1 * var(--s));
+}
+.run {
+  height: auto;
+}
+.run > .in {
+  position: relative;
+  height: auto;
+  overflow: visible;
+}
+.at {
+  position: absolute;
+}
+.l {
+  display: block;
+  width: max-content;
+}
+.big {
+  font-family: 'League Gothic', Impact, sans-serif;
+  font-weight: 400;
+  line-height: 0.84;
+}
+.title {
+  font-size: min(calc(var(--s) * 0.185), 13vw);
+  line-height: 0.9;
+}
+.say {
+  font-weight: 700;
+  font-size: clamp(15px, 1.35vw, 21px);
+}
+.lead {
+  font-weight: 700;
+  font-size: clamp(17px, 2.1vw, 34px);
+  line-height: 1.28;
+}
+.left {
+  left: 8vw;
+}
+.right {
+  right: 8vw;
+}
+.right .l {
+  margin-left: auto;
+}
+.low {
+  bottom: calc(9% + var(--gap));
+}
+.live .t {
+  color: transparent;
+}
+a:focus-visible,
+button:focus-visible,
+li:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 6px;
+  box-shadow: 0 0 0 12px #0d0d0d;
+}

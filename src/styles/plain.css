@@ -1,0 +1,44 @@
+/* no graphics support: a plain page in the same colours */
+.flat #gl {
+  display: none;
+}
+.flat section {
+  background: #0d0d0d;
+  color: #fff;
+}
+.flat section.r {
+  background: #b0121b;
+}
+.flat section.w {
+  background: #fff;
+  color: #0d0d0d;
+}
+.flat .names,
+.flat .caps {
+  display: none;
+}
+.flat .ans {
+  position: static;
+  visibility: visible;
+}
+.flat .faq .in {
+  height: auto;
+  min-height: var(--s);
+  position: static;
+  padding: 22vh 8vw;
+}
+.flat .faq {
+  height: auto;
+}
+.flat .faq .ask {
+  position: static;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flap,
+  .drop {
+    transition: none !important;
+  }
+  .up nav:not(:focus-within) .flap {
+    visibility: hidden;
+  }
+}

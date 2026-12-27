@@ -10,7 +10,13 @@ const link = logo.href ? { href: logo.href, target: '_blank', rel: 'noopener' } 
 
 <li>
   <Tag {...link}>
-    <img src={`/assets/logos/${logo.file}.webp`} width={logo.width} height={logo.height} alt={logo.name} loading="lazy" />
+    <img
+      src={`/assets/logos/${logo.file}.webp`}
+      width={logo.width}
+      height={logo.height}
+      alt={logo.name}
+      loading="lazy"
+    />
     {logo.caption && <span aria-hidden="true">{logo.name}</span>}
   </Tag>
 </li>

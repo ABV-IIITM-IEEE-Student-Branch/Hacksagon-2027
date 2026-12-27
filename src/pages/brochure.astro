@@ -22,19 +22,21 @@ const files = [
   reading
 >
   <Screen name="b-open" ground="paper" height={1.7}>
-    <h1 class="at big title left head"><Lines of={['Brochure']} /></h1>
+    <h1 class="at big title left head">
+      <Lines of={['Brochure']} />
+    </h1>
     <div class="at book">
-      {
-        files.map(({ title, text, href }) => (
-          <a href={href} target="_blank" rel="noopener">
-            <span class="big l t">{title}</span>
-            <span class="say" data-p>
-              {text}
-            </span>
-          </a>
-        ))
-      }
-      <p class="say" data-p>The 2027 editions go here when they are ready.</p>
+      {files.map(({ title, text, href }) => (
+        <a href={href} target="_blank" rel="noopener">
+          <span class="big l t">{title}</span>
+          <span class="say" data-p>
+            {text}
+          </span>
+        </a>
+      ))}
+      <p class="say" data-p>
+        The 2027 editions go here when they are ready.
+      </p>
     </div>
   </Screen>
 

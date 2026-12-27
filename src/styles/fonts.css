@@ -1,0 +1,19 @@
+/* the site's two typefaces, served from here. The rupee sign has a file of its own */
+@font-face {
+  font-family: 'League Gothic';
+  src: url(../fonts/league-gothic.woff2) format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: Montserrat;
+  src: url(../fonts/montserrat.woff2) format('woff2');
+  font-weight: 500 700;
+  font-display: block;
+}
+@font-face {
+  font-family: Montserrat;
+  src: url(../fonts/montserrat-rupee.woff2) format('woff2');
+  font-weight: 500 700;
+  font-display: block;
+  unicode-range: U+20B9;
+}
