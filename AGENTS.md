@@ -39,7 +39,7 @@ Two things matter most to the owners, in this order: **it is smooth on every dev
 
 ## Rules for working here
 
-1. **Every change is a pull request.** Never push to `main`. When Vercel's check and `npm test` are green, you may merge it, with a merge commit. Never squash: the owners want the history.
+1. **Every change is a pull request.** Never push to `main`. When Vercel's check is green and `npm test` passes on your computer, you may merge it, with a merge commit. The owners do not want automated tests on GitHub, so do not add any. Never squash: the owners want the history.
 2. **Small commits,** one idea each, written as an instruction: "Fly behind the first row on phones".
 3. **No AI credits.** No co-author line, no "generated with", in commits, pull requests, code or pages.
 4. **People's names** go on the site only when the team gives them to you. Until then it says "Soon". The same goes for sponsors, prizes and dates: never make one up.
