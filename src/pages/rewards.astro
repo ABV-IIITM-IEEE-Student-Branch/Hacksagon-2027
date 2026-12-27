@@ -1,0 +1,54 @@
+---
+import Page from '../layouts/Page.astro';
+import Screen from '../components/Screen.astro';
+import Lines from '../components/Lines.astro';
+import Rupee from '../components/Rupee.astro';
+import NextPage from '../components/NextPage.astro';
+import { prizePool, gifts, winners } from '../content/rewards';
+
+const shots = Array.from({ length: winners.photos }, (_, i) => ({
+  style: `--x:${i % winners.across};--y:${Math.floor(i / winners.across)}`,
+  label: `Winners of ${winners.edition} with their prize, photo ${i + 1} of ${winners.photos}`,
+}));
+---
+
+<Page
+  title="Rewards, Hacksagon 2027"
+  description="The prize pool, what finalists take home, and past winners of Hacksagon."
+  ground="paper"
+  reading
+  photos={{ sheet: '/assets/winners.webp', grid: [4, 3, 1] }}
+>
+  <Screen name="r-open" ground="paper" height={2.2}>
+    <h1 class="at big sum l t" data-digits="inr" data-id="sum"><Rupee />{prizePool}</h1>
+    <p class="at lead left low" data-p>
+      is where the prize pool starts. Cash prizes, gadgets, goodies and more.
+    </p>
+  </Screen>
+
+  <Screen name="r-gifts" ground="red" inner="hung">
+    <h2 class="big title"><Lines of={['What you can win']} /></h2>
+    <ul class="gifts">
+      {
+        gifts.map(({ title, text }) => (
+          <li data-box="gift">
+            <h3 class="big l t">{title}</h3>
+            <p class="say" data-p>
+              {text}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </Screen>
+
+  <Screen name="r-wall" ground="red" inner="hung">
+    <h2 class="big title"><Lines of={['Past winners']} /></h2>
+    <p class="lead l t">Prize giving, {winners.edition}</p>
+    <ul class="wall">
+      {shots.map(({ style, label }) => <li data-box="shot" style={style} role="img" aria-label={label} />)}
+    </ul>
+  </Screen>
+
+  <NextPage href="/schedule" name="Schedule" ground="red" sun="ink" />
+</Page>

@@ -1,0 +1,45 @@
+---
+import Page from '../layouts/Page.astro';
+import Screen from '../components/Screen.astro';
+import Lines from '../components/Lines.astro';
+import NextPage from '../components/NextPage.astro';
+import { stages } from '../content/schedule';
+---
+
+<Page
+  title="Schedule, Hacksagon 2027"
+  description="Every date of Hacksagon 2027, from registration on 15 January to the finale on 26 to 28 March."
+  reading
+>
+  <!-- every article is one floor of the castle -->
+  <Screen name="c-climb" inner="climb">
+    <div class="floor">
+      <h1 class="big title"><Lines of={['Schedule']} /></h1>
+      <p class="lead" data-p>
+        From registration to the finale, one floor at a time. All dates are tentative.
+      </p>
+    </div>
+    {
+      stages.map(({ date, title, text, notes }) => (
+        <article class="floor">
+          <h2 class="big when l t">{date}</h2>
+          <h3 class="lead l t">{title}</h3>
+          <p class="say" data-p>
+            {text}
+          </p>
+          {notes && (
+            <ul>
+              {notes.map((note) => (
+                <li class="say" data-p>
+                  {note}
+                </li>
+              ))}
+            </ul>
+          )}
+        </article>
+      ))
+    }
+  </Screen>
+
+  <NextPage href="/sponsors" name="Sponsors" ground="red" sun="paper" />
+</Page>

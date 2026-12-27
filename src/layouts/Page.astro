@@ -1,0 +1,53 @@
+---
+import '../styles/site.css';
+import gothic from '../fonts/league-gothic.woff2?url';
+import montserrat from '../fonts/montserrat.woff2?url';
+import Curtain from '../components/Curtain.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** The colour the page opens on. */
+  ground?: 'ink' | 'red' | 'paper';
+  /** Set on pages with ordinary text over the canvas, so the drawing follows the scroll exactly. */
+  reading?: boolean;
+  /** A sheet of photographs and its grid: columns, rows, share of a cell's height that is picture. */
+  photos?: { sheet: string; grid: [number, number, number] };
+}
+
+const { title, description, ground = 'ink', reading = false, photos } = Astro.props;
+const number = { ink: 0, red: 1, paper: 2 }[ground];
+const colour = { ink: '#0D0D0D', red: '#B0121B', paper: '#FFFFFF' }[ground];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content={colour} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" href={gothic} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={montserrat} crossorigin />
+    <link rel="preload" as="image" href="/assets/ink.webp" />
+  </head>
+  <body data-g={number}>
+    <Curtain />
+    <div id="probe"></div>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <main
+      id="top"
+      tabindex="-1"
+      data-tight={reading ? '' : undefined}
+      data-shots={photos?.sheet}
+      data-album={photos?.grid.join(',')}
+    >
+      <slot />
+    </main>
+    <script>
+      import '../engine/main.js';
+    </script>
+  </body>
+</html>

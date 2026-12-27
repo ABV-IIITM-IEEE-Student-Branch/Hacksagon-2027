@@ -1,0 +1,58 @@
+---
+import Page from '../layouts/Page.astro';
+import Screen from '../components/Screen.astro';
+import Lines from '../components/Lines.astro';
+import NextPage from '../components/NextPage.astro';
+import { years, reasons, whoCanJoin, allLevels } from '../content/about';
+---
+
+<Page
+  title="About Hacksagon"
+  description="How Hacksagon began in 2020, how it has grown, why to take part and who can join."
+  ground="paper"
+  reading
+>
+  <Screen name="a-open" ground="paper" height={2.2}>
+    <h1 class="at big title left head"><Lines of={['India’s boldest', 'ideas, together']} /></h1>
+    <p class="at lead left low">
+      <Lines of={['Hacksagon unites fearless builders', 'across platforms to create the future.']} />
+    </p>
+  </Screen>
+
+  <Screen name="a-years" inner="years">
+    {
+      years.map(({ year, text }) => (
+        <article class="year">
+          <h2 class="big yr l t">{year}</h2>
+          <p class="lead" data-p>
+            {text}
+          </p>
+        </article>
+      ))
+    }
+  </Screen>
+
+  <Screen name="a-why" inner="why">
+    <h2 class="big title"><Lines of={['Why take part']} /></h2>
+    <div class="strips">
+      {
+        reasons.map(({ title, text }) => (
+          <article class="paper strip">
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </Screen>
+
+  <Screen name="a-who" inner="whom">
+    <h2 class="lead l t">Who can join</h2>
+    <ul class="big">
+      {whoCanJoin.map((line) => <li class="l t">{line}</li>)}
+    </ul>
+    <p class="lead" data-p>{allLevels}</p>
+  </Screen>
+
+  <NextPage href="/themes" name="Themes" ground="ink" sun="red" />
+</Page>
