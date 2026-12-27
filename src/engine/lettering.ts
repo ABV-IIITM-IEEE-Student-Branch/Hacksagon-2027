@@ -1,0 +1,465 @@
+/** The page's text, drawn on the canvas. Every line is painted once on a picture of its own screen; screens that are far away give their picture back. */
+
+import { X, Y, Z } from './dragon';
+import { DL, texture } from './draw/batch';
+import { pText, use } from './draw/programs';
+import { fill, flat } from './frame';
+import { $, F32, H, mix } from './maths';
+import { now } from './now';
+import { secs } from './page';
+import { G } from './stage';
+import { S } from './suns';
+import { calm, COL, dpr, ex, ey, f, gl, tall, u, vh } from './view';
+import { breath, ready } from './wait';
+
+const wordart = new Image();
+
+const P1 = new Path2D('M0 0H.5V.118H0ZM0 .228H.5V.342H0ZM.02 .5H.205L.52 1H.33L.02 .57Z');
+const P2 = new Path2D('M.04 .059H.16C.32 .059 .385 .15 .385 .285C.385 .43 .31 .535 .15 .535H.02');
+
+const pen = document.createElement('canvas'),
+  pg = pen.getContext('2d', { willReadFrequently: true })!;
+
+/** A line of text and everything the canvas needs to letter it. */
+export type Word = Record<string, any>;
+interface Sheet {
+  i: number;
+  list: Word[];
+  tex: WebGLTexture | null;
+  /** The size of that picture. */
+  W: number;
+  H: number;
+}
+export let pages: Sheet[] = [],
+  words: Word[] = [],
+  queue: Word[] = [];
+/** Places marked with data-box, and hanging papers, measured on the page. */
+export let spots = new Map<string, any[]>(),
+  papers: any[] = [];
+
+export const NONE = [];
+
+// a paragraph marked data-p is cut into the lines it takes on this screen, so each line can be lettered
+const cut = () => {
+  const all = [...document.querySelectorAll<any>('main [data-p]')];
+  if (!all.length) return;
+  const sets = all.map((el) => {
+      if (!el.words) el.words = el.textContent.trim().split(/\s+/);
+      el.textContent = '';
+      return el.words.map((w: string) => {
+        const s = document.createElement('span');
+        s.textContent = w + ' ';
+        el.append(s);
+        return s;
+      });
+    }),
+    rows = sets.map((s) => {
+      const r: string[][] = [];
+      let top = null;
+      for (const w of s) {
+        const t = w.offsetTop;
+        if (t !== top) {
+          r.push([]);
+          top = t;
+        }
+        r[r.length - 1].push(w.textContent.trim());
+      }
+      return r;
+    });
+  all.forEach((el, i) => {
+    el.textContent = '';
+    for (const r of rows[i]) {
+      const s = document.createElement('span');
+      s.className = 'l t';
+      if (el.dataset.hue) s.dataset.hue = el.dataset.hue;
+      s.textContent = r.join(' ');
+      el.append(s, ' ');
+    }
+  });
+};
+
+export function measure() {
+  cut();
+  document.body.classList.toggle('cloth', !tall);
+  pages.forEach((p) => p.tex && gl.deleteTexture(p.tex));
+  queue = [];
+  const boxes = new Map(),
+    box = (e) => {
+      if (!boxes.has(e)) boxes.set(e, e.getBoundingClientRect());
+      return boxes.get(e);
+    };
+  words = [...document.querySelectorAll<any>('.t')].map((el) => {
+    const home = el.closest('.in'),
+      r = el.getBoundingClientRect(),
+      b = home ? box(home) : { left: 0, top: 0 },
+      cs = getComputedStyle(el),
+      fs = parseFloat(cs.fontSize),
+      mark = el.dataset.img,
+      rs = el.querySelector('.rs'),
+      pad = Math.ceil(mark ? r.height * 0.1 : fs * 0.1 + 3),
+      sec = home ? secs.findIndex((s) => s.el.contains(el)) : -1;
+    return {
+      el,
+      id: el.dataset.id,
+      sec,
+      mark,
+      rs: rs ? rs.getBoundingClientRect().width : -1,
+      out: el.dataset.out !== undefined,
+      digits:
+        el.dataset.digits === undefined ? '' : '0123456789' + (el.dataset.digits === 'inr' ? ',\u20b9' : ''),
+      txt: el.dataset.text || el.textContent,
+      fs,
+      font: [cs.fontWeight, cs.fontFamily],
+      lead: parseFloat(cs.lineHeight),
+      top: parseFloat(cs.paddingTop),
+      rw: r.width,
+      rh: r.height,
+      pad,
+      x: r.left - b.left - pad,
+      y: r.top - b.top - pad + (sec < 0 ? 0 : secs[sec].O),
+      hue: el.dataset.hue,
+      on: el.dataset.on === undefined ? undefined : +el.dataset.on,
+      ans: el.closest('.ans')
+        ? [...document.querySelectorAll<any>('.ans')].indexOf(el.closest('.ans'))
+        : undefined,
+      free: null,
+      scale: 1,
+      hot: 0,
+      to: 0,
+      show: 1,
+      dy: 0,
+      dx: 0,
+      done: false,
+    };
+  });
+  const was = new Map(papers.map((p) => [p.el, p.o]));
+  papers = tall
+    ? []
+    : [...document.querySelectorAll<any>('main .paper')].map((el) => {
+        const r = el.getBoundingClientRect(),
+          b = box(el.closest('.in')),
+          sec = secs.findIndex((s) => s.el.contains(el));
+        return {
+          el,
+          sec,
+          x: r.left,
+          y: r.top - b.top + secs[sec].O,
+          w: r.width,
+          h: r.height,
+          z: +(el.dataset.z || -30),
+          o: was.get(el) || 0,
+          read: false,
+        };
+      });
+  spots = new Map();
+  document.querySelectorAll<any>('main [data-box]').forEach((el) => {
+    const r = el.getBoundingClientRect(),
+      b = box(el.closest('.in')),
+      sec = secs.findIndex((s) => s.el.contains(el)),
+      key = sec + el.dataset.box;
+    if (!spots.has(key)) spots.set(key, []);
+    spots.get(key)!.push({ el, x: r.left, y: r.top - b.top + secs[sec].O, w: r.width, h: r.height });
+  });
+  pages = Array.from({ length: secs.length + 1 }, (_, i) => ({
+    i,
+    list: words.filter((t) => t.sec === i - 1),
+    tex: null,
+    W: 1,
+    H: 1,
+  }));
+}
+
+function open(p) {
+  // lay one screen's lines out on a picture of their own
+  if (p.tex || !p.list.length) return;
+  const q = dpr,
+    max = Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE));
+  for (const t of p.list) {
+    t.done = false;
+    if (t.digits) {
+      pg.font = `${t.font[0]} ${t.fs * q}px ${t.font[1]}`;
+      t.cell = Math.ceil(
+        Math.max(...'0123456789'.split('').map((c) => pg.measureText(c).width)) + t.fs * 0.16 * q,
+      );
+      t.pw = t.cell * t.digits.length;
+    } else t.pw = Math.ceil((t.rw + t.pad * 2) * q);
+    t.pw = Math.min(max, t.pw);
+    t.ph = Math.ceil((t.rh + t.pad * 2) * q);
+  }
+  const W = Math.max(...p.list.map((t) => t.pw)) > 2044 ? max : 2048;
+  let x = 0,
+    y = 0,
+    row = 0;
+  for (const t of [...p.list].sort((a, b) => b.ph - a.ph)) {
+    if (x + t.pw > W) {
+      x = 0;
+      y += row + 2;
+      row = 0;
+    }
+    t.ax = x;
+    t.ay = y;
+    x += t.pw + 2;
+    row = Math.max(row, t.ph);
+    t.w = t.pw / q;
+    t.h = t.ph / q;
+  }
+  p.W = W;
+  p.H = Math.min(max, y + row);
+  p.tex = texture(null, false, p.W, p.H);
+  for (const t of p.list) {
+    t.page = p;
+    queue.push(t);
+  }
+}
+
+export function tend(v: number) {
+  // which screens to keep ready
+  for (const p of pages) {
+    if (!p.i) {
+      open(p);
+      continue;
+    }
+    const s = secs[p.i - 1],
+      a = v * vh - s.T,
+      near = a > -2.6 * vh && a < s.H + 1.2 * vh,
+      far = a < -5 * vh || a > s.H + 3.5 * vh;
+    if (near) open(p);
+    else if (far && p.tex) {
+      gl.deleteTexture(p.tex);
+      p.tex = null;
+      queue = queue.filter((t) => t.page !== p);
+      for (const t of p.list) t.done = false;
+    }
+  }
+}
+
+export function draw(t) {
+  const q = dpr,
+    g = pg,
+    pad = t.pad,
+    fs = t.fs;
+  pen.width = t.pw;
+  pen.height = t.ph;
+  g.fillStyle = '#000';
+  g.fillRect(0, 0, t.pw, t.ph);
+  g.globalCompositeOperation = 'lighter';
+  if (t.mark) {
+    const W = Math.ceil(t.rw * q),
+      Hh = Math.ceil(t.rh * q),
+      side = (w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] => {
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        return [c, c.getContext('2d', { willReadFrequently: true })!];
+      },
+      [full, a] = side(W, Hh),
+      z = 1 / 3,
+      [small, b] = side(Math.ceil(t.pw * z), Math.ceil(t.ph * z)),
+      dye = (c, col: string) => {
+        c.globalCompositeOperation = 'source-in';
+        c.fillStyle = col;
+        c.fillRect(0, 0, W, Hh);
+      },
+      w = t.rh * 0.052 * q * z;
+    a.imageSmoothingQuality = q > 1.5 ? 'medium' : 'high';
+    a.drawImage(wordart, 0, 0, W, Hh);
+    dye(a, '#0f0');
+    for (let i = 0; i < 20; i++) {
+      const h = (i / 20) * 6.2832,
+        r = i % 2 ? w : w * 0.92;
+      b.drawImage(full, pad * q * z + Math.cos(h) * r, pad * q * z + Math.sin(h) * r, W * z, Hh * z);
+      if (i % 4 === 0)
+        b.drawImage(
+          full,
+          pad * q * z + Math.cos(h) * r * 0.5,
+          pad * q * z + Math.sin(h) * r * 0.5,
+          W * z,
+          Hh * z,
+        );
+    }
+    for (let i = 0; i < 3; i++) g.drawImage(small, 0, 0, t.pw, t.ph);
+    dye(a, '#f00');
+    g.drawImage(full, pad * q, pad * q);
+  } else {
+    g.font = `${t.font[0]} ${fs * q}px ${t.font[1]}`;
+    g.lineJoin = 'round';
+    const m = g.measureText('2'),
+      up = m.fontBoundingBoxAscent,
+      base = (pad + t.top) * q + (t.lead * q - up - m.fontBoundingBoxDescent) / 2 + up,
+      x = pad * q + Math.max(0, t.rs) * q,
+      capH = m.actualBoundingBoxAscent,
+      gap = fs * (fs > 40 ? 0.15 : 0.34) * q;
+    const each = (fn) => {
+        if (t.digits)
+          for (let i = 0; i < t.digits.length; i++) {
+            const c = t.digits[i];
+            if (i < 11) fn(c, t.cell * (i + 0.5) - g.measureText(c).width / 2);
+          }
+        else fn(t.txt, x);
+      },
+      coin = t.digits.length > 11 ? t.cell * 11.5 - capH * 0.26 : pad * q;
+    const ink = (col, w: number) => {
+      g.fillStyle = g.strokeStyle = col;
+      each((s: string, x: number) => {
+        if (w) {
+          g.lineWidth = w;
+          g.strokeText(s, x, base);
+        }
+        g.fillText(s, x, base);
+      });
+      if (t.rs >= 0) {
+        g.save();
+        g.translate(coin, base - capH);
+        g.scale(capH, capH);
+        g.lineWidth = 0.155 + (w || 0) / capH;
+        g.stroke(P2);
+        if (w) {
+          g.lineWidth = w / capH;
+          g.stroke(P1);
+        }
+        g.fill(P1);
+        g.restore();
+      }
+    };
+    ink('#0f0', gap);
+    ink('#f00', 0);
+    if (t.out) {
+      g.strokeStyle = '#00f';
+      g.lineWidth = 2.4 * q;
+      g.strokeText(t.txt, x, base);
+    }
+    t.base = base / q - pad;
+  }
+  gl.bindTexture(gl.TEXTURE_2D, t.page.tex);
+  gl.texSubImage2D(gl.TEXTURE_2D, 0, t.ax, t.ay, gl.RGB, gl.UNSIGNED_BYTE, pen);
+  t.done = true;
+}
+
+/** Paints the lines of the screen you are on, then the others while there is time. */
+export const letter = async (ms: number) => {
+  const until = performance.now() + ms,
+    here = Math.max(
+      0,
+      secs.findIndex((q) => now.scroll < q.T + q.H),
+    ),
+    far = (t) => Math.abs(Math.max(0, t.sec) - here);
+  queue.sort((a, b) => far(a) - far(b));
+  while (queue.length && (far(queue[0]) < 1 || performance.now() < until)) {
+    await breath();
+    draw(queue.shift());
+  }
+};
+
+/** The big wordmark, for pages that have one. */
+export const wordmark = () => {
+  if (!$('[data-img]')) return;
+  if (!wordart.src) wordart.src = $('[data-img]')!.dataset.img!;
+  return ready(wordart);
+};
+
+const tone = (t, g: number) => (g === 2 ? (t.hue === 'red' ? 1 : 0) : 2);
+
+export const wake = F32(24);
+const was = F32(12);
+
+const zero = F32(24);
+
+export function type(c: number, bar: number) {
+  let p;
+  for (const g of pages) {
+    if (!g.tex || g.i < 1 !== !!bar) continue;
+    let bound = false;
+    for (const t of g.list) {
+      if (!t.done || t.show <= 0.004 || (t.free && !secs[t.sec].on)) continue;
+      const sc = t.scale,
+        w = t.w * sc,
+        h = t.h * sc,
+        y = t.free ? t.free[1] - h / 2 : (bar ? t.y : t.y - c) + t.dy;
+      if (y > vh || y + h < 0) continue;
+      if (!p) {
+        p = use(pText);
+        flat();
+        gl.uniform1f(p.uG, 1 / (2 * (95 * u) ** 2));
+        gl.uniform4fv(p.uW, bar ? zero : wake);
+        gl.uniform3fv(p.uG0, COL[S.g]);
+        gl.uniform3fv(p.uG1, COL[S.c]);
+      }
+      if (!bound) {
+        gl.bindTexture(gl.TEXTURE_2D, g.tex);
+        bound = true;
+      }
+      t.hot += (t.to - t.hot) * 0.2;
+      const paperText = t.on !== undefined,
+        a = COL[paperText ? t.on : tone(t, S.g)],
+        b = COL[paperText ? t.on : tone(t, S.c)];
+      if (t.hot > 0.01) {
+        const h = t.hot,
+          r = COL[S.g === 1 && !paperText ? 2 : 1];
+        gl.uniform3f(p.uC0, mix(a[0], r[0], h), mix(a[1], r[1], h), mix(a[2], r[2], h));
+      } else gl.uniform3fv(p.uC0, a);
+      gl.uniform3fv(p.uC1, b);
+      gl.uniform4f(
+        p.uO,
+        t.out && S.g === 0 && !calm ? (t.lit === undefined ? S.y : t.lit) : 1e6,
+        t.show,
+        paperText ? 0 : 1,
+        0,
+      );
+      const x = t.free ? t.free[0] - w / 2 : t.x + t.dx + (t.still ? 0 : t.hot * 26 * u);
+      if (t.digits) {
+        let n = String(t.value | 0),
+          at = x;
+        if (t.digits.length > 10)
+          n =
+            '\u20b9' +
+            (n.length > 3 ? n.slice(0, -3).replace(/\B(?=(\d\d)+$)/g, ',') + ',' + n.slice(-3) : n);
+        const cw = t.cell / dpr,
+          st = cw - t.fs * 0.13;
+        for (const c of n) {
+          const d = t.digits.indexOf(c),
+            lean = c === ',' ? st * 0.27 : 0;
+          at -= lean;
+          gl.uniform4f(p.uA, (t.ax + d * t.cell) / g.W, t.ay / g.H, t.cell / g.W, t.ph / g.H);
+          gl.uniform4f(p.uB, Math.round(at * dpr) / dpr, Math.round(y * dpr) / dpr, cw, t.h);
+          fill();
+          at += st - lean;
+        }
+      } else {
+        gl.uniform4f(p.uA, t.ax / g.W, t.ay / g.H, t.pw / g.W, t.ph / g.H);
+        gl.uniform4f(p.uB, Math.round(x * dpr) / dpr, Math.round(y * dpr) / dpr, w, h);
+        fill();
+      }
+    }
+  }
+}
+
+export function stir(dt: number) {
+  // letters lean with whatever swims past them
+  for (let i = 0; i < 6; i++) {
+    const j = Math.round((i * 90 + 40) / DL),
+      w = f / (f - Z[j]),
+      x = ex + (X[j] - ex) * w,
+      y = ey + (Y[j] - ey) * w,
+      near = Math.exp(-((Z[j] / (190 * u)) ** 2)),
+      g = 0.017 * near,
+      q = Math.min(1, dt * 9),
+      lim = 15 * u;
+    let dx = ((x - was[i * 2]) / dt) * g,
+      dy = ((y - was[i * 2 + 1]) / dt) * g;
+    const l = H(dx, dy);
+    if (l > lim) {
+      dx *= lim / l;
+      dy *= lim / l;
+    }
+    if (l > 400 || calm) dx = dy = 0;
+    wake[i * 4] = x;
+    wake[i * 4 + 1] = y;
+    wake[i * 4 + 2] += (dx - wake[i * 4 + 2]) * q;
+    wake[i * 4 + 3] += (dy - wake[i * 4 + 3]) * q;
+    was[i * 2] = x;
+    was[i * 2 + 1] = y;
+  }
+  const h = G.hand;
+  h.vx *= 0.9;
+  h.vy *= 0.9;
+}

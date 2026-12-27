@@ -1,0 +1,121 @@
+/** What the curtain across the top and the map behind the red sun do. Their links come from src/content/pages. */
+
+import { $ } from './maths';
+import { calm } from './view';
+
+/** Set by the engine once it runs: go(href, x, y) travels to a page, ready(href) fetches it beforehand. */
+export const trip = {
+  go: null as null | ((href: string, x: number, y: number) => boolean),
+  ready: null as null | ((href: string) => void),
+};
+
+const rail = $('.rail')!,
+  more = $('.more')!,
+  knob = $('.more .flap')!,
+  drop = $('#drop')!,
+  map = $<HTMLDialogElement>('#map')!,
+  sun = $('#open')!;
+const here = () => location.pathname.replace(/(\/index\.html|\/)$/, '') || '/';
+
+// where you are
+export const mark = () => {
+  const at = here();
+  document
+    .querySelectorAll('.rail nav a, #map a')
+    .forEach((a) =>
+      a.getAttribute('href') === at
+        ? a.setAttribute('aria-current', 'page')
+        : a.removeAttribute('aria-current'),
+    );
+  knob.classList.toggle(
+    'here',
+    [...drop.children].some((a) => a.getAttribute('href') === at && getComputedStyle(a).display !== 'none'),
+  );
+  $('.brand')!.textContent = at === '/' ? 'Dragonverse 2027' : 'Hacksagon 2027';
+};
+
+// it lifts out of the way while you read down, and drops back when you turn round
+let last = scrollY,
+  run = 0,
+  wind = 0,
+  rest = 0;
+export const lift = (on) => {
+  rail.classList.toggle('up', on);
+  if (on) fold(false);
+};
+addEventListener(
+  'scroll',
+  () => {
+    const y = scrollY,
+      d = y - last;
+    last = y;
+    run = d * run > 0 ? run + d : d;
+    if (y < 80 || run < -60) lift(false);
+    else if (run > 80) lift(true);
+    if (calm) return;
+    const w = Math.max(-24, Math.min(34, Math.round(d * 0.5)));
+    if (Math.abs(w - wind) > 3) rail.style.setProperty('--w', String((wind = w)));
+    clearTimeout(rest);
+    rest = setTimeout(() => rail.style.setProperty('--w', String((wind = 0))), 110);
+  },
+  { passive: true },
+);
+rail.addEventListener('pointerenter', () => lift(false));
+
+const fold = (on) => {
+  drop.classList.toggle('on', on);
+  knob.setAttribute('aria-expanded', on);
+};
+let shut = 0;
+knob.onclick = () => fold(!drop.classList.contains('on'));
+more.onpointerenter = (e) => {
+  clearTimeout(shut);
+  if (e.pointerType === 'mouse') setTimeout(() => more.matches(':hover') && fold(true), 90);
+};
+more.onpointerleave = () => {
+  shut = setTimeout(() => fold(false), 260);
+};
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && drop.classList.contains('on')) {
+    fold(false);
+    knob.focus();
+  }
+});
+addEventListener('pointerdown', (e) => {
+  if (!more.contains(e.target as Node)) fold(false);
+});
+
+sun.onclick = () => {
+  map.showModal ? map.showModal() : map.setAttribute('open', '');
+  (map.querySelector<HTMLElement>('[aria-current]') || map.querySelector('a'))!.focus();
+};
+const close = () => (map.close ? map.close() : map.removeAttribute('open'));
+map.addEventListener('click', (e) => {
+  if (e.target === map || (e.target as Element).closest('.shut')) close();
+});
+
+// links inside the site travel through a sun instead of loading a new page. If anything is missing, they are ordinary links
+const ours = (t) => {
+  const a = t.closest && t.closest('a[href]');
+  return a && a.origin === location.origin && !a.target && !a.hasAttribute('download') ? a : null;
+};
+addEventListener('click', (e) => {
+  const a = ours(e.target);
+  if (!a) return;
+  if (map.contains(a)) close();
+  fold(false);
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !trip.go) return;
+  const r = a.getBoundingClientRect();
+  if (trip.go(a.href, e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2))
+    e.preventDefault();
+});
+for (const n of ['pointerover', 'touchstart', 'focusin'])
+  addEventListener(
+    n,
+    (e) => {
+      const a = ours(e.target);
+      if (a && trip.ready) trip.ready(a.href);
+    },
+    { passive: true },
+  );
+mark();
