@@ -10,7 +10,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check --minimumSeverity warning",
-    "format": "prettier --write src",
+    "test": "astro build --silent && node tools/test.mjs",
+    "look": "astro build --silent && node tools/look.mjs",
+    "format": "prettier --write src tools/**/*.{js,mjs}",
     "drawings": "node tools/drawings/make.mjs",
     "photos": "node tools/photos.mjs"
   },
