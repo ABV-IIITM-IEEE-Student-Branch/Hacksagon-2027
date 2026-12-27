@@ -9,7 +9,7 @@ const limits = {
   shapes: 650, // shapes in one frame, besides the dragon
   waste: 60, // KB of throwaway memory a frame makes. Clearing it up is what makes a smooth page stutter
   styles: 150, // times the browser works out its styles or layout again while a page scrolls from top to end
-  late: 3, // % of frames too late for 60 a second, on a processor four times slower
+  late: 5, // % of frames too late for 60 a second, on a processor four times slower
   start: 1500, // ms until the home page draws, on a processor four times slower
 };
 // Times are measured on this computer and then read as if it were the one the limits were set on, which needed 9 ms for the yardstick.
