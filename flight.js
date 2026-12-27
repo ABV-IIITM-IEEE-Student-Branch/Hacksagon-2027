@@ -11,14 +11,15 @@
    c     1 = measured from the centre of the screen, so circles stay circles. 2 = the same, squeezed to fit narrow screens
    S, N  another [x, y, z] for squarish windows, and for tall ones such as phones
    m     size of the dragon here
+   b, w  1 = count v and at from the last screen of a tall section, 1 = the point is a true position in space
 
    suns  each sun swells until it is the next page.  way: where it travels.  ball: [starts to settle, settled].  swell: [starts, fills the screen] */
 window.FLIGHT = (() => {
   const K = 0, R = 1, W = 2;
   const ring = (from, to, step, z0, z1, o) => { const l = []; for (let a = from; a <= to + .01; a += step) { const q = (a - from) / (to - from), r = a * Math.PI / 180; l.push([720 + 325 * Math.cos(r), 500 + 325 * Math.sin(r), z0 + (z1 - z0) * q, { c: 1, at: 0, n: 1, m: .8, a: .3, ...o }]); } return l; };
   const closed = ring(-88, 278, 18.3, -40, 40); closed[closed.length - 1][3].v = .72;
-  // round the pagoda, bottom to top
-  const coil = []; for (let i = 0; i <= 20; i++) { const a = -.2 + i * .62, t = i / 20; coil.push([1080 + 168 * Math.cos(a) * (1 - t * .16), 742 - 400 * t, 160 * Math.sin(a), { at: 0, m: .72, a: .35, N: [930 + 300 * Math.cos(a) * (1 - t * .16), 712 - 170 * t, 150 * Math.sin(a)] }]); }
+  // down and round the castle keep. w: 1 = true position in space, b: 1 = measured from the last screen of this section
+  const coil = []; for (let i = 0; i <= 22; i++) { const t = i / 22, y = -640 + 850 * t, a = 2.62 - (22 - i) * .62, rx = 156 + 128 * t, rz = 146 + 100 * t, o = { b: 1, w: 1, c: 1, at: 0, m: .76, a: .35, S: [1010 + rx * .78 * Math.cos(a), y, rz * .78 * Math.sin(a)], N: [800 + rx * .84 * Math.cos(a), -70 + 730 * t, rz * .84 * Math.sin(a)] }; if (i === 0) o.v = -1.3; if (i === 11) o.v = -.86; if (i === 22) o.v = -.16; coil.push([1010 + rx * Math.cos(a), y, rz * Math.sin(a), o]); }
 
   const SECTIONS = [
     { id: 'hero', rest: .3, points: [
@@ -96,10 +97,10 @@ window.FLIGHT = (() => {
       [980, 210, 70, { at: 0 }], [1220, 330, 60, { at: .1 }], [1400, 520, 20, { at: .35 }], [1480, 760, -40, { at: .7 }]],
       suns: [{ ground: W, sun: R, x: 720, y: 500, r: 268, z: -900, c: 1, ball: [-.35, .25], swell: [1.02, 1.56] }] },
 
-    { id: 'end', rest: .68, points: [
-      [1470, 420, -60, { at: 0, m: .72 }], [1420, 640, -30, { at: 0, m: .72 }], ...coil, [905, 300, 60, { at: 0, m: .72, n: -1, N: [650, 512, 60] }], [840, 262, 80, { at: 0, m: .72, n: -1, N: [530, 486, 70] }],
-      [800, 232, 85, { at: 0, v: .62, m: .72, n: -1, look: [-1, .06, .1], N: [462, 452, 80] }]],
-      suns: [{ ground: R, sun: W, x: 610, y: 262, r: 150, z: -2500, ball: [-.4, .3], N: { x: 420, y: 474, r: 112 } }] }
+    { id: 'end', rest: 1.5, points: [
+      [1560, -520, -60, { b: 1, at: 0, m: .76 }], [1400, -660, 40, { b: 1, at: 0, m: .76 }], [1210, -668, 130, { b: 1, at: 0, w: 1, c: 1, m: .76, N: [960, -170, 110] }], ...coil,
+      [716, 202, 110, { b: 1, at: 0, v: .2, m: .76, look: [-1, .04, .1], n: -1, S: [846, 202, 130], N: [397, 512, 90] }], [690, 188, 105, { b: 1, at: 0, v: .6, m: .76, look: [-1, .04, .1], n: -1, S: [824, 188, 125], N: [376, 500, 90] }]],
+      suns: [{ ground: R, sun: W, z: -2500, ball: [-.4, .1], way: [[-.3, 1010, 380, 230], [.45, 1010, 360, 220], [1.1, 650, 214, 132]], N: { way: [[-.3, 740, 400, 230], [.4, 740, 440, 220], [1.05, 237, 512, 145]] }, S: { way: [[-.3, 1060, 380, 210], [.45, 1060, 360, 200], [1.1, 880, 215, 150]] } }] }
   ];
   return { SECTIONS, L0: 4030 };
 })();
