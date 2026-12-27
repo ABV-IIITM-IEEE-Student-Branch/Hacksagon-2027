@@ -111,11 +111,11 @@ section {
 }
 .say {
   font-weight: 700;
-  font-size: clamp(15px, 1.35vw, 21px);
+  font-size: clamp(min(15px, 4.3vw), 1.35vw, 21px);
 }
 .lead {
   font-weight: 700;
-  font-size: clamp(17px, 2.1vw, 34px);
+  font-size: clamp(min(17px, 4.35vw), 2.1vw, 34px);
   line-height: 1.28;
 }
 .left {

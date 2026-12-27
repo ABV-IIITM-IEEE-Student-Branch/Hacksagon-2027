@@ -1,6 +1,42 @@
 # Tools
 
-Both use the Chrome or Edge you already have, hidden in the background. If it is somewhere unusual, set `BROWSER_PATH` to it.
+They all use the Chrome or Edge you already have, hidden in the background. If it is somewhere unusual, set `BROWSER_PATH` to it.
+
+## See a change on every window
+
+```
+npm run look -- /team
+```
+
+builds the site and puts pictures of the page, from top to end, side by side in `looks/`: one sheet for a desktop, one for a phone.
+
+| To see | Run |
+|---|---|
+| every page at once | `npm run look` |
+| exact moments, 0 is the top and 1 the end | `npm run look -- /team 0.3 0.35` |
+| other windows | `npm run look -- /team --on=tablet,sideways,small,tiny,square` |
+| a window of your own | `npm run look -- /team --on=412x915` |
+| a later moment of the animation, in seconds | `npm run look -- /team 0.3 --time=9` |
+
+## Check a change
+
+```
+npm test
+```
+
+builds the site and checks it in about a minute. `npm test -- speed` runs one part.
+
+| Part | What it checks |
+|---|---|
+| `files` | sizes of everything a visitor downloads, no new library, no broken link |
+| `pages` | every page in seven windows: no errors, no sideways scrolling, no text outside the window |
+| `touch` | page travel, curtain, menu, and every character that answers a hand |
+| `quiet` | the page sleeps when nobody is there, memory does not grow, battery saver, less motion, no graphics |
+| `speed` | code per frame, draw calls, shapes, no layout reads, real frames on a slowed processor, start-up |
+
+The limits are at the top of `tools/checks/files.mjs` and `tools/checks/speed.mjs`. When something goes over one, make the page lighter. Do not raise the limit.
+
+Close heavy programs before you trust a failed `speed`, and run that part alone a second time.
 
 ## Change or add a drawing
 
