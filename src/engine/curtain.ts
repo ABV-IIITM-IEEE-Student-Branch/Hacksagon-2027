@@ -36,8 +36,14 @@ export const mark = () => {
 // it lifts out of the way while you read down, and drops back when you turn round
 let last = scrollY,
   run = 0,
-  wind = 0,
   rest = 0;
+
+/** How far the strips are blown back, in degrees. Only a few values, never one per frame: every change makes the browser style the whole curtain again. */
+let wind = 0;
+const blow = (degrees: number) => {
+  if (degrees !== wind) rail.style.setProperty('--w', String((wind = degrees)));
+};
+
 export const lift = (on) => {
   rail.classList.toggle('up', on);
   if (on) fold(false);
@@ -52,10 +58,9 @@ addEventListener(
     if (y < 80 || run < -60) lift(false);
     else if (run > 80) lift(true);
     if (calm) return;
-    const w = Math.max(-24, Math.min(34, Math.round(d * 0.5)));
-    if (Math.abs(w - wind) > 3) rail.style.setProperty('--w', String((wind = w)));
+    if (Math.abs(d) > 10) blow(d > 0 ? 24 : -18);
     clearTimeout(rest);
-    rest = setTimeout(() => rail.style.setProperty('--w', String((wind = 0))), 110);
+    rest = setTimeout(() => blow(0), 110);
   },
   { passive: true },
 );
@@ -65,17 +70,28 @@ const fold = (on) => {
   drop.classList.toggle('on', on);
   knob.setAttribute('aria-expanded', on);
 };
-let shut = 0;
-knob.onclick = () => fold(!drop.classList.contains('on'));
+let soon = 0,
+  opened = 0;
+knob.onclick = () => {
+  clearTimeout(soon);
+  // a mouse opens it on the way to the click. That click must not close it again
+  if (performance.now() - opened > 500) fold(!drop.classList.contains('on'));
+};
 more.onpointerenter = (e) => {
-  clearTimeout(shut);
-  if (e.pointerType === 'mouse') setTimeout(() => more.matches(':hover') && fold(true), 90);
+  clearTimeout(soon);
+  if (e.pointerType !== 'mouse') return;
+  soon = setTimeout(() => {
+    if (!drop.classList.contains('on')) opened = performance.now();
+    fold(true);
+  }, 90);
 };
 more.onpointerleave = () => {
-  shut = setTimeout(() => fold(false), 260);
+  clearTimeout(soon);
+  soon = setTimeout(() => fold(false), 260);
 };
 addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && drop.classList.contains('on')) {
+    clearTimeout(soon);
     fold(false);
     knob.focus();
   }
