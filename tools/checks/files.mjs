@@ -55,5 +55,16 @@ export async function files(site, check) {
       if (!all.includes(name) || (id && !markup[name].includes(`id="${id}"`)))
         lost.push(`${address} in ${file}`);
     }
+  // the sun at the end of a page fills the window, so the next page must open on its colour
+  const wrong = [];
+  const opening = (text) => text.match(/<body[^>]* data-g="(\d)"/)?.[1];
+  for (const [file, text] of Object.entries(markup)) {
+    const last = text.match(/<section[^>]*data-s="next"[^>]*>/)?.[0];
+    const leads = last && text.slice(text.indexOf(last)).match(/href="([^"#]*)"/)?.[1];
+    if (!leads) continue;
+    const target = markup[leads === '/' ? 'index.html' : `${leads.slice(1)}/index.html`];
+    if (target && last.match(/data-n="(\d)"/)?.[1] !== opening(target)) wrong.push(`${file} to ${leads}`);
+  }
+  check('every last sun has the colour of the next page', !wrong.length, wrong.join(', '));
   check('every link leads somewhere', !lost.length, lost.slice(0, 4).join(', '));
 }

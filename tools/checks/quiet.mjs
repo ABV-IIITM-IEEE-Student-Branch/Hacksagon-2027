@@ -29,6 +29,8 @@ export async function quiet(site, check) {
     'a page left alone stops drawing',
     (await page.run('scene.running')) && (await page.until('!scene.running', 8000)),
   );
+  const moving = await page.run(`document.getAnimations().filter((a) => a.playState === 'running').length`);
+  check('and nothing else on it keeps moving', !moving, moving || '');
   await page.run('scrollTo(0, 300)');
   check('and wakes when you scroll', await page.until('scene.running', 1000));
   await page.close();

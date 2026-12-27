@@ -28,8 +28,8 @@ builds the site and checks it in about a minute. `npm test -- speed` runs one pa
 
 | Part | What it checks |
 |---|---|
-| `files` | sizes of everything a visitor downloads, no new library, no broken link |
-| `pages` | every page in seven windows: no errors, no sideways scrolling, no text outside the window |
+| `files` | sizes of everything a visitor downloads, no new library, no broken link, the last sun of a page has the colour of the next page |
+| `pages` | every page in seven windows: no errors, no sideways scrolling, no text outside the window, colours that follow each other |
 | `touch` | page travel, curtain, menu, and every character that answers a hand |
 | `quiet` | the page sleeps when nobody is there, memory does not grow, battery saver, less motion, no graphics |
 | `speed` | code and throwaway memory per frame, draw calls, shapes, no layout reads, no new styles while scrolling, real frames on a slowed processor, start-up |
