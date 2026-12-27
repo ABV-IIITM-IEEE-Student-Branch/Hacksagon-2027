@@ -154,7 +154,11 @@ export async function openBrowser({ graphics = false } = {}) {
       await ask('Browser.close').catch(() => {});
       await Promise.race([gone, wait(3000)]);
       child.kill();
-      rmSync(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+      try {
+        rmSync(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+      } catch {
+        // Windows may still hold on to it. That is no reason to fail a test
+      }
     },
   };
 }
