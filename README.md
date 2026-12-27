@@ -22,6 +22,8 @@ Then open http://localhost:4321. Pages refresh by themselves when you save.
 | `npm run preview` | shows the finished site |
 | `npm run check` | finds mistakes in the content files and pages |
 | `npm run format` | tidies the code |
+| `npm run drawings` | redraws the sheet with every character, see `tools/README.md` |
+| `npm run photos` | puts a folder of photographs on one sheet, see `tools/README.md` |
 
 Every merge to `main` goes live on Vercel. Every pull request gets a preview link.
 
@@ -53,6 +55,7 @@ Everything a team member is likely to change is in `src/content/`. Open the file
 | `src/engine/screens/` | one object per screen: where the dragon flies, how the sun grows, what the characters do |
 | `src/engine/` | the engine that draws them |
 | `public/assets/` | the drawings on one sheet, photographs and logos |
+| `tools/` | the scripts that make the drawings and the photograph sheets |
 
 ## How the drawing works
 
