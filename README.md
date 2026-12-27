@@ -2,6 +2,16 @@
 
 The Dragonverse website. One drawn dragon flies through every page as you scroll, and a cast of ink characters lives on every screen.
 
+Live: https://hacksagon-2027.vercel.app
+
+| You want to | Read |
+|---|---|
+| change words, names, dates or links | [the table below](#change-the-content) |
+| understand the site, add a page, move the dragon | [How the website works](docs/how-it-works.md) |
+| make something new in 3D, like the dragon and the castle | [the 3D guide](docs/3d-guide.md) |
+| change drawings or photographs, take pictures, run the tests | [Tools](tools/README.md) |
+| work on it as, or with, an AI agent | [AGENTS.md](AGENTS.md) |
+
 **Stack:** [Astro](https://astro.build) for the pages, TypeScript for the content, one small WebGL engine for the drawing, Vercel for hosting. Astro turns the pages into plain HTML and adds no code of its own to them.
 
 ## Run it
@@ -18,14 +28,14 @@ Then open http://localhost:4321. Pages refresh by themselves when you save.
 | Command | What it does |
 |---|---|
 | `npm run dev` | runs the site on your computer |
-| `npm run build` | makes the finished site in `dist/` |
-| `npm run preview` | shows the finished site |
-| `npm run check` | finds mistakes in the content files and pages |
+| `npm run check` | finds typing mistakes in the content files and pages |
+| `npm test` | builds the site and checks every page, link, size and frame, in about a minute |
+| `npm run look -- /team` | takes pictures of a page on a desktop and a phone, in `looks/` |
+| `npm run build`, `npm run preview` | makes the finished site in `dist/`, and shows it |
 | `npm run format` | tidies the code |
-| `npm run drawings` | redraws the sheet with every character, see `tools/README.md` |
-| `npm run photos` | puts a folder of photographs on one sheet, see `tools/README.md` |
+| `npm run drawings`, `npm run photos` | remake the sheet of characters and the sheets of photographs |
 
-Every merge to `main` goes live on Vercel. Every pull request gets a preview link.
+`npm test`, `look`, `drawings` and `photos` use the Chrome or Edge you already have.
 
 ## Change the content
 
@@ -44,43 +54,34 @@ Everything a team member is likely to change is in `src/content/`. Open the file
 | the About page | `about.ts` |
 | the pages in the curtain and the menu | `pages.ts` |
 
-## Where the rest is
+**The team page** is a list of rows. Each person has a name, a role if you like, and something their figure holds:
+
+```ts
+{ name: 'Soon', role: 'Webmaster', with: 'laptop' },
+```
+
+`with` can be `laptop`, `robot`, `drone`, `lantern`, `tea`, `pouch`, `brush`, `letter`, `crane`, or `cheer` for raised arms.
+
+## Publish a change
+
+1. Make a branch and commit in small steps.
+2. Run `npm run check` and `npm test`.
+3. Open a pull request. Vercel answers with a preview link: open it on your phone.
+4. Merge it with a merge commit. A minute later it is live.
+
+## Where things are
 
 | Folder | What it holds |
 |---|---|
+| `src/content/` | the words |
 | `src/pages/` | one file per page |
-| `src/components/` | the curtain, a screen, the sun that leads to the next page |
-| `src/layouts/Page.astro` | what every page shares |
+| `src/components/`, `src/layouts/` | the curtain, a screen, the sun that leads to the next page, what every page shares |
 | `src/styles/` | type, layout and colours |
-| `src/engine/screens/` | one object per screen: where the dragon flies, how the sun grows, what the characters do |
-| `src/engine/` | the engine that draws them |
+| `src/engine/` | the engine that draws the dragon and the characters |
+| `src/engine/screens/` | one file per page: where the dragon flies, how the sun grows, what the characters do |
 | `public/assets/` | the drawings on one sheet, photographs and logos |
-| `tools/` | the scripts that make the drawings and the photograph sheets |
-
-## How the drawing works
-
-A page is a stack of screens. `<Screen name="hero">` in a page is drawn by `hero` in `src/engine/screens/`:
-
-```ts
-export const hero: Screen = {
-  points: [[900, 520, -3300], …], // the dragon's head passes here: across, down, depth
-  suns: [{ ground: INK, sun: RED, … }], // this sun swells into the next screen
-  draw(G) { … }, // the characters, every frame
-};
-```
-
-`src/engine/types.ts` explains every option, and `src/engine/stage.ts` everything `G` can draw. Hover a name in VS Code to read it. To move the dragon, change its points and save: the page redraws.
-
-The engine itself, in the order a frame is made:
-
-| File | Job |
-|---|---|
-| `start.ts`, `loop.ts`, `travel.ts` | starting up, running only while someone is there, moving between pages |
-| `view.ts`, `page.ts`, `layout.ts` | the window, the screens on the page, the camera |
-| `path.ts`, `dragon.ts` | the dragon's line through space, its body and head |
-| `lettering.ts` | the page's text on the canvas |
-| `stage.ts`, `suns.ts` | what characters can draw with, and the suns |
-| `frame.ts`, `draw/` | putting it all on the screen |
+| `docs/` | the guides, and a [catalogue of every drawing](docs/pictures/drawings.webp) |
+| `tools/` | drawings, photographs, pictures, tests |
 
 ## Still to be replaced
 
