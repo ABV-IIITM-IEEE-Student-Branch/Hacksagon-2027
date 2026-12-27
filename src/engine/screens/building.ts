@@ -170,6 +170,45 @@ export const building = (fine = true) => {
       );
   };
 
+  /** A line round the top of a box. 'tLine' is plain ink. 'tRail' has a paper line in it, so it also shows on an ink screen. */
+  const rim = (cx: number, cz: number, A: number, B: number, h: number, size = 7, name = 'tLine') => {
+    for (let j = 0; j < 4; j++)
+      edge(
+        4,
+        size,
+        (i, o) => {
+          side(cx, cz, A, B, j, -1 + i / 2);
+          set(o, 0, h);
+        },
+        { side: j, least: -0.2, near: 2 },
+        name,
+      );
+  };
+
+  /** Inked lines along the four corners of a box, from A x B at height h to At x Bt at height ht. */
+  const corners = (
+    cx: number,
+    cz: number,
+    A: number,
+    B: number,
+    h: number,
+    At: number,
+    Bt: number,
+    ht: number,
+    size = 6,
+  ) => {
+    for (let j = 0; j < 4; j++)
+      edge(
+        1,
+        size,
+        (i, o) => {
+          side(cx, cz, mix(A, At, i), mix(B, Bt, i), j, -1);
+          set(o, 0, mix(h, ht, i));
+        },
+        { side: j, corner: true, least: -0.4, near: 2 },
+      );
+  };
+
   /** A tiled roof. Its eaves reach A x B at height h and turn up by `up` at the corners. It narrows to At x Bt, H higher. Aw x Bw is the wall it sits on. */
   const roof = (
     cx: number,
@@ -388,5 +427,21 @@ export const building = (fine = true) => {
     drawing('spire', h, size, { held: 0.985, swing: 0.006, pace: 0.7 });
   };
 
-  return { model, side, along, set, surface, edge, drawing, wall, lid, roof, gable, house, spire };
+  return {
+    model,
+    side,
+    along,
+    set,
+    surface,
+    edge,
+    drawing,
+    wall,
+    lid,
+    rim,
+    corners,
+    roof,
+    gable,
+    house,
+    spire,
+  };
 };
