@@ -1,6 +1,6 @@
 # Hacksagon 2027
 
-Motion study for the Dragonverse website: one drawn dragon that flies through the page as you scroll.
+The Dragonverse website. One drawn dragon flies through the whole page as you scroll, and a cast of ink characters lives on every screen.
 
 Plain HTML, CSS and JavaScript. There is no build step and nothing to install.
 
@@ -20,14 +20,17 @@ On Vercel, import this repository, leave the build settings empty and deploy.
 
 | File | What it holds |
 |---|---|
-| `index.html` | the text and the layout |
-| `flight.js` | the dragon's path, the suns and the clouds. Change the numbers here to change the flight |
+| `index.html` | all the text: dates, tracks, questions, contacts |
+| `flight.js` | where the dragon flies on each screen, and how each sun grows into the next page |
+| `cast.js` | what the characters do: cranes, koi, builders, boat, lanterns, banners |
 | `scene.js` | the drawing engine |
-| `assets/` | the ink art and the wordmark |
+| `assets/ink.webp` | every drawing, on one sheet |
+| `assets/prints.webp` | the four photographs |
 
 ## Still to be replaced
 
 - The track names are the 2026 ones.
 - The Register button does not have its Unstop link yet.
+- Mentors, judges and sponsors show empty places until names are confirmed.
 - The bulb in the wordmark still reads "Hacksagon 2025".
 - The dates are tentative.

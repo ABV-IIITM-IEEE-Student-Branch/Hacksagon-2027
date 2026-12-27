@@ -2,46 +2,66 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Hacksagon 2027, the dragon chases the sun</title>
+<title>Hacksagon 2027, Dragonverse</title>
+<meta name="description" content="Hacksagon 2027 is the 36-hour national hardware and software hackathon at ABV-IIITM Gwalior, 26 to 28 March 2027.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0D0D0D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d0d0d'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23b0121b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Montserrat:wght@500;700&display=block">
 <link rel="preload" as="image" href="assets/ink.webp">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html{background:#0D0D0D;color:#fff;--s:100vh}
+html{background:#0D0D0D;color:#fff;--s:100vh;--gap:0px}
 @supports(height:1lvh){html{--s:100lvh}}
-/* the strip a phone browser's toolbar can cover */
-html{--gap:0px}@supports(height:1svh){html{--gap:calc(100lvh - 100svh)}}
+/* --gap: the strip a phone browser's toolbar can cover */
+@supports(height:1svh){html{--gap:calc(100lvh - 100svh)}}
 body{font:500 16px/1.4 Montserrat,Arial,sans-serif;overflow-x:hidden}
-a,li{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}ul{list-style:none}
+a,li,button{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}ul,ol{list-style:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
 #gl{position:fixed;left:0;top:0;width:100%;height:var(--s);display:block;pointer-events:none}
 #probe{position:absolute;width:0;height:var(--s)}
 section{position:relative;height:calc(var(--h)*var(--s))}
+.stop{position:absolute;top:calc(var(--q)*var(--s))}
 .in{position:sticky;top:0;height:var(--s);overflow:hidden}
 .tall{height:calc(2*var(--s));top:calc(-1*var(--s))}
 .at{position:absolute}.l{display:block;width:max-content}
 .big{font-family:"League Gothic",Impact,sans-serif;font-weight:400;line-height:.84}
+.title{font-size:min(calc(var(--s)*.185),13vw);line-height:.9}
 .say{font-weight:700;font-size:clamp(15px,1.35vw,21px)}
+.lead{font-weight:700;font-size:clamp(17px,2.1vw,34px);line-height:1.28}
 header{position:fixed;z-index:3;left:8vw;right:8vw;top:26px;display:flex;justify-content:space-between;font-weight:700;font-size:15px}
 header a{padding:8px 0}
+.left{left:8vw}.right{right:8vw}.right .l{margin-left:auto}
+.low{bottom:calc(9% + var(--gap))}
 .mark{left:8vw;width:84vw;top:50%;aspect-ratio:1822/348;transform:translateY(-50%);background:#fff;-webkit-mask:url(assets/wordmark.webp) center/contain no-repeat;mask:url(assets/wordmark.webp) center/contain no-repeat}
 .num{right:8vw;top:13%;font-size:min(calc(var(--s)*.46),28.7vw)}
 .sub{left:47vw;bottom:calc(12% + var(--gap))}
+.clock{left:8vw;top:37%;font-size:min(calc(var(--s)*.31),20vw)}
+.clocksay{left:24.5vw;top:47%}
+.caps{left:8vw;top:64%}
 .tracks{left:8vw;top:11%;bottom:calc(9% + var(--gap));display:flex;flex-direction:column;justify-content:space-between}
 .tracks li{font-size:min(calc(var(--s)*.086),12vw);line-height:.92;cursor:pointer}
 .day{transform:translateY(-50%)}.day .big{font-size:min(calc(var(--s)*.27),17vw)}.day .say{margin-top:.5em}
-.left{left:8vw}.right{right:8vw}.right .l{margin-left:auto}
 .mid{left:0;right:0;top:50%;transform:translateY(-50%)}.mid .l{margin:0 auto}
 .rs{display:inline-block;width:.37em}
+.names{left:50%;top:50%}.road{left:50%;top:40%}.road .big{font-size:min(calc(var(--s)*.1),9vw)}
+.ask{left:8vw;top:35%}.ask button{display:block;padding:.1em 0}.ask .big{font-size:min(calc(var(--s)*.066),9.4vw);line-height:1.02}
+.ans{position:absolute;left:54vw;top:39%;font-weight:700;font-size:clamp(16px,1.75vw,28px);line-height:1.36;visibility:hidden}.ans.on{visibility:visible}
 .sun{left:50%;top:calc(50% + min(calc(var(--s)*.0555),5.97vw));width:min(59.5vh,64vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-content:center}.sun .l{margin:0 auto}
+.bye{left:8vw;top:43%;font-size:min(calc(var(--s)*.155),11.4vw)}.who{left:8vw;top:60.5%;display:grid;grid-template-columns:auto auto;gap:14px 3.4vw;font-size:clamp(14px,1.15vw,17px)}.who b{font-weight:700}
 .live .t{color:transparent}.live .mark{background:none}
-a:focus-visible{outline:3px solid #fff;outline-offset:6px;box-shadow:0 0 0 12px #0D0D0D}
-.flat #gl{display:none}.flat section:nth-of-type(3n+2){background:#B0121B}.flat section:nth-of-type(3n+3){background:#fff;color:#0D0D0D}
-@media (max-aspect-ratio:1/1){.num{font-size:min(calc(var(--s)*.46),42vw);top:50%}.sub{left:auto;right:8vw;bottom:calc(10% + var(--gap))}.day .big{font-size:min(calc(var(--s)*.24),23vw)}}
-@media (max-aspect-ratio:1/1){.mid{top:56%}}
-@media (max-aspect-ratio:3/4){.tracks{top:35%;bottom:calc(5% + var(--gap))}.tracks li{font-size:min(calc(var(--s)*.05),11.6vw)}.num{top:52%}}
+a:focus-visible,button:focus-visible,li:focus-visible{outline:3px solid #fff;outline-offset:6px;box-shadow:0 0 0 12px #0D0D0D}
+#open{position:fixed;z-index:4;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;background:#B0121B;border:3px solid #fff;box-shadow:0 0 0 2px #0D0D0D;transition:transform .25s}#open:hover{transform:scale(1.12)}
+#open i{position:absolute;inset:0;margin:auto;width:18px;height:18px;border-radius:50%;border:3px solid #fff}
+dialog{border:0;width:100vw;height:100vh;max-width:none;max-height:none;background:#0D0D0D;color:#fff;overflow:auto}dialog::backdrop{background:#0D0D0D}
+#map ol{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:.5vh;padding:64px 8vw 40px;position:relative}
+#map li{margin-left:calc((1 + var(--x))*min(20vw,300px))}
+#map li a{display:inline-flex;align-items:center;gap:.34em;font:400 clamp(28px,6.3vh,64px)/1 "League Gothic",Impact,sans-serif}#map li a::before{content:"";width:.42em;height:.42em;border-radius:50%;border:3px solid #fff;flex:none;transition:.2s}
+#map li a:hover::before,#map li a[aria-current]::before{background:#B0121B;border-color:#B0121B;transform:scale(1.5)}
+.shut{position:fixed;right:8vw;top:26px;font-weight:700;font-size:15px;padding:8px 0;z-index:2}
+.flat #gl{display:none}.flat section{background:#0D0D0D;color:#fff}.flat section.r{background:#B0121B}.flat section.w{background:#fff;color:#0D0D0D}.flat .names,.flat .caps{display:none}.flat .ans{position:static;visibility:visible}.flat .faq .in{height:auto;min-height:var(--s);position:static;padding:22vh 8vw}.flat .faq{height:auto}.flat .faq .ask{position:static}
+@media (max-aspect-ratio:1/1){.mj{font-size:10vw!important}.bye{font-size:10vw}.who{grid-template-columns:auto;gap:7px;top:59%;font-size:13px}.num{font-size:min(calc(var(--s)*.46),42vw);top:50%}.sub{left:auto;right:8vw;bottom:calc(10% + var(--gap))}.day .big{font-size:min(calc(var(--s)*.24),23vw)}.mid{top:56%}.clock{font-size:min(calc(var(--s)*.26),32vw);top:36%}.clocksay{left:38vw;top:45%}.ask .big{font-size:min(calc(var(--s)*.055),6.4vw)}}
+@media (max-aspect-ratio:3/4){.mj{font-size:17vw!important}.title{font-size:min(calc(var(--s)*.13),21vw)}.tracks{top:35%;bottom:calc(5% + var(--gap))}.tracks li{font-size:min(calc(var(--s)*.05),11.6vw)}.num{top:52%}.clock{top:31%;font-size:38vw}.clocksay{left:8vw;top:47%}.ask{top:24%}.ask .big{font-size:min(calc(var(--s)*.044),9vw);line-height:1.06}.ans{left:14vw;top:65.5%;font-size:clamp(15px,4.1vw,20px)}.bye{top:12.5%;font-size:14.6vw}.who{top:21.5%;font-size:14px;gap:9px;grid-template-columns:auto}.since{bottom:calc(20% + var(--gap))}.sub{left:8vw;right:auto}.mj{top:10.5%!important}.mjs{top:25.5%!important}.cta{bottom:auto;top:23%}#open{width:46px;height:46px;right:16px}#map li{margin-left:calc((1 + var(--x))*14vw)}}
 </style>
 </head>
 <body>
@@ -49,31 +69,100 @@ a:focus-visible{outline:3px solid #fff;outline-offset:6px;box-shadow:0 0 0 12px 
 <canvas id="gl" aria-hidden="true"></canvas>
 <header><a href="#top" class="t l">Dragonverse 2027</a><a href="#register" class="t l">Register</a></header>
 <main id="top">
+
 <section style="--h:2.3"><div class="in">
   <h1 class="mark at t" data-img="assets/wordmark.webp" aria-label="Hacksagon"></h1>
-  <p class="at say left" style="bottom:calc(9% + var(--gap))"><span class="l t">36 hours of hardware and software</span><span class="l t">26 to 28 March 2027, ABV-IIITM Gwalior</span></p>
+  <p class="at say left low"><span class="l t">36 hours of hardware and software</span><span class="l t">26 to 28 March 2027, ABV-IIITM Gwalior</span></p>
 </div></section>
-<section style="--h:2.4"><div class="in">
-  <p class="big at num l t">4,900+</p>
-  <p class="at sub" style="font-weight:700;font-size:clamp(17px,2.1vw,34px);line-height:1.28"><span class="l t">people came to build in 2026.</span><span class="l t">1,000+ teams. 180+ made the finale.</span></p>
+
+<section class="r" style="--h:2.4"><i id="numbers" class="stop" style="--q:.7"></i><div class="in">
+  <p class="big at num l t" data-hue="red">4,900+</p>
+  <p class="at sub lead"><span class="l t" data-hue="red">people came to build in 2026.</span><span class="l t" data-hue="red">1,000+ teams. 180+ made the finale.</span></p>
 </div></section>
-<section style="--h:2.4"><div class="in">
-  <ul class="tracks at big"><li class="l t">Web development<li class="l t">Mobile apps<li class="l t">Data science and ML<li class="l t">Blockchain<li class="l t">Open innovation<li class="l t">Smart cities and IoT<li class="l t">Connected healthcare<li class="l t">Safety wearables<li class="l t">Disaster management<li class="l t">Agritech and rural</ul>
+
+<section class="w" style="--h:4.2"><i id="hours" class="stop" style="--q:.4"></i><div class="in">
+  <p class="at clock big l t" data-digits data-id="clock">36</p>
+  <p class="at clocksay lead"><span class="l t">hours of building.</span><span class="l t">Hardware at one end of the table,</span><span class="l t">software at the other.</span></p>
 </div></section>
-<section style="--h:2.9"><div class="in tall">
+
+<section style="--h:3"><i id="past" class="stop" style="--q:.8"></i><div class="in">
+  <h2 class="at big title left low since"><span class="l t">Since 2020</span></h2>
+  <p class="at sub lead"><span class="l t">2,700+ people came in 2025.</span><span class="l t">A year later it was 4,900+.</span></p>
+  <ul class="caps at say"><li class="l t" data-id="cap0">Opening, 2026</li><li class="l t" data-id="cap1">Prize giving</li><li class="l t" data-id="cap2">Teams at work</li><li class="l t" data-id="cap3">Hardware review</li></ul>
+</div></section>
+
+<section class="w" style="--h:2.4"><i id="tracks" class="stop" style="--q:.7"></i><div class="in">
+  <!-- the 2026 tracks, until the 2027 list is final -->
+  <ul class="tracks at big"><li class="l t" tabindex="0">Web development</li><li class="l t" tabindex="0">Mobile apps</li><li class="l t" tabindex="0">Data science and ML</li><li class="l t" tabindex="0">Blockchain</li><li class="l t" tabindex="0">Open innovation</li><li class="l t" tabindex="0">Smart cities and IoT</li><li class="l t" tabindex="0">Connected healthcare</li><li class="l t" tabindex="0">Safety wearables</li><li class="l t" tabindex="0">Disaster management</li><li class="l t" tabindex="0">Agritech and rural</li></ul>
+</div></section>
+
+<section style="--h:2.9"><i id="dates" class="stop" style="--q:.02"></i><div class="in tall">
   <div class="at day left" style="top:18.3%"><p class="big l t" data-out>15 Jan</p><p class="say l t">Registration and ideas open</p></div>
   <div class="at day right" style="top:41.7%"><p class="big l t" data-out>10 Feb</p><p class="say l t">Idea results</p></div>
   <div class="at day left" style="top:65%"><p class="big l t" data-out>14 Feb</p><p class="say l t">Round 2 registration</p></div>
   <div class="at day right" style="top:86.5%"><p class="big l t" data-out>26–28 Mar</p><p class="say l t">36-hour finale in Gwalior</p></div>
 </div></section>
-<section style="--h:2.5"><div class="in">
-  <div class="at mid"><p class="big l t" data-text="2.5L+" style="font-size:min(calc(var(--s)*.245),25vw)"><span class="rs" role="img" aria-label="₹"></span>2.5L+</p><p class="say l t" style="font-size:clamp(16px,1.5vw,24px)">prize pool</p></div>
+
+<section class="r" style="--h:2.5"><i id="prizes" class="stop" style="--q:.6"></i><div class="in">
+  <div class="at mid"><p class="big l t" data-hue="red" data-text="2.5L+" style="font-size:min(calc(var(--s)*.245),25vw)"><span class="rs" role="img" aria-label="₹"></span>2.5L+</p><p class="say l t" data-hue="red" style="font-size:clamp(16px,1.5vw,24px)">prize pool</p></div>
 </div></section>
-<section style="--h:1.9"><i id="register" class="at" style="bottom:0"></i><div class="in">
+
+<section class="w" style="--h:2.4"><i id="mentors" class="stop" style="--q:.7"></i><div class="in">
+  <h2 class="at big title left mj" style="top:11.5%;font-size:min(calc(var(--s)*.155),12vw)"><span class="l t">Mentors</span><span class="l t">and judges</span></h2>
+  <p class="at say left mjs" style="top:42.5%"><span class="l t">Their names go up here first.</span></p>
+  <p class="at names say" aria-hidden="true"><span class="l t" data-on="0" data-id="m0">Soon</span><span class="l t" data-on="0" data-id="m1">Soon</span><span class="l t" data-on="0" data-id="m2">Soon</span><span class="l t" data-on="0" data-id="m3">Soon</span></p>
+</div></section>
+
+<section style="--h:3.2"><i id="sponsors" class="stop" style="--q:.8"></i><div class="in">
+  <h2 class="at big title mid" style="top:15.5%;font-size:min(calc(var(--s)*.15),13vw)"><span class="l t">Sponsors</span></h2>
+  <ul class="at road"><li class="big l t" data-on="0" data-id="s0">Title</li><li class="big l t" data-on="0" data-id="s1">Platinum</li><li class="big l t" data-on="0" data-id="s2">Diamond</li><li class="big l t" data-on="0" data-id="s3">Gold</li><li class="big l t" data-on="0" data-id="s4">Silver</li><li class="big l t" data-on="0" data-id="s5">Partners</li></ul>
+  <a class="at say left low cta" href="mailto:ieeestudentbranch@iiitm.ac.in?subject=Sponsoring%20Hacksagon%202027"><span class="l t">Put your name on a banner</span></a>
+</div></section>
+
+<section class="r faq" style="--h:2.4"><i id="questions" class="stop" style="--q:.5"></i><div class="in">
+  <h2 class="at big title left" style="top:12%"><span class="l t">Questions</span></h2>
+  <div class="at ask">
+    <button aria-expanded="true" aria-controls="a0"><span class="big l t">When is it?</span></button>
+    <button aria-expanded="false" aria-controls="a1"><span class="big l t">Where is it?</span></button>
+    <button aria-expanded="false" aria-controls="a2"><span class="big l t">How do I join?</span></button>
+    <button aria-expanded="false" aria-controls="a3"><span class="big l t">What happens after that?</span></button>
+    <button aria-expanded="false" aria-controls="a4"><span class="big l t">What can I build?</span></button>
+    <button aria-expanded="false" aria-controls="a5"><span class="big l t">What can I win?</span></button>
+    <button aria-expanded="false" aria-controls="a6"><span class="big l t">Who do I ask?</span></button>
+  </div>
+  <div aria-live="polite">
+    <p class="ans on" id="a0"><span class="l t" data-on="0">The finale runs from</span><span class="l t" data-on="1">26 to 28 March 2027.</span><span class="l t" data-on="0">Dates stay tentative until</span><span class="l t" data-on="0">registration opens.</span></p>
+    <p class="ans" id="a1"><span class="l t" data-on="0">The finale is on campus at</span><span class="l t" data-on="1">ABV-IIITM, Gwalior.</span></p>
+    <p class="ans" id="a2"><span class="l t" data-on="0">Register and send your idea</span><span class="l t" data-on="0">on Unstop from</span><span class="l t" data-on="1">15 January 2027.</span><span class="l t" data-on="0">Results come on 10 February.</span></p>
+    <p class="ans" id="a3"><span class="l t" data-on="0">Chosen teams register for</span><span class="l t" data-on="1">round 2 on 14 February,</span><span class="l t" data-on="0">then build their prototype</span><span class="l t" data-on="0">at the finale.</span></p>
+    <p class="ans" id="a4"><span class="l t" data-on="0">Software, or hardware and</span><span class="l t" data-on="0">software together, in one of</span><span class="l t" data-on="1">ten tracks.</span></p>
+    <p class="ans" id="a5"><span class="l t" data-on="0">A share of a prize pool of</span><span class="l t" data-on="1">more than 2.5 lakh rupees.</span></p>
+    <p class="ans" id="a6"><span class="l t" data-on="0">Write to the student branch:</span><span class="l t" data-on="1">ieeestudentbranch</span><span class="l t" data-on="1">@iiitm.ac.in</span></p>
+  </div>
+</div></section>
+
+<section class="w" style="--h:2.3"><i id="register" class="stop" style="--q:.86"></i><div class="in">
+  <!-- the official Unstop listing goes here once it is live -->
   <a class="at sun big" href="#register" style="font-size:min(calc(var(--s)*.15),15.5vw);line-height:.98"><span class="l t">Register</span><span class="l t">on Unstop</span></a>
 </div></section>
+
+<section class="r" style="--h:1.7"><i id="contact" class="stop" style="--q:.7"></i><div class="in">
+  <h2 class="at big title bye"><span class="l t">See you in Gwalior</span></h2>
+  <div class="at who">
+    <p><b class="l t">Dr. Somesh Kumar</b><span class="l t">Faculty Coordinator</span></p>
+    <p><b class="l t">Jayant Chaudhary</b><span class="l t">Vice Chairperson</span></p>
+    <p><b class="l t">Lohitaksh Shindhe</b><span class="l t">Vice Secretary</span></p>
+    <p><a href="mailto:ieeestudentbranch@iiitm.ac.in"><b class="l t">ieeestudentbranch@iiitm.ac.in</b></a><span class="l t">ABV-IIITM IEEE Student Branch</span></p>
+  </div>
+</div></section>
 </main>
+
+<button id="open" aria-label="Open the map"><i></i></button>
+<dialog id="map" aria-label="Map of the page"><button class="shut">Close</button><ol>
+<li style="--x:-.9"><a href="#top">Start</a></li><li style="--x:-.45"><a href="#numbers">Numbers</a></li><li style="--x:.1"><a href="#hours">36 hours</a></li><li style="--x:.6"><a href="#past">Since 2020</a></li><li style="--x:.9"><a href="#tracks">Tracks</a></li><li style="--x:.95"><a href="#dates">Dates</a></li><li style="--x:.65"><a href="#prizes">Prizes</a></li><li style="--x:.15"><a href="#mentors">Mentors and judges</a></li><li style="--x:-.4"><a href="#sponsors">Sponsors</a></li><li style="--x:-.8"><a href="#questions">Questions</a></li><li style="--x:-.95"><a href="#register">Register</a></li><li style="--x:-.6"><a href="#contact">Contact</a></li>
+</ol></dialog>
 <script src="flight.js"></script>
+<script src="cast.js"></script>
 <script src="scene.js"></script>
 </body>
 </html>
