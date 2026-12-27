@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hacksagon 2027, the dragon chases the sun</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0D0D0D">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Montserrat:wght@500;700&display=block">
+<link rel="preload" as="image" href="assets/ink.webp">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#0D0D0D;color:#fff;--s:100vh}
+@supports(height:1lvh){html{--s:100lvh}}
+/* the strip a phone browser's toolbar can cover */
+html{--gap:0px}@supports(height:1svh){html{--gap:calc(100lvh - 100svh)}}
+body{font:500 16px/1.4 Montserrat,Arial,sans-serif;overflow-x:hidden}
+a,li{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}ul{list-style:none}
+#gl{position:fixed;left:0;top:0;width:100%;height:var(--s);display:block;pointer-events:none}
+#probe{position:absolute;width:0;height:var(--s)}
+section{position:relative;height:calc(var(--h)*var(--s))}
+.in{position:sticky;top:0;height:var(--s);overflow:hidden}
+.tall{height:calc(2*var(--s));top:calc(-1*var(--s))}
+.at{position:absolute}.l{display:block;width:max-content}
+.big{font-family:"League Gothic",Impact,sans-serif;font-weight:400;line-height:.84}
+.say{font-weight:700;font-size:clamp(15px,1.35vw,21px)}
+header{position:fixed;z-index:3;left:8vw;right:8vw;top:26px;display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+header a{padding:8px 0}
+.mark{left:8vw;width:84vw;top:50%;aspect-ratio:1822/348;transform:translateY(-50%);background:#fff;-webkit-mask:url(assets/wordmark.webp) center/contain no-repeat;mask:url(assets/wordmark.webp) center/contain no-repeat}
+.num{right:8vw;top:13%;font-size:min(calc(var(--s)*.46),28.7vw)}
+.sub{left:47vw;bottom:calc(12% + var(--gap))}
+.tracks{left:8vw;top:11%;bottom:calc(9% + var(--gap));display:flex;flex-direction:column;justify-content:space-between}
+.tracks li{font-size:min(calc(var(--s)*.086),12vw);line-height:.92;cursor:pointer}
+.day{transform:translateY(-50%)}.day .big{font-size:min(calc(var(--s)*.27),17vw)}.day .say{margin-top:.5em}
+.left{left:8vw}.right{right:8vw}.right .l{margin-left:auto}
+.mid{left:0;right:0;top:50%;transform:translateY(-50%)}.mid .l{margin:0 auto}
+.rs{display:inline-block;width:.37em}
+.sun{left:50%;top:calc(50% + min(calc(var(--s)*.0555),5.97vw));width:min(59.5vh,64vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-content:center}.sun .l{margin:0 auto}
+.live .t{color:transparent}.live .mark{background:none}
+a:focus-visible{outline:3px solid #fff;outline-offset:6px;box-shadow:0 0 0 12px #0D0D0D}
+.flat #gl{display:none}.flat section:nth-of-type(3n+2){background:#B0121B}.flat section:nth-of-type(3n+3){background:#fff;color:#0D0D0D}
+@media (max-aspect-ratio:1/1){.num{font-size:min(calc(var(--s)*.46),42vw);top:50%}.sub{left:auto;right:8vw;bottom:calc(10% + var(--gap))}.day .big{font-size:min(calc(var(--s)*.24),23vw)}}
+@media (max-aspect-ratio:1/1){.mid{top:56%}}
+@media (max-aspect-ratio:3/4){.tracks{top:35%;bottom:calc(5% + var(--gap))}.tracks li{font-size:min(calc(var(--s)*.05),11.6vw)}.num{top:52%}}
+</style>
+</head>
+<body>
+<div id="probe"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header><a href="#top" class="t l">Dragonverse 2027</a><a href="#register" class="t l">Register</a></header>
+<main id="top">
+<section style="--h:2.3"><div class="in">
+  <h1 class="mark at t" data-img="assets/wordmark.webp" aria-label="Hacksagon"></h1>
+  <p class="at say left" style="bottom:calc(9% + var(--gap))"><span class="l t">36 hours of hardware and software</span><span class="l t">26 to 28 March 2027, ABV-IIITM Gwalior</span></p>
+</div></section>
+<section style="--h:2.4"><div class="in">
+  <p class="big at num l t">4,900+</p>
+  <p class="at sub" style="font-weight:700;font-size:clamp(17px,2.1vw,34px);line-height:1.28"><span class="l t">people came to build in 2026.</span><span class="l t">1,000+ teams. 180+ made the finale.</span></p>
+</div></section>
+<section style="--h:2.4"><div class="in">
+  <ul class="tracks at big"><li class="l t">Web development<li class="l t">Mobile apps<li class="l t">Data science and ML<li class="l t">Blockchain<li class="l t">Open innovation<li class="l t">Smart cities and IoT<li class="l t">Connected healthcare<li class="l t">Safety wearables<li class="l t">Disaster management<li class="l t">Agritech and rural</ul>
+</div></section>
+<section style="--h:2.9"><div class="in tall">
+  <div class="at day left" style="top:18.3%"><p class="big l t" data-out>15 Jan</p><p class="say l t">Registration and ideas open</p></div>
+  <div class="at day right" style="top:41.7%"><p class="big l t" data-out>10 Feb</p><p class="say l t">Idea results</p></div>
+  <div class="at day left" style="top:65%"><p class="big l t" data-out>14 Feb</p><p class="say l t">Round 2 registration</p></div>
+  <div class="at day right" style="top:86.5%"><p class="big l t" data-out>26–28 Mar</p><p class="say l t">36-hour finale in Gwalior</p></div>
+</div></section>
+<section style="--h:2.5"><div class="in">
+  <div class="at mid"><p class="big l t" data-text="2.5L+" style="font-size:min(calc(var(--s)*.245),25vw)"><span class="rs" role="img" aria-label="₹"></span>2.5L+</p><p class="say l t" style="font-size:clamp(16px,1.5vw,24px)">prize pool</p></div>
+</div></section>
+<section style="--h:1.9"><i id="register" class="at" style="bottom:0"></i><div class="in">
+  <a class="at sun big" href="#register" style="font-size:min(calc(var(--s)*.15),15.5vw);line-height:.98"><span class="l t">Register</span><span class="l t">on Unstop</span></a>
+</div></section>
+</main>
+<script src="flight.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
