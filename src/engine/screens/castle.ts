@@ -6,7 +6,7 @@ import type { Model } from '../types';
 import { building } from './building';
 
 const build = (floors: number, wings: boolean, fine: boolean) => {
-  const { model, side, along, set, surface, edge, wall, lid, gable, house, spire } = building(fine);
+  const { model, along, set, surface, edge, wall, lid, rim, corners, gable, house, spire } = building(fine);
 
   // the stone foot and the courtyard on top of it
   const A = wings ? 640 : 330,
@@ -14,26 +14,8 @@ const build = (floors: number, wings: boolean, fine: boolean) => {
     H = 104;
   wall('tBase', 0, 0, A + 58, B + 58, -30, A, B, H, 250);
   lid('ink', 0, 0, A, B, H);
-  for (let j = 0; j < 4; j++)
-    edge(
-      4,
-      7,
-      (i, o) => {
-        side(0, 0, A, B, j, -1 + i / 2);
-        set(o, 0, H);
-      },
-      { side: j, least: -0.2, near: 2 },
-    );
-  for (let j = 0; j < 4; j++)
-    edge(
-      1,
-      6,
-      (i, o) => {
-        side(0, 0, A + 58 * (1 - i), B + 58 * (1 - i), j, -1);
-        set(o, 0, mix(-30, H, i));
-      },
-      { side: j, corner: true, least: -0.4, near: 2 },
-    );
+  rim(0, 0, A, B, H);
+  corners(0, 0, A + 58, B + 58, -30, A, B, H);
 
   if (wings) {
     // stairs, with a rail on each side

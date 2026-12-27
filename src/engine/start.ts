@@ -12,6 +12,7 @@ import { look, now, stat } from './now';
 import { enlist, secs, SECTIONS } from './page';
 import { fetchPhotos } from './photos';
 import { G } from './stage';
+import { chain } from './suns';
 import { travel } from './travel';
 import { calm, dpr, u, uc, vh, vw } from './view';
 import { breath, ready } from './wait';
@@ -138,6 +139,7 @@ export function start() {
         get words() {
           return words;
         },
+        suns: chain,
         stops: () => secs.map((s, i) => [SECTIONS[i].id, +(s.T / vh).toFixed(2), +(s.O / vh).toFixed(2)]),
         info: () => ({ path: Math.round(M * step), points: M, vw, vh, u, uc, dpr, end: vmax }),
       };

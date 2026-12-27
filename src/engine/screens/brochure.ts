@@ -85,13 +85,13 @@ export const open: Screen = {
     }
     patch('red', 0.1, 0.52, 0.1, 0.17, 2);
     for (let r = 0; r < 9; r++)
-      patch('ink', 0.1, [0.9, 0.9, 0.62][r % 3], 0.24 + r * 0.072, 0.252 + r * 0.072, 2);
+      patch('ink', 0.1, r % 3 === 2 ? 0.62 : 0.9, 0.24 + r * 0.072, 0.252 + r * 0.072, 2);
     // one page lifts now and then
     turn(0.05 + open * (0.3 + 0.16 * sin(t * 0.8)), 4);
     patch('ink', 0, 1.008, -0.004, 1.006, 0);
     patch('paper', 0.01, 0.996, 0.008, 0.992, 1);
     for (let r = 0; r < 9; r++)
-      patch('ink', 0.1, [0.9, 0.74, 0.9][r % 3], 0.12 + r * 0.085, 0.132 + r * 0.085, 2);
+      patch('ink', 0.1, r % 3 === 1 ? 0.74 : 0.9, 0.12 + r * 0.085, 0.132 + r * 0.085, 2);
     // the cover: the drawn dragon before a red sun
     turn(0.02 + open * (0.86 + 0.07 * sin(t * 0.8 + 0.6)), 130);
     patch('paper', -0.02, 1.036, -0.018, 1.018, 0);

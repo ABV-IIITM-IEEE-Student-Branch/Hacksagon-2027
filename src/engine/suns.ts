@@ -12,6 +12,9 @@ export const S = { x: 0, y: 0, r: 0, z: 0, ink: 0, g: 0, c: 1, i: 0 };
 
 let suns: any[] = [];
 
+/** For tests: the screen, ground and colour of every sun, and whether it swells into the next ground. */
+export const chain = () => suns.map((a) => [a.id, a.ground, a.sun, !!a.swell]);
+
 /** Lines up the suns of every screen on this page. */
 export function setSuns() {
   suns = [];
@@ -22,6 +25,7 @@ export function setSuns() {
         p = suns[suns.length - 1];
       suns.push({
         ...a,
+        id: q.id,
         V,
         from: p ? (p.swell ? p.swell[1] : V - 0.45) : -1e9,
         ball: a.ball && a.ball.map((x) => x + V),

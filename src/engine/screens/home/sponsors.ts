@@ -2,6 +2,15 @@ import { min, sin } from '../../maths';
 import { INK, RED, type Screen } from '../../types';
 import { stars } from '../kit';
 
+/** Banners along the road: which line of text, size, side, and how far down the road. */
+const tiers: [string, number, number, number][] = [
+  ['s5', 1, 0, -900],
+  ['s4', 1.05, 1, -1500],
+  ['s3', 1.15, 0, -2100],
+  ['s2', 1.3, 1, -2750],
+  ['s1', 1.45, 0, -3400],
+];
+
 /** down the road of banners towards the sun */
 export const sponsors: Screen = {
   rest: 0.8,
@@ -45,13 +54,6 @@ export const sponsors: Screen = {
       G.style(G.clamp(0.3 - z / 5200));
       G.rope('paper', a[0], a[1], b[0], b[1], 2.6 * u * a[2], -7390 * u);
     }
-    const tiers: [string, number, number, number][] = [
-      ['s5', 1, 0, -900],
-      ['s4', 1.05, 1, -1500],
-      ['s3', 1.15, 0, -2100],
-      ['s2', 1.3, 1, -2750],
-      ['s1', 1.45, 0, -3400],
-    ];
     const flag = (id: string, size: number, side: number, z: number, label: boolean) => {
       if (z > 860 || z < -6400) return false;
       const a = G.clamp((860 - z) / 60),

@@ -17,8 +17,20 @@ const look = `(() => {
   return found.concat(window.wrong.splice(0)).slice(0, 3);
 })()`;
 
+// a sun that swells becomes the next ground, and a page opens on the colour of its first screen
+const colours = `(() => {
+  const name = ['ink', 'red', 'paper'], suns = scene.suns(), list = document.querySelector('main section').classList;
+  const opens = list.contains('r') ? 1 : list.contains('w') ? 2 : 0;
+  if (suns.length && suns[0][1] !== opens) return ['opens on ' + name[opens] + ', but its first sun stands on ' + name[suns[0][1]]];
+  return suns.slice(1).flatMap(([id, ground], i) => {
+    const [, before, sun, swells] = suns[i], left = swells ? sun : before;
+    return ground === left ? [] : ['jumps from ' + name[left] + ' to ' + name[ground] + ' at the screen "' + id + '"'];
+  });
+})()`;
+
 export async function pages(site, check) {
   const sizes = Object.entries(windows);
+  const jumps = [];
   const troubles = Object.fromEntries(sizes.map(([name]) => [name, []]));
   // two browsers share the work
   await Promise.all(
@@ -26,6 +38,7 @@ export async function pages(site, check) {
       const browser = await openBrowser({ graphics: true });
       for (const address of [...all, '/nowhere'].filter((_, i) => i % 2 === half)) {
         const page = await openPage(browser, site.address + address, sizes[0][1]);
+        for (const jump of await page.run(colours)) jumps.push(`${address} ${jump}`);
         for (const [name, size] of sizes) {
           await page.size(...size);
           await page.until(
@@ -43,6 +56,7 @@ export async function pages(site, check) {
       await browser.close();
     }),
   );
+  check('the colours of the screens follow each other', !jumps.length, jumps.join('; '));
   for (const [name, [width, height]] of sizes)
     check(
       `every page on ${name}, ${width} x ${height}`,

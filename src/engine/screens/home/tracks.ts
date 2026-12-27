@@ -42,13 +42,18 @@ export const tracks: Screen = {
   draw(G) {
     const { u, t } = G,
       st = G.state.tracks || (G.state.tracks = { on: -1, at: 0, hold: -1 }),
-      list = G.words(G.i).filter((w) => w.el.tagName === 'LI'),
+      all = G.words(G.i),
       want = st.hold >= 0 ? st.hold : floor(t / 2.1) % 10;
     if (want !== st.on) {
       st.at = st.on < 0 ? t - 1 : t;
       st.on = want;
     }
-    const w = list[st.on];
+    // the lines are measured again when the window changes, and only then
+    if (st.all !== all) {
+      st.all = all;
+      st.list = all.filter((w) => w.el.tagName === 'LI');
+    }
+    const w = st.list[st.on];
     if (w) {
       const e = t - st.at,
         k = G.mix(1.9, 1, G.ss(0, 0.15, e)) * (G.tall ? 0.34 : 0.68) * G.mix(u, G.h / 900, 0.5);

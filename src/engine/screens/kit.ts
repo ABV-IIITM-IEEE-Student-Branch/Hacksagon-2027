@@ -1,19 +1,22 @@
 /** What the screens share: small characters and backgrounds. `G` is the stage, see ../stage. */
 
 import { RECT } from '../draw/sheet';
-import { abs, cos, floor, max, min, PI, sin } from '../maths';
+import { abs, cos, floor, H, max, min, PI, sin } from '../maths';
 import type { Stage } from '../stage';
 import { PAPER } from '../types';
 
+/** Looks random from 0 to 1, but the same n always gives the same number. */
 export const rnd = (n: number) => {
   const x = Math.sin(n * 127.1 + 3.7) * 43758.5453;
   return x - Math.floor(x);
 };
 
+/** Runs from 0 to 1 and begins again. */
 export const wrap = (x: number) => x - Math.floor(x);
 
-export const flap = (t: number, p = 0) =>
-  ['craneUp', 'craneMid', 'craneDown', 'craneMid'][floor(t * 6 + p) & 3];
+const WINGS = ['craneUp', 'craneMid', 'craneDown', 'craneMid'];
+/** Which drawing of a crane shows its wings now. */
+export const flap = (t: number, p = 0) => WINGS[floor(t * 6 + p) & 3];
 
 /** something that rises past while the page changes: from below the screen at q0 to above it at q1 */
 export const pass = (
@@ -34,6 +37,7 @@ export const pass = (
   G.put(name, G.X(x + dx * (p - 0.5) * 2), G.mix(G.h + h / 2 + 10, -h / 2 - 10, p), z * G.u, k);
 };
 
+/** mountains along the bottom, side by side. y: their foot. fade: how much they melt into the ground */
 export const hills = (G: Stage, y: number, k: number, z: number, fade, drift = 0) => {
   const w = 1022 * k * G.u;
   const r = RECT.ridge,
@@ -57,6 +61,7 @@ export const hills = (G: Stage, y: number, k: number, z: number, fade, drift = 0
   G.style();
 };
 
+/** n stars between y0 and y1, twinkling */
 export const stars = (G: Stage, n: number, y0: number, y1: number, a = 1) => {
   for (let i = 0; i < n; i++) {
     const s = (1 + rnd(i + 9) * 1.6) * (G.tall ? 0.8 : 1);
@@ -66,6 +71,7 @@ export const stars = (G: Stage, n: number, y0: number, y1: number, a = 1) => {
   G.style();
 };
 
+/** a crane on the wing. dir: 1 flies to the right, -1 to the left */
 export const crane = (G: Stage, x: number, y: number, z: number, k: number, dir, i: number, tilt = 0) => {
   const glide = sin(G.t * 0.5 + i * 1.7) > 0.55;
   G.put(
@@ -79,6 +85,7 @@ export const crane = (G: Stage, x: number, y: number, z: number, k: number, dir,
   );
 };
 
+/** a paper lantern hanging from x, y. The wind and the pointer move it */
 export const lantern = (G: Stage, x: number, y: number, z: number, k: number, i: number, lit: boolean) => {
   G.style(0, 1, G.ground() === 0 ? 1 : 0, lit ? 0 : 1);
   G.put(
@@ -88,7 +95,7 @@ export const lantern = (G: Stage, x: number, y: number, z: number, k: number, i:
     z * G.u,
     k,
     sin(G.t * 1.1 + i * 1.3) * 0.07 +
-      G.hand.vx * 0.0006 * max(0, 1 - Math.hypot(G.hand.x - x, G.hand.y - y - 60 * k) / (190 * G.u)),
+      G.hand.vx * 0.0006 * max(0, 1 - H(G.hand.x - x, G.hand.y - y - 60 * k) / (190 * G.u)),
     1,
     0.5,
     0,
@@ -152,6 +159,7 @@ export const lights = (G: Stage, n: number, thick, seed = 0, acc = 1) => {
   G.style();
 };
 
+/** n cranes crossing the window, far away */
 export const flock = (G: Stage, n: number, y0: number, k: number, dir = 1, z = -1200) => {
   for (let i = 0; i < n; i++) {
     const p = wrap(G.t * 0.018 + i * 0.07 + (i % 3) * 0.21);
@@ -170,6 +178,7 @@ export const flock = (G: Stage, n: number, y0: number, k: number, dir = 1, z = -
   G.style();
 };
 
+/** something that hangs and swings: remembers itself in st, push moves it. Returns its angle */
 export const swing = (st, i: number, push: number, dt: number, live: number) => {
   const s = st[i] || (st[i] = { a: 0, v: 0 });
   s.v += (push - s.a) * 26 * dt - s.v * 2.4 * dt;
@@ -177,5 +186,6 @@ export const swing = (st, i: number, push: number, dt: number, live: number) => 
   return live ? s.a : 0;
 };
 
+/** a rope right across the window, to hang things from */
 export const line = (G: Stage, y: number, x0 = -20, x1 = G.w + 20, sag = 26) =>
   G.rope(G.ground() === PAPER ? 'ink' : 'paper', x0, y, x1, y, 2.6 * G.u, -24 * G.u, sag * G.u);
