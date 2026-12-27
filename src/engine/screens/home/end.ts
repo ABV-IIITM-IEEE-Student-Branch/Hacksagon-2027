@@ -29,6 +29,13 @@ for (let i = 0; i <= 22; i++) {
   coil.push([1010 + rx * Math.cos(a), y, rz * Math.sin(a), o]);
 }
 
+/** Clouds round the castle: across, down, width, depth, how far they drift. */
+const clouds = [
+  [250, 330, 620, -1900, 30],
+  [1290, 640, 760, -1700, -40],
+  [330, 900, 520, 420, 50],
+];
+
 /** down past the castle, the dragon winding round its keep */
 export const end: Screen = {
   rest: 1.5,
@@ -106,11 +113,7 @@ export const end: Screen = {
       );
     }
     G.style();
-    for (const [x, y, w, z, d] of [
-      [250, 330, 620, -1900, 30],
-      [1290, 640, 760, -1700, -40],
-      [330, 900, 520, 420, 50],
-    ]) {
+    for (const [x, y, w, z, d] of clouds) {
       const r = RECT.cloud,
         kk = (w * max(G.w / 1440, u * 0.8)) / r[6];
       G.style(z < 0 ? 0.3 : 0);

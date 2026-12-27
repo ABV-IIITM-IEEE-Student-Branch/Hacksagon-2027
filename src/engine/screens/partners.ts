@@ -48,6 +48,13 @@ export const open: Screen = {
   },
 };
 
+/** Stems of bamboo: across, size, and how far back. */
+const bamboo = [
+  [1420, 1, 0],
+  [1462, 0.84, 1],
+  [30, 0.8, 2],
+];
+
 export const list: Screen = {
   points: (P) => {
     const l: Point[] = [];
@@ -72,11 +79,7 @@ export const list: Screen = {
     const { u, t } = G;
     if (!middle(G)) return;
     hills(G, G.h * 1.01, 0.8, -5000, 0.84, t * 1.4);
-    for (const [x, s, i] of [
-      [1420, 1, 0],
-      [1462, 0.84, 1],
-      [30, 0.8, 2],
-    ]) {
+    for (const [x, s, i] of bamboo) {
       if (G.tall && i !== 1) continue;
       G.style(0.5 + i * 0.1);
       const w = sin(t * 0.6 + i) * 0.012;

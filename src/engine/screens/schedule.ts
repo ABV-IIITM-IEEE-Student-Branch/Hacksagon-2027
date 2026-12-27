@@ -12,6 +12,22 @@ const keep = (o) =>
 
 const tallness = (o, uk: number) => (104 + o.floors * 108 + 210) * o.k * uk;
 
+/** Clouds round the castle: across, width, depth, and how far up. */
+const clouds = {
+  tall: [
+    [1330, 700, -2100, 0.3],
+    [1500, 620, 480, 0.5],
+    [980, 520, -1900, 0.74],
+    [1420, 640, 520, 0.97],
+  ],
+  wide: [
+    [760, 420, -2100, 0.3],
+    [1340, 700, -1800, 0.5],
+    [1420, 460, 480, 0.7],
+    [1130, 560, 520, 0.96],
+  ],
+};
+
 export const climb: Screen = {
   intro: 2.8,
   rest: 0,
@@ -68,19 +84,7 @@ export const climb: Screen = {
       hills(G, G.h * 1.0 + G.clamp((y - G.h * o.foot) * 0.32, 0, G.h * 0.5), 0.9, -4600, 0.8, t * 1.3);
     }
     flock(G, 4, G.h * 0.3, 0.32, -1, -2200);
-    for (const [x, w, z, at] of G.tall
-      ? [
-          [1330, 700, -2100, 0.3],
-          [1500, 620, 480, 0.5],
-          [980, 520, -1900, 0.74],
-          [1420, 640, 520, 0.97],
-        ]
-      : [
-          [760, 420, -2100, 0.3],
-          [1340, 700, -1800, 0.5],
-          [1420, 460, 480, 0.7],
-          [1130, 560, 520, 0.96],
-        ]) {
+    for (const [x, w, z, at] of G.tall ? clouds.tall : clouds.wide) {
       const r = RECT.cloud,
         k = (w * max(G.w / 1440, u * 0.8)) / r[6];
       G.style(z < 0 ? 0.3 : 0);

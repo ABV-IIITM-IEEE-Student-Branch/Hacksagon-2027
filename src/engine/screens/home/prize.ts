@@ -54,7 +54,7 @@ export const prize: Screen = {
       });
     }
     const y0 = Y(842);
-    st.j = st.j.filter((j) => t - j.t < 1.75 && t >= j.t);
+    for (let i = st.j.length; i--;) if (t - st.j[i].t >= 1.75 || t < st.j[i].t) st.j.splice(i, 1);
     for (const j of st.j) {
       const p = (t - j.t) / 1.75,
         W = 330 * k,

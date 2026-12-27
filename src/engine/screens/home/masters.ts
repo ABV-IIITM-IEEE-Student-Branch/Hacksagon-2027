@@ -1,6 +1,13 @@
 import { max, sin } from '../../maths';
 import { INK, PAPER, type Screen } from '../../types';
 
+/** Stems of bamboo: across, size, and how far back. */
+const bamboo = [
+  [1405, 1, 0],
+  [1448, 0.84, 1],
+  [1352, 0.7, 2],
+];
+
 /** empty scrolls, waiting for names */
 export const masters: Screen = {
   rest: 0.75,
@@ -30,11 +37,7 @@ export const masters: Screen = {
     const { X, Y, u, t, q, ss } = G,
       xs = G.tall ? [560, 900, 1240] : [668, 868, 1070, 1268],
       W = (G.tall ? 128 : 158) * u;
-    for (const [x, s, i] of [
-      [1405, 1, 0],
-      [1448, 0.84, 1],
-      [1352, 0.7, 2],
-    ]) {
+    for (const [x, s, i] of bamboo) {
       G.style(i * 0.22);
       const sway = sin(t * 0.6 + i) * 0.012;
       for (let j = 0; j < 3; j++)
