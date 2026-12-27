@@ -64,6 +64,47 @@ export interface Sun {
   S?: Partial<Sun>;
 }
 
+/** One piece of a model: a surface, an inked edge, or a flat drawing that stands in space. */
+export interface Part {
+  kind: 'surface' | 'edge' | 'drawing';
+  /** Its drawing on the sheet, or the plain colour 'ink', 'red' or 'paper'. */
+  name: string;
+  /** How many slices a surface has, or stretches an edge. */
+  n: number;
+  /** Points: across, up and deep, in the model's own units. A surface has two for every slice, its upper and its lower edge. */
+  at: Float32Array;
+  /** Its lowest and highest point, so it can be skipped when it is outside the window. */
+  lo: number;
+  hi: number;
+  /** The side it belongs to: 0 front, 1 right, 2 back, 3 left. On a corner: this side and the one before it. */
+  side: number;
+  corner: boolean;
+  /** It is drawn while its side looks at you at least this much: 1 straight at you, 0 edge on, -1 away. */
+  least: number;
+  /** How much nearer than its real depth it is sorted, in pixels and in units. */
+  near: number;
+  nearer: number;
+  /** 'dark' tiles and the 'lit' ones over them follow the light. The 'left' and 'right' slope of a gable are either one or the other. */
+  light: '' | 'dark' | 'lit' | 'left' | 'right';
+  /** How thick an edge is, or how large a drawing. */
+  size: number;
+  /** The part of the drawing a surface shows, from top 0 to bottom 1. */
+  v0: number;
+  v1: number;
+  /** For drawings: where it is held (0 top, 1 bottom), how far it swings, how fast, and where in the swing it starts. */
+  held: number;
+  swing: number;
+  pace: number;
+  phase: number;
+}
+
+/** Something that stands in space. It is worked out once, then only turned and placed. */
+export interface Model {
+  parts: Part[];
+  /** How far it reaches from its middle, in units. */
+  reach: number;
+}
+
 /** What a flight can ask about its own page, for screens as long as their text. */
 export type About = ReturnType<typeof about>;
 

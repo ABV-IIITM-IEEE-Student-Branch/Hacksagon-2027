@@ -9,6 +9,7 @@ import { clamp, H, mix, ss } from './maths';
 import { now } from './now';
 import { secs, SECTIONS } from './page';
 import { S } from './suns';
+import type { Model } from './types';
 import { calm, cx, cy, dpr, ex, ey, f, fx, fy, tall, u, uc, uk, vh, vw } from './view';
 
 const PT = {
@@ -22,6 +23,15 @@ export const prints: any[] = [];
 
 const out = [0, 0, 0, 0];
 const o6 = [0, 0, 0, 0, 0, 0];
+
+/** How many slices a surface or a bent drawing may have. */
+const SLICES = 96;
+/** A surface before it is drawn: x, y, z of the upper and the lower edge of every slice. */
+const edges = new Float64Array(6 * (SLICES + 1));
+/** A line before it is drawn: x, y of every point in the window. */
+const line = new Float64Array(2 * (SLICES + 1));
+/** How much each side of a model looks at you. */
+const faces = new Float64Array(4);
 
 const pen2 = { fade: 0, alpha: 1, rim: 0, acc: 0 };
 
@@ -144,36 +154,12 @@ export const G = {
   },
   /** A drawing bent along a curve, like a fish. fn(i, out) puts the middle of slice i of n into out, left to right. */
   bend(name: string, n: number, fn, z: number, k: number, flipV = 1) {
-    if (!room(n * 2 + 2)) return;
-    const r = RECT[name],
-      q = k / r[8],
-      hh = ((r[3] * q) / 2) * flipV,
-      sh = clamp(0.5 / (q * dpr), 0.1, 0.5),
-      code = pen2.acc + (pen2.rim ? 2 : 0),
-      at = nv;
-    let ax, ay, bx, by;
-    fn(0, out);
-    ax = out[0];
-    ay = out[1];
     for (let i = 0; i <= n; i++) {
-      fn(Math.min(n, i + 1), out);
-      bx = out[0];
-      by = out[1];
       fn(i, out);
-      const mx = out[0],
-        my = out[1];
-      let dx = bx - ax,
-        dy = by - ay;
-      const l = H(dx, dy) || 1;
-      dx /= l;
-      dy /= l;
-      const uu = (r[0] + (r[2] * i) / n) / SW;
-      vtx(mx + dy * hh, my - dx * hh, z, uu, r[1] / SH, pen2.fade, pen2.alpha, -2, code, sh);
-      vtx(mx - dy * hh, my + dx * hh, z, uu, (r[1] + r[3]) / SH, pen2.fade, pen2.alpha, -2, code, sh);
-      ax = mx;
-      ay = my;
+      line[i * 2] = out[0];
+      line[i * 2 + 1] = out[1];
     }
-    item(z, n, at);
+    ribbon(RECT[name], n, z, k, flipV);
   },
   /** Flat colour, 'ink', 'red' or 'paper': a cloth, a board. fn(i, out) puts the left and right edge of slice i of n into out. */
   cloth(col: string, n: number, fn, z: number) {
@@ -187,114 +173,74 @@ export const G = {
     }
     item(z, n, at);
   },
-  /** A strip of a drawing on a surface in space, like a roof. fn(i, o) puts the upper and lower edge of slice i into o: x, y, z, x, y, z. Surfaces that face away are left out. */
+  /** A strip of a drawing on a surface that moves in space, like the page of a book. fn(i, o) puts the upper and lower edge of slice i into o: x, y, z, x, y, z. Surfaces that face away are left out. For things that keep their shape use model(), which costs far less. */
   strip3(name: string, n: number, fn, bias = 0, u0 = 0, u1 = 1, v0 = 0, v1 = 1) {
-    if (!room(n * 2 + 2)) return;
-    const solid = PT[name],
-      r = RECT[name],
-      at = nv,
-      flat = G.key !== null,
-      zk = (G.key ?? 0) + bias;
-    let zl = 1e9,
-      zh = -1e9,
-      area = 0,
-      zs = 0,
-      ax = 0,
-      ay = 0,
-      bx = 0,
-      by = 0,
-      fx0 = 0,
-      fy0 = 0,
-      lo = 1e9,
-      hi = -1e9,
-      le = 1e9,
-      ri = -1e9;
-    for (let i = 0; i <= n; i++) {
+    for (let i = 0, j = 0; i <= n; i++) {
       fn(i, o6);
-      const za = Math.min(o6[2], f * 0.93),
-        zb = Math.min(o6[5], f * 0.93),
-        wa = f / (f - za),
-        wb = f / (f - zb),
-        x0 = ex + (o6[0] - ex) * wa,
-        y0 = ey + (o6[1] - ey) * wa,
-        x1 = ex + (o6[3] - ex) * wb,
-        y1 = ey + (o6[4] - ey) * wb,
-        uu = solid ? solid[0] / SW : (r[0] + 0.7 + (r[2] - 1.4) * (u0 + ((u1 - u0) * i) / n)) / SW;
-      if (i) area += ax * y0 - x0 * ay + (x0 * y1 - x1 * y0) + (x1 * by - bx * y1) + (bx * ay - ax * by);
-      else {
-        fx0 = x0;
-        fy0 = y0;
-      }
-      ax = x0;
-      ay = y0;
-      bx = x1;
-      by = y1;
-      zs += za + zb;
-      zl = Math.min(zl, za, zb);
-      zh = Math.max(zh, za, zb);
-      lo = Math.min(lo, y0, y1);
-      hi = Math.max(hi, y0, y1);
-      le = Math.min(le, x0, x1);
-      ri = Math.max(ri, x0, x1);
-      vtx(
-        x0,
-        y0,
-        flat ? zk : za,
-        uu,
-        solid ? solid[1] / SH : (r[1] + 0.7 + (r[3] - 1.4) * v0) / SH,
-        pen2.fade,
-        pen2.alpha,
-        -2,
-        pen2.acc,
-        0.5,
-      );
-      vtx(
-        x1,
-        y1,
-        flat ? zk : zb,
-        uu,
-        solid ? solid[1] / SH : (r[1] + 0.7 + (r[3] - 1.4) * v1) / SH,
-        pen2.fade,
-        pen2.alpha,
-        -2,
-        pen2.acc,
-        0.5,
-      );
+      for (let q = 0; q < 6; q++) edges[j++] = o6[q];
     }
-    if (area <= 0 || hi < 0 || lo > vh || ri < 0 || le > vw) {
-      rewind(at);
-      return;
-    }
-    if (!solid) {
-      const sh = clamp((0.5 * r[2] * (u1 - u0)) / Math.max(1, H(ax - fx0, ay - fy0)) / dpr, 0.1, 0.5);
-      for (let i = at; i < nv; i++) vert[i * VF + 9] = sh;
-    }
-    if (flat) item(zk, n, at);
-    else {
-      const m = zs / (2 * n + 2) + bias;
-      widen(Math.max(zh - m, m - zl));
-      item(m, n, at);
-    }
+    surface(name, n, bias, u0, u1, v0, v1);
   },
-  /** An inked edge along a line in space, w pixels wide. */
-  edge3(n: number, fn, w: number, bias = 0, name = 'tLine') {
-    let zs = 0;
-    for (let i = 0; i <= n; i++) {
-      fn(i, o6);
-      zs += o6[2];
+  /** Draws something that stands in space and was built once with building(). x, y: where the middle of its foot is. k: pixels per unit. turn: which way it faces, in radians. z: its depth. */
+  model(m: Model, x: number, y: number, k: number, turn = 0, z = 0) {
+    const c = Math.cos(turn),
+      s = Math.sin(turn),
+      // the heights that can be seen, even at its farthest point
+      far = (f - z + m.reach * k) / f,
+      top = ey - ey * far,
+      bottom = ey + (vh - ey) * far;
+    faces[0] = c;
+    faces[1] = -s;
+    faces[2] = -c;
+    faces[3] = s;
+    G.style(0, 1, 0, S.g === 1 ? 1 : 0);
+    for (const p of m.parts) {
+      // the light comes from the right, so a side gets as much of it as the side before looks at you
+      const look = faces[p.side],
+        sun = faces[(p.side + 3) & 3];
+      if ((p.corner ? look + sun : look) < p.least || y - p.lo * k < top || y - p.hi * k > bottom) continue;
+      let name = p.name;
+      pen2.alpha = 1;
+      if (p.light) {
+        const lit = ss(-0.3, 0.25, sun);
+        if (p.light === 'dark') {
+          if (lit >= 0.98) continue;
+        } else if (p.light === 'lit') {
+          if (lit <= 0.02) continue;
+          pen2.alpha = lit;
+        } else if (sun * 0.3 + (p.light === 'right' ? look : -look) <= 0) name = 'tDark';
+      }
+      const at = p.at,
+        bias = p.near + p.nearer * k;
+      if (p.kind === 'surface') {
+        for (let i = 0; i < at.length; i += 3) {
+          const a = at[i],
+            b = at[i + 2];
+          edges[i] = x + (a * c + b * s) * k;
+          edges[i + 1] = y - at[i + 1] * k;
+          edges[i + 2] = z + (b * c - a * s) * k;
+        }
+        surface(name, p.n, bias, 0, 1, p.v0, p.v1);
+        continue;
+      }
+      let depth = 0,
+        w = 1;
+      for (let i = 0; i <= p.n; i++) {
+        const a = at[i * 3],
+          b = at[i * 3 + 2],
+          d = z + (b * c - a * s) * k;
+        depth += d;
+        w = f / (f - Math.min(d, f * 0.93));
+        line[i * 2] = ex + (x + (a * c + b * s) * k - ex) * w;
+        line[i * 2 + 1] = ey + (y - at[i * 3 + 1] * k - ey) * w;
+      }
+      if (p.kind === 'edge') ribbon(RECT[name], p.n, depth / (p.n + 1) + bias, (p.size * k) / 14, 1);
+      else {
+        const sway = Math.sin(G.t * p.pace + p.phase) * p.swing;
+        G.put(name, line[0], line[1], depth + bias, p.size * k * w, sway, 1, 0.5, p.held);
+      }
     }
-    G.bend(
-      name,
-      n,
-      (i, o: number[]) => {
-        fn(i, o6);
-        const s = f / (f - Math.min(o6[2], f * 0.93));
-        o[0] = ex + (o6[0] - ex) * s;
-        o[1] = ey + (o6[1] - ey) * s;
-      },
-      zs / (n + 1) + bias,
-      w / 14,
-    );
+    G.style();
   },
   /** Where a point in space lands in the window: x, y and how much bigger things are there. */
   spot(x: number, y: number, z: number) {
@@ -404,6 +350,104 @@ export const G = {
 };
 
 export type Stage = typeof G;
+
+/** Draws the points in `line` as a strip of a drawing, in the style of the moment. */
+function ribbon(r: number[], n: number, z: number, k: number, flipV: number) {
+  if (!room(n * 2 + 2)) return;
+  const q = k / r[8],
+    hh = ((r[3] * q) / 2) * flipV,
+    sh = clamp(0.5 / (q * dpr), 0.1, 0.5),
+    code = pen2.acc + (pen2.rim ? 2 : 0),
+    at = nv;
+  for (let i = 0; i <= n; i++) {
+    const a = 2 * Math.max(0, i - 1),
+      b = 2 * Math.min(n, i + 1),
+      mx = line[i * 2],
+      my = line[i * 2 + 1];
+    let dx = line[b] - line[a],
+      dy = line[b + 1] - line[a + 1];
+    const l = H(dx, dy) || 1;
+    dx *= hh / l;
+    dy *= hh / l;
+    const uu = (r[0] + (r[2] * i) / n) / SW;
+    vtx(mx + dy, my - dx, z, uu, r[1] / SH, pen2.fade, pen2.alpha, -2, code, sh);
+    vtx(mx - dy, my + dx, z, uu, (r[1] + r[3]) / SH, pen2.fade, pen2.alpha, -2, code, sh);
+  }
+  item(z, n, at);
+}
+
+/** Draws the points in `edges` as a surface, unless it faces away or is outside the window. */
+function surface(name: string, n: number, bias: number, u0: number, u1: number, v0: number, v1: number) {
+  if (!room(n * 2 + 2)) return;
+  const solid = PT[name],
+    r = RECT[name],
+    at = nv,
+    flat = G.key !== null,
+    zk = (G.key ?? 0) + bias,
+    // which part of the sheet it shows
+    left = solid ? solid[0] / SW : (r[0] + 0.7 + (r[2] - 1.4) * u0) / SW,
+    wide = solid ? 0 : ((r[2] - 1.4) * (u1 - u0)) / SW,
+    upper = solid ? solid[1] / SH : (r[1] + 0.7 + (r[3] - 1.4) * v0) / SH,
+    lower = solid ? solid[1] / SH : (r[1] + 0.7 + (r[3] - 1.4) * v1) / SH;
+  let zl = 1e9,
+    zh = -1e9,
+    area = 0,
+    zs = 0,
+    ax = 0,
+    ay = 0,
+    bx = 0,
+    by = 0,
+    fx0 = 0,
+    fy0 = 0,
+    lo = 1e9,
+    hi = -1e9,
+    le = 1e9,
+    ri = -1e9;
+  for (let i = 0; i <= n; i++) {
+    const j = i * 6,
+      za = Math.min(edges[j + 2], f * 0.93),
+      zb = Math.min(edges[j + 5], f * 0.93),
+      wa = f / (f - za),
+      wb = f / (f - zb),
+      x0 = ex + (edges[j] - ex) * wa,
+      y0 = ey + (edges[j + 1] - ey) * wa,
+      x1 = ex + (edges[j + 3] - ex) * wb,
+      y1 = ey + (edges[j + 4] - ey) * wb,
+      uu = left + (wide * i) / n;
+    if (i) area += ax * y0 - x0 * ay + (x0 * y1 - x1 * y0) + (x1 * by - bx * y1) + (bx * ay - ax * by);
+    else {
+      fx0 = x0;
+      fy0 = y0;
+    }
+    ax = x0;
+    ay = y0;
+    bx = x1;
+    by = y1;
+    zs += za + zb;
+    zl = Math.min(zl, za, zb);
+    zh = Math.max(zh, za, zb);
+    lo = Math.min(lo, y0, y1);
+    hi = Math.max(hi, y0, y1);
+    le = Math.min(le, x0, x1);
+    ri = Math.max(ri, x0, x1);
+    vtx(x0, y0, flat ? zk : za, uu, upper, pen2.fade, pen2.alpha, -2, pen2.acc, 0.5);
+    vtx(x1, y1, flat ? zk : zb, uu, lower, pen2.fade, pen2.alpha, -2, pen2.acc, 0.5);
+  }
+  if (area <= 0 || hi < 0 || lo > vh || ri < 0 || le > vw) {
+    rewind(at);
+    return;
+  }
+  if (!solid) {
+    const sh = clamp((0.5 * r[2] * (u1 - u0)) / Math.max(1, H(ax - fx0, ay - fy0)) / dpr, 0.1, 0.5);
+    for (let i = at; i < nv; i++) vert[i * VF + 9] = sh;
+  }
+  if (flat) item(zk, n, at);
+  else {
+    const m = zs / (2 * n + 2) + bias;
+    widen(Math.max(zh - m, m - zl));
+    item(m, n, at);
+  }
+}
 
 /** Reading text sits on hanging paper. The paper is cloth in the same space as the dragon, the text on it is ordinary page text. */
 export function unroll(p, c: number, dt: number) {
