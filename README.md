@@ -1,42 +1,63 @@
 # Hacksagon 2027
 
-The Dragonverse website. One drawn dragon flies through the whole page as you scroll, and a cast of ink characters lives on every screen.
+The Dragonverse website. One drawn dragon flies through every page as you scroll, and a cast of ink characters lives on every screen.
 
-Plain HTML, CSS and JavaScript. There is no build step and nothing to install.
+**Stack:** [Astro](https://astro.build) for the pages, TypeScript for the content, one small WebGL engine for the drawing, Vercel for hosting. Astro turns the pages into plain HTML and adds no code of its own to them.
 
 ## Run it
 
+You need [Node.js](https://nodejs.org) 22 or newer.
+
 ```
-python -m http.server 5178
+npm install
+npm run dev
 ```
 
-Then open http://localhost:5178.
+Then open http://localhost:4321. Pages refresh by themselves when you save.
 
-## Put it online
-
-On Vercel, import this repository, leave the build settings empty and deploy.
-
-## Where things are
-
-| File | What it holds |
+| Command | What it does |
 |---|---|
-| `index.html` | the home page's text |
-| `about/`, `themes/`, `rewards/`, `schedule/`, `sponsors/`, `partners/`, `team/`, `brochure/`, `contact/` | one page each: all of its text |
-| `nav.js` | the curtain at the top and the map. Add or rename a link here and every page follows |
-| `style.css` | type, layout and colours for every page |
-| `flight.js` | where the dragon flies on the home page, and how each sun grows into the next screen |
-| `pages.js` | the same for every other page, and what the characters do there |
-| `cast.js` | the characters of the home page, and the castle |
-| `scene.js` | the drawing engine, and the travelling between pages |
-| `assets/ink.webp` | every drawing, on one sheet |
-| `assets/logos/` | sponsor and partner logos, in their own colours |
-| `assets/prints.webp`, `assets/winners.webp` | the photographs |
+| `npm run dev` | runs the site on your computer |
+| `npm run build` | makes the finished site in `dist/` |
+| `npm run preview` | shows the finished site |
+| `npm run check` | finds mistakes in the content files and pages |
+| `npm run format` | tidies the code |
+
+Every merge to `main` goes live on Vercel. Every pull request gets a preview link.
+
+## Change the content
+
+Everything a team member is likely to change is in `src/content/`. Open the file, change the words between the quotes, save.
+
+| To change | Open |
+|---|---|
+| the Unstop link, email, brochures, social links | `site.ts` |
+| dates and what happens on them | `schedule.ts` |
+| the ten tracks | `tracks.ts` |
+| the team | `team.ts` |
+| sponsors and their logos | `sponsors.ts`, with the logo in `public/assets/logos/` |
+| technical partners | `partners.ts` |
+| questions and answers | `questions.ts` |
+| rewards | `rewards.ts` |
+| the About page | `about.ts` |
+| the pages in the curtain and the map | `pages.ts` |
+
+## Where the rest is
+
+| Folder | What it holds |
+|---|---|
+| `src/pages/` | one file per page |
+| `src/components/` | the curtain, a screen, the sun that leads to the next page |
+| `src/layouts/Page.astro` | what every page shares |
+| `src/styles/` | type, layout and colours |
+| `src/engine/` | the drawing engine, the dragon's flights and the characters |
+| `public/assets/` | the drawings on one sheet, photographs and logos |
 
 ## Still to be replaced
 
-- **Team:** every person on `team/` is a placeholder.
+- **Register:** the Unstop link. Paste it into `site.ts`.
+- **Team:** every name is a placeholder.
 - **Themes:** the tracks are the 2026 ones.
-- **Register:** the button does not have its Unstop link yet.
 - **Brochures:** both links lead to the 2026 files.
 - **Sponsors:** the logos are from 2026 and earlier, and are labelled so.
 - **Mentors and judges:** empty places until names are confirmed.
