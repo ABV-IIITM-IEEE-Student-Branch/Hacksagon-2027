@@ -88,6 +88,7 @@ body[data-g='2'] {
   transform-origin: 50% 0;
   transform: perspective(240px) rotateX(calc(var(--w, 0) * 1deg));
   transition: transform 0.55s cubic-bezier(0.3, 1.7, 0.5, 1);
+  will-change: transform; /* painted once, then only moved */
 }
 .flap:hover,
 .more:hover > .flap {

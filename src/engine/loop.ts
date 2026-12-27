@@ -1,7 +1,7 @@
 /** Running: full speed while you move, half speed while you read, nothing at all once you stop. */
 
 import { paint } from './frame';
-import { draw, queue, stir, tend } from './lettering';
+import { draw, queue, stir, tend, type Word } from './lettering';
 import { clamp, mix } from './maths';
 import { look, now, stat } from './now';
 import { secs, SECTIONS, tight } from './page';
@@ -48,15 +48,14 @@ function tick(time: number) {
   paint(now.scroll / vh, clamp(intro), dt, tight ? scrollY : now.scroll);
   stir(dt);
   if (queue.length) {
-    const n = Math.max(
-      0,
-      secs.findIndex((s) => now.scroll < s.T + s.H),
-    );
-    let b = 0;
-    queue.forEach((t, i) => {
-      if (Math.abs(t.sec - n) < Math.abs(queue[b].sec - n)) b = i;
-    });
-    draw(queue.splice(b, 1)[0]);
+    // one line of text at a time, the nearest first. What is not in the window yet can wait for every third frame
+    const away = (t: Word) => {
+      const s = secs[Math.max(0, t.sec)];
+      return Math.max(s.T - now.scroll - vh, now.scroll - s.T - s.H, 0);
+    };
+    let next = 0;
+    queue.forEach((t, i) => away(t) < away(queue[next]) && (next = i));
+    if (!away(queue[next]) || beat % 3 === 0) draw(queue.splice(next, 1)[0]);
   }
   stat.cpu += (performance.now() - a - stat.cpu) * 0.05;
   // too slow for this device? draw fewer pixels, not fewer frames. If that does not help (a phone saving battery draws 30 a second whatever you do), put them back

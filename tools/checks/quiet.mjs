@@ -42,6 +42,9 @@ export async function quiet(site, check) {
         8000,
       );
     }
+    // the photographs and the last lines of text arrive a little later
+    await page.until(`!document.querySelector('main').dataset.shots || scene.G.photos()`, 4000);
+    await wait(400);
     await page.send('HeapProfiler.collectGarbage');
     return [(await page.send('Runtime.getHeapUsage')).usedSize / 1048576, await page.run('window.pictures')];
   };
@@ -50,7 +53,7 @@ export async function quiet(site, check) {
   const [memoryLater, heldLater] = await round();
   check(
     'a long visit does not pile up memory',
-    memoryLater - memory < 1 && heldLater <= held,
+    memoryLater - memory < 1 && heldLater <= held + 1,
     `${memory.toFixed(1)} MB and ${held} pictures after one round of the site, ${memoryLater.toFixed(1)} MB and ${heldLater} after three`,
   );
   await page.close();

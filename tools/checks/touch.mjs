@@ -60,16 +60,15 @@ async function journey(page, check) {
   await page.run('history.back()');
   check('and back again to the start', await arrived(page, '/', `document.querySelector('.mark')`));
 
+  const more = (open) =>
+    page.until(`document.querySelector('.more .flap').getAttribute('aria-expanded') === '${open}'`);
+  await page.move(...(await page.run(box('.more .flap'))).slice(0, 2));
+  check('More opens when you point at it', await more(true));
   await tap(page, '.more .flap');
-  check(
-    'More opens',
-    await page.until(`document.querySelector('.more .flap').getAttribute('aria-expanded') === 'true'`),
-  );
+  await wait(200);
+  check('and the click that follows does not close it', await more(true));
   await page.press('Escape', 27);
-  check(
-    'and closes',
-    await page.until(`document.querySelector('.more .flap').getAttribute('aria-expanded') === 'false'`),
-  );
+  check('Escape does', (await more(false)) && (await wait(200), await more(false)));
 
   await tap(page, '.sunbutton');
   check('the menu opens', await menuIs(page, true));

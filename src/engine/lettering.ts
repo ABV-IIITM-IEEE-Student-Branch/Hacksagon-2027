@@ -4,7 +4,7 @@ import { X, Y, Z } from './dragon';
 import { DL, texture } from './draw/batch';
 import { pText, use } from './draw/programs';
 import { fill, flat } from './frame';
-import { $, F32, H, mix } from './maths';
+import { $, cos, F32, H, mix, PI, sin } from './maths';
 import { now } from './now';
 import { secs } from './page';
 import { G } from './stage';
@@ -17,8 +17,22 @@ const wordart = new Image();
 const P1 = new Path2D('M0 0H.5V.118H0ZM0 .228H.5V.342H0ZM.02 .5H.205L.52 1H.33L.02 .57Z');
 const P2 = new Path2D('M.04 .059H.16C.32 .059 .385 .15 .385 .285C.385 .43 .31 .535 .15 .535H.02');
 
-const pen = document.createElement('canvas'),
-  pg = pen.getContext('2d', { willReadFrequently: true })!;
+/** Two pens to letter with. In some browsers it is far quicker when the graphics chip letters, in others when the processor does, so the first lines try both. */
+const pens = [false, true].map((slow) => {
+  const paper = document.createElement('canvas');
+  return {
+    paper,
+    g: paper.getContext('2d', { willReadFrequently: slow, alpha: false })!,
+    lines: 0,
+    ms: 0,
+    area: 1,
+  };
+});
+/** The first line of each pen does not count, because the browser gets it ready then. */
+const TRIES = 4;
+const pick = () =>
+  pens.find((p) => p.lines < TRIES) ||
+  (pens[0].ms / pens[0].area <= pens[1].ms / pens[1].area ? pens[0] : pens[1]);
 
 /** A line of text and everything the canvas needs to letter it. */
 export type Word = Record<string, any>;
@@ -177,9 +191,10 @@ function open(p) {
   for (const t of p.list) {
     t.done = false;
     if (t.digits) {
-      pg.font = `${t.font[0]} ${t.fs * q}px ${t.font[1]}`;
+      const { g } = pens[0];
+      g.font = `${t.font[0]} ${t.fs * q}px ${t.font[1]}`;
       t.cell = Math.ceil(
-        Math.max(...'0123456789'.split('').map((c) => pg.measureText(c).width)) + t.fs * 0.16 * q,
+        Math.max(...'0123456789'.split('').map((c) => g.measureText(c).width)) + t.fs * 0.16 * q,
       );
       t.pw = t.cell * t.digits.length;
     } else t.pw = Math.ceil((t.rw + t.pad * 2) * q);
@@ -208,7 +223,9 @@ function open(p) {
   p.tex = texture(null, false, p.W, p.H);
   for (const t of p.list) {
     t.page = p;
-    queue.push(t);
+    // counting figures are huge, so each digit is a job of its own
+    t.left = t.digits.length || 1;
+    for (let i = 0; i < t.left; i++) queue.push(t);
   }
 }
 
@@ -233,15 +250,20 @@ export function tend(v: number) {
   }
 }
 
+/** Letters one line, or one digit of a counting figure, and puts it on the picture of its screen. Red: the letters. Green: the gap cut round them. Blue: their outline. */
 export function draw(t) {
-  const q = dpr,
-    g = pg,
+  const from = performance.now(),
+    pen = pick(),
+    { g, paper } = pen,
+    q = dpr,
     pad = t.pad,
-    fs = t.fs;
-  pen.width = t.pw;
-  pen.height = t.ph;
+    fs = t.fs,
+    digit = --t.left,
+    width = t.digits ? t.cell : t.pw;
+  paper.width = width;
+  paper.height = t.ph;
   g.fillStyle = '#000';
-  g.fillRect(0, 0, t.pw, t.ph);
+  g.fillRect(0, 0, width, t.ph);
   g.globalCompositeOperation = 'lighter';
   if (t.mark) {
     const W = Math.ceil(t.rw * q),
@@ -286,32 +308,34 @@ export function draw(t) {
     const m = g.measureText('2'),
       up = m.fontBoundingBoxAscent,
       base = (pad + t.top) * q + (t.lead * q - up - m.fontBoundingBoxDescent) / 2 + up,
-      x = pad * q + Math.max(0, t.rs) * q,
       capH = m.actualBoundingBoxAscent,
-      gap = fs * (fs > 40 ? 0.15 : 0.34) * q;
-    const each = (fn) => {
-        if (t.digits)
-          for (let i = 0; i < t.digits.length; i++) {
-            const c = t.digits[i];
-            if (i < 11) fn(c, t.cell * (i + 0.5) - g.measureText(c).width / 2);
+      gap = fs * (fs > 40 ? 0.15 : 0.34) * q,
+      text = t.digits ? t.digits[digit] : t.txt,
+      rupee = t.digits ? text === '\u20b9' : t.rs >= 0,
+      x = t.digits ? (width - g.measureText(text).width) / 2 : pad * q + Math.max(0, t.rs) * q,
+      // The gap is a wide line round the letters. A circle of copies draws it in half the time, but only up to the size of which browsers keep letters ready
+      copies = t.digits || fs * q > 200 ? 0 : fs > 40 ? 16 : 24;
+    const ink = (colour: string, w: number) => {
+      g.fillStyle = g.strokeStyle = colour;
+      g.lineWidth = w || 1;
+      if (!t.digits || !rupee) {
+        if (w && copies)
+          for (let i = 0; i < copies; i++) {
+            const far = i < 16 ? w / 2 : w / 4,
+              turn = (i / (i < 16 ? 16 : 8)) * 2 * PI;
+            g.fillText(text, x + cos(turn) * far, base + sin(turn) * far);
           }
-        else fn(t.txt, x);
-      },
-      coin = t.digits.length > 11 ? t.cell * 11.5 - capH * 0.26 : pad * q;
-    const ink = (col, w: number) => {
-      g.fillStyle = g.strokeStyle = col;
-      each((s: string, x: number) => {
-        if (w) {
-          g.lineWidth = w;
-          g.strokeText(s, x, base);
+        else {
+          if (w) g.strokeText(text, x, base);
+          g.fillText(text, x, base);
         }
-        g.fillText(s, x, base);
-      });
-      if (t.rs >= 0) {
+      }
+      if (rupee) {
+        // drawn by hand, because the display typeface has none
         g.save();
-        g.translate(coin, base - capH);
+        g.translate(t.digits ? width / 2 - capH * 0.26 : pad * q, base - capH);
         g.scale(capH, capH);
-        g.lineWidth = 0.155 + (w || 0) / capH;
+        g.lineWidth = 0.155 + w / capH;
         g.stroke(P2);
         if (w) {
           g.lineWidth = w / capH;
@@ -321,18 +345,23 @@ export function draw(t) {
         g.restore();
       }
     };
+    g.globalCompositeOperation = 'lighten'; // red, green and blue are kept apart, whatever overlaps
     ink('#0f0', gap);
     ink('#f00', 0);
     if (t.out) {
       g.strokeStyle = '#00f';
       g.lineWidth = 2.4 * q;
-      g.strokeText(t.txt, x, base);
+      g.strokeText(text, x, base);
     }
     t.base = base / q - pad;
   }
   gl.bindTexture(gl.TEXTURE_2D, t.page.tex);
-  gl.texSubImage2D(gl.TEXTURE_2D, 0, t.ax, t.ay, gl.RGB, gl.UNSIGNED_BYTE, pen);
-  t.done = true;
+  gl.texSubImage2D(gl.TEXTURE_2D, 0, t.ax + digit * width, t.ay, gl.RGB, gl.UNSIGNED_BYTE, paper);
+  t.done = !t.left;
+  if (pen.lines++ && pen.lines <= TRIES) {
+    pen.ms += performance.now() - from;
+    pen.area += width * t.ph;
+  }
 }
 
 /** Paints the lines of the screen you are on, then the others while there is time. */

@@ -4,9 +4,6 @@ import { now, stat } from '../now';
 import { S } from '../suns';
 import { dpr, gl, vh, vw } from '../view';
 
-// phones drop the canvas when you switch apps
-
-/* ---------- shaders ---------- */
 /** The size of the drawing sheet. */
 export const SW = 2048,
   SH = 1024;

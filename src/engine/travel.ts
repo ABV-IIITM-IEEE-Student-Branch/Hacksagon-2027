@@ -1,3 +1,5 @@
+/** From page to page: the next page opens inside the sun you touched, so the engine never starts again. */
+
 import { lift, mark, trip } from './curtain';
 import { layOutPage } from './layout';
 import { letter, measure, tend, wordmark } from './lettering';
@@ -10,9 +12,7 @@ import { G, prints, seas } from './stage';
 import { calm, vh, vw } from './view';
 import { breath } from './wait';
 
-/** From page to page: the next page opens inside the sun you touched, so the engine never starts again. */
-export /* ---------- from page to page: the next page opens inside the sun you touched, so the engine never starts again ---------- */
-function travel() {
+export function travel() {
   const tidy = (p: string) => p.replace(/(\/index\.html|\/)$/, '') || '/',
     kept = new Map(),
     grab = (href) => {

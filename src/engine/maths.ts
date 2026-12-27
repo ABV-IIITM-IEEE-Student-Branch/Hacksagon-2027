@@ -1,6 +1,7 @@
 /** Small sums used everywhere. */
 export const PI = Math.PI;
-export const H = Math.hypot;
+/** Length of a line that goes x across, y down and z deep. Math.hypot does the same, ten times slower. */
+export const H = (x: number, y: number, z = 0) => Math.sqrt(x * x + y * y + z * z);
 export const { sin, cos, floor, abs, min, max } = Math;
 
 /** Keeps v between a and b. */

@@ -32,7 +32,7 @@ builds the site and checks it in about a minute. `npm test -- speed` runs one pa
 | `pages` | every page in seven windows: no errors, no sideways scrolling, no text outside the window |
 | `touch` | page travel, curtain, menu, and every character that answers a hand |
 | `quiet` | the page sleeps when nobody is there, memory does not grow, battery saver, less motion, no graphics |
-| `speed` | code per frame, draw calls, shapes, no layout reads, real frames on a slowed processor, start-up |
+| `speed` | code and throwaway memory per frame, draw calls, shapes, no layout reads, no new styles while scrolling, real frames on a slowed processor, start-up |
 
 The limits are at the top of `tools/checks/files.mjs` and `tools/checks/speed.mjs`. When something goes over one, make the page lighter. Do not raise the limit.
 
