@@ -1,8 +1,10 @@
 /* Every page but the home page: where the dragon flies (SCREENS) and what the characters do (ACTORS). flight.js explains the numbers.
    A flight can be a function: then it asks the page where its text is, and pin(element, across, down, depth) hooks the path onto it. */
-window.FLIGHT = window.FLIGHT || { L0: 4030, SCREENS: {} };
-(() => {
-  const K = 0, R = 1, W = 2, { sin, cos, floor, abs, PI, min, max } = Math, S = window.FLIGHT.SCREENS, A = window.CAST.ACTORS, { RECT, kit } = window.CAST, { rnd, wrap, pass, hills, stars, crane, lantern, swim, castle } = kit;
+import { SCREENS as S } from './flight.js';
+import { ACTORS as A, RECT, kit, wires } from './cast.js';
+
+{
+  const K = 0, R = 1, W = 2, { sin, cos, floor, abs, PI, min, max } = Math, { rnd, wrap, pass, hills, stars, crane, lantern, swim, castle } = kit;
   // only the screen in the middle of the window draws the far background
   const middle = G => G.oy <= G.h / 2 && G.oy + G.sh > G.h / 2;
   // paper lanterns rising through a long stretch of page. thick(p) says how many there are at p, from 0 (top) to 1 (end)
@@ -43,7 +45,7 @@ window.FLIGHT = window.FLIGHT || { L0: 4030, SCREENS: {} };
     if (!st || !box.length) return; const e = t - st.at; if (G.sh < G.h * 1.2) { const b = box[st.on], k = G.mix(2.1, 1.05, G.ss(.12, .3, e)) * u * .7; G.style(0, G.ss(.12, .2, e)); G.put('seal' + st.on, b.x + b.w - 10 * u, b.y - G.oyCam() + 70 * u, -27 * u, k, .1 - .03 * (st.on % 4)); G.style(); }
     const flow = G.sh > G.h * 1.2; for (const w of G.words(G.i)) { const i = w.track; if (i === undefined) continue; const on = i === st.on && !flow; w.show += ((on || flow ? 1 : .55) - w.show) * min(1, G.dt * 9); }
   };
-  window.CAST.wires.push((G, wake) => {
+  wires.push((G, wake) => {
     const rows = [...document.querySelectorAll('.list a')], tracks = [...document.querySelectorAll('.track')]; if (!rows.length) return; const flow = () => getComputedStyle(tracks[0]).position === 'relative';
     const name = () => G.words(G.find('t-bench')).forEach(w => { const i = rows.findIndex(r => r.contains(w.el)); if (i >= 0) w.track = i; });
     const pick = (i, keep) => { G.state.bench = { on: i, at: G.t }; name(); tracks.forEach((a, n) => { a.classList.toggle('on', n === i); a.classList.toggle('off', n !== i && !flow()); }); rows.forEach((r, n) => { r.setAttribute('aria-current', n === i); const w = G.words(G.find('t-bench')).find(q => r.contains(q.el)); if (w) w.to = n === i && !flow() ? 1 : 0; }); if (!keep) history.replaceState(history.state, '', '#' + tracks[i].id); wake(); };
@@ -166,4 +168,4 @@ window.FLIGHT = window.FLIGHT || { L0: 4030, SCREENS: {} };
     // out of the letter box at the left, across the page, down to the castle
     const p = wrap(t * .085), e = G.ss(0, 1, p), x = G.mix(X(-160), cx - 20 * u, e), y = G.mix(Y(G.tall ? 800 : 700), foot - 330 * k, e) - sin(p * PI) * 250 * u, s = (G.mix(.62, .26, e)) * u * (G.tall ? 1.15 : 1), a = -.2 * cos(p * PI); G.style(0, G.clamp(p * 14) * G.clamp((1 - p) * 14)); crane(G, x, y, -30 - 60 * e, s, 1, 1, a); G.put('letter', x + 128 * s, y + 46 * s + sin(t * 3) * 3 * s, (-29 - 60 * e) * u, .5 * s, sin(t * 2.4) * .12, 1, .5, 0); G.style();
   };
-})();
+}

@@ -2,9 +2,13 @@
    Kept light on purpose: no libraries, no depth buffer, no multisampling. The dragon and every character share one sheet of
    ink drawings, one shader and one list sorted by depth, so a whole screen of life costs a handful of draw calls.
    The dragon's body is a flat ribbon that the shader turns into a round, inked tube, so its lines stay sharp at any size. */
+import { SCREENS, L0 } from './flight.js';
+import { RECT, ACTORS, wires } from './cast.js';
+import './pages.js';
+import { mark, lift, trip } from './curtain.js';
+
 (() => {
-  'use strict';
-  const { SCREENS, L0 } = window.FLIGHT, { RECT, ACTORS } = window.CAST, $ = q => document.querySelector(q), H = Math.hypot, PI = Math.PI;
+  const $ = q => document.querySelector(q), H = Math.hypot, PI = Math.PI;
   const COL = [[13 / 255, 13 / 255, 13 / 255], [176 / 255, 18 / 255, 27 / 255], [1, 1, 1]];
   const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, mix = (a, b, t) => a + (b - a) * t, ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, weak = (navigator.deviceMemory || 8) <= 3 || (navigator.hardwareConcurrency || 8) <= 4;
@@ -302,22 +306,19 @@
   /* ---------- from page to page: the next page opens inside the sun you touched, so the engine never starts again ---------- */
   function roam() {
     const tidy = p => p.replace(/(\/index\.html|\/)$/, '') || '/', kept = new Map(), grab = href => { const p = tidy(new URL(href, location.href).pathname); if (!kept.has(p)) kept.set(p, fetch(p).then(r => r.ok ? r.text() : Promise.reject()).then(t => new DOMParser().parseFromString(t, 'text/html')).catch(() => { kept.delete(p); return null; })); return kept.get(p); };
-    const load = src => document.querySelector(`script[src="${src}"]`) ? 0 : new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
     let page = tidy(location.pathname), busy = false; history.scrollRestoration = 'manual'; const note = () => history.replaceState({ y: Math.round(scrollY) }, ''); addEventListener('pagehide', note);
     async function go(url, x, y, back) {
       busy = true; try {
-        const doc = await grab(url.href), next = doc && document.importNode(doc.querySelector('main'), true); if (!next) throw 0; await Promise.all((next.dataset.code || '').split(' ').filter(Boolean).map(load));
-        const mark = url.hash.length > 1 && next.querySelector(url.hash), first = mark ? mark.closest('section') : next.querySelector('section'), c = first.classList.contains('r') ? 1 : first.classList.contains('w') ? 2 : 0; // a section's class names its colour
+        const doc = await grab(url.href), next = doc && document.importNode(doc.querySelector('main'), true); if (!next) throw 0;
+        const spot = url.hash.length > 1 && next.querySelector(url.hash), first = spot ? spot.closest('section') : next.querySelector('section'), c = first.classList.contains('r') ? 1 : first.classList.contains('w') ? 2 : 0; // a section's class names its colour
         document.body.classList.add('away'); await new Promise(done => { gone = { x, y, c, t: performance.now(), done }; wakeUp(); }); held = true;
-        if (!back) { note(); history.pushState({ y: 0 }, '', url.href); } page = tidy(url.pathname); $('main').replaceWith(next); document.title = doc.title; const d = $('meta[name=description]'), e = doc.querySelector('meta[name=description]'); if (d && e) d.content = e.content; window.NAV && window.NAV.mark();
-        G.state = {}; seas.length = prints.length = 0; await wordmark(); enlist(); shape(); await breath(); measure(); const to = $('main').querySelector(url.hash.length > 1 ? url.hash : 'nothing'); scrollTo(0, back ? back.y : to ? to.getBoundingClientRect().top + scrollY : 0); cur = scrollY; tend(cur / vh); await letter(120); for (const w of window.CAST.wires) w(G, wakeUp);
-        window.NAV && window.NAV.lift(false); born = cur > vh * .3 ? -1e5 : performance.now(); gone = null; held = null; document.body.classList.remove('away'); next.focus({ preventScroll: true }); album1(); wakeUp();
+        if (!back) { note(); history.pushState({ y: 0 }, '', url.href); } page = tidy(url.pathname); $('main').replaceWith(next); document.title = doc.title; const d = $('meta[name=description]'), e = doc.querySelector('meta[name=description]'); if (d && e) d.content = e.content; mark();
+        G.state = {}; seas.length = prints.length = 0; await wordmark(); enlist(); shape(); await breath(); measure(); const to = $('main').querySelector(url.hash.length > 1 ? url.hash : 'nothing'); scrollTo(0, back ? back.y : to ? to.getBoundingClientRect().top + scrollY : 0); cur = scrollY; tend(cur / vh); await letter(120); for (const w of wires) w(G, wakeUp);
+        lift(false); born = cur > vh * .3 ? -1e5 : performance.now(); gone = null; held = null; document.body.classList.remove('away'); next.focus({ preventScroll: true }); album1(); wakeUp();
       } catch (e) { location.href = url.href; } busy = false;
     }
-    window.travel = (href, x, y) => { const url = new URL(href, location.href); if (tidy(url.pathname) === page) { if (url.hash) return false; scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); return true; } if (!busy) go(url, x, y); return true; }; window.travel.ready = href => { if (tidy(new URL(href, location.href).pathname) !== page) grab(href); };
+    trip.go = (href, x, y) => { const url = new URL(href, location.href); if (tidy(url.pathname) === page) { if (url.hash) return false; scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); return true; } if (!busy) go(url, x, y); return true; }; trip.ready = href => { if (tidy(new URL(href, location.href).pathname) !== page) grab(href); };
     addEventListener('popstate', e => { const y = e.state && e.state.y || 0; if (tidy(location.pathname) !== page) return void go(new URL(location.href), vw / 2, vh / 2, { y }); const at = location.hash.length > 1 && $(location.hash); e.state ? scrollTo(0, y) : at && at.scrollIntoView(); });
-    // the code for the rest of the site, once there is nothing better to do
-    setTimeout(() => { for (const src of ['/pages.js', '/flight.js']) if (!document.querySelector(`script[src="${src}"]`)) { const l = document.createElement('link'); l.rel = 'prefetch'; l.as = 'script'; l.href = src; document.head.append(l); } }, 5000);
   }
   const ready = i => i.decode ? i.decode().catch(() => { }) : new Promise(r => i.onload = r); sheet.src = '/assets/ink.webp'; const wordmark = () => { if (!$('[data-img]')) return; if (!wordart.src) wordart.src = $('[data-img]').dataset.img; return ready(wordart); };
   if (history.state && history.state.y) scrollTo(0, history.state.y); cur = scrollY;
@@ -328,7 +329,7 @@
     await compiled(); await breath(); cur = scrollY; measure(); await breath(); const tex = texture(sheet, true); tend(cur / vh); await letter(900); await breath(); art = tex; document.body.classList.add('live'); cur = scrollY; born = scrollY > vh * .3 ? -1e5 : performance.now(); wakeUp();
     let w = vw, h = vh; addEventListener('resize', () => { const nw = document.documentElement.clientWidth, nh = $('#probe').offsetHeight; if (nw === w && Math.abs(nh - h) < 2) return; const at = cur / vh; w = nw; h = nh; build(); cur = at * vh; wakeUp(); });
     for (const e of ['scroll', 'pointerdown', 'keydown', 'touchstart']) addEventListener(e, wakeUp, { passive: true }); const hand = G.hand, move = e => { hand.vx += (e.clientX - hand.x) * (hand.on ? .3 : 0); hand.vy += (e.clientY - hand.y) * (hand.on ? .3 : 0); hand.x = e.clientX; hand.y = e.clientY; hand.on = 1; look.tx = (e.clientX / vw - .5) * 2; look.ty = (e.clientY / vh - .5) * 2; wakeUp(); }; addEventListener('pointermove', move, { passive: true }); addEventListener('pointerdown', e => { move(e); hand.tap = clock; }, { passive: true }); document.addEventListener('pointerleave', () => { hand.on = 0; hand.x = hand.y = -1e4; });
-    for (const w of window.CAST.wires) w(G, wakeUp); setTimeout(album1, 1200); roam();
-    window.scene = { stat, calm, G, get running() { return !!raf; }, at(v, t = 1.2, intro = 1) { held = true; cur = v * vh; for (const p of papers) p.o = p.el.classList.contains('off') ? 0 : 1; tend(v); while (queue.length) draw(queue.shift()); scrollTo(0, v * vh); clock = t; live = 1; jaw = .06; paint(v, intro); return Math.round(sAt(v)); }, in(id, q, t) { const i = SECTIONS.findIndex(s => s.id === id); return window.scene.at(secs[i].T / vh + q, t); }, go() { held = null; wakeUp(); }, get dpr() { return dpr; }, set dpr(v) { settled = true; trial = null; cap = v; fit(); }, get words() { return words; }, stops: () => secs.map((s, i) => [SECTIONS[i].id, +(s.T / vh).toFixed(2), +(s.O / vh).toFixed(2)]), info: () => ({ path: Math.round(M * step), points: M, vw, vh, u, uc, dpr, end: vmax }) }; window.ok = 1;
+    for (const w of wires) w(G, wakeUp); setTimeout(album1, 1200); roam();
+    window.scene = { stat, calm, G, get running() { return !!raf; }, at(v, t = 1.2, intro = 1) { held = true; wake.fill(0); G.hand.on = 0; cur = v * vh; for (const p of papers) p.o = p.el.classList.contains('off') ? 0 : 1; tend(v); while (queue.length) draw(queue.shift()); scrollTo(0, v * vh); clock = t; live = 1; jaw = .06; paint(v, intro); return Math.round(sAt(v)); }, in(id, q, t) { const i = SECTIONS.findIndex(s => s.id === id); return window.scene.at(secs[i].T / vh + q, t); }, go() { held = null; wakeUp(); }, get dpr() { return dpr; }, set dpr(v) { settled = true; trial = null; cap = v; fit(); }, get words() { return words; }, stops: () => secs.map((s, i) => [SECTIONS[i].id, +(s.T / vh).toFixed(2), +(s.O / vh).toFixed(2)]), info: () => ({ path: Math.round(M * step), points: M, vw, vh, u, uc, dpr, end: vmax }) }; window.ok = 1;
   }).catch(e => { console.error(e); window.lastErr = String(e && e.stack || e); document.body.classList.remove('live'); document.body.classList.add('flat'); });
 })();
