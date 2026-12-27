@@ -1,5 +1,7 @@
-# large original artwork and review pictures: the page does not load these
+node_modules/
+dist/
+.astro/
+.vercel/
+.env*
 source-art/
 stills/
-
-.vercel/
