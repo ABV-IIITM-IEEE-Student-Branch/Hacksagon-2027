@@ -27,16 +27,23 @@ const pen2 = { fade: 0, alpha: 1, rim: 0, acc: 0 };
 
 export const G = {
   // what an actor can use. Distances are in screen pixels, sizes in drawing units times k
+  /** How far this screen has been scrolled, in windows: 0 when its top reaches the top. */
   q: 0,
+  /** The time in seconds, and since the last frame. Everything that moves by itself uses t. */
   t: 0,
   dt: 0,
+  /** Where this screen's top is in the window, and how far the world has sunk while climbing. */
   oy: 0,
   up: 0,
+  /** One drawing unit in pixels. Multiply every size by it and drawings fit any window. */
   u: 1,
+  /** The window's width and height in pixels. */
   w: 1,
   h: 1,
+  /** A phone held upright, and a square or upright window. */
   tall: false,
   slim: false,
+  /** How lively things should be: 1, or 0 when the page sleeps or less motion was asked for. */
   live: 1,
   /** The number of this screen on its page, and its height in the picture. */
   i: 0,
@@ -52,12 +59,17 @@ export const G = {
   ring: { x: 0, y: 0, z: 0, r: 0, w: 1 },
   /** Anything a screen wants to remember between frames. Emptied when another page opens. */
   state: {} as Record<string, any>,
-  key: null as number | null, // key: a fixed depth for sorting, for drawings that lie on one sheet
+  /** A fixed depth for sorting, for drawings that lie on one sheet. Set it back to null afterwards. */
+  key: null as number | null,
+  /** From a place on a 1440 x 900 layout to pixels, stretched to the window. */
   X: (x: number) => cx + (x - 720) * fx * (tall ? 0.88 : 1),
   Y: (y: number) => G.oy + cy + (y - 450) * fy,
+  /** The same without stretching, measured from the middle, so circles stay circles. */
   C: (x: number) => cx + (x - 720) * uc,
   D: (y: number) => G.oy + cy + (y - 450) * uc,
+  /** The same at the castle's scale. */
   K: (x: number) => cx + (x - 720) * uk,
+  /** How the next drawings look: fade towards the ground 0 to 1, opacity, a paper edge round them, red parts turned to paper. Without arguments: plain. */
   style(fade = 0, alpha = 1, rim = 0, acc = 0) {
     pen2.fade = fade;
     pen2.alpha = alpha;
@@ -65,6 +77,7 @@ export const G = {
     pen2.acc = acc;
     return G;
   },
+  /** Stamps a drawing from the sheet with its anchor (ax, ay: 0 to 1) at x, y. z: depth, 0 is the lettering. k: size. flip: -1 mirrors it. */
   put(name: string, x: number, y: number, z: number, k: number, rot = 0, flip = 1, ax = 0.5, ay = 0.5) {
     const r = RECT[name],
       q = k / r[8],
@@ -97,7 +110,7 @@ export const G = {
     }
     item(z, 1, at);
   },
-  // part of a drawing in a plain box, from height share v0 to v1, fading from one strength to another
+  /** Part of a drawing in a plain box, from height share v0 to v1, fading from one strength to another. */
   part(
     name: string,
     x: number,
@@ -129,7 +142,7 @@ export const G = {
       );
     item(z, 1, at);
   },
-  // a drawing bent along a curve: fn(i, out) gives the middle of slice i of n, left to right
+  /** A drawing bent along a curve, like a fish. fn(i, out) puts the middle of slice i of n into out, left to right. */
   bend(name: string, n: number, fn, z: number, k: number, flipV = 1) {
     if (!room(n * 2 + 2)) return;
     const r = RECT[name],
@@ -162,7 +175,7 @@ export const G = {
     }
     item(z, n, at);
   },
-  // flat colour: a cloth, a board, a rope. fn(i, out) gives the left and right edge of slice i of n
+  /** Flat colour, 'ink', 'red' or 'paper': a cloth, a board. fn(i, out) puts the left and right edge of slice i of n into out. */
   cloth(col: string, n: number, fn, z: number) {
     if (!room(n * 2 + 2)) return;
     const p = PT[col],
@@ -174,7 +187,7 @@ export const G = {
     }
     item(z, n, at);
   },
-  // a strip of a drawing laid on a surface in space: fn(i, o) gives the upper and lower edge of slice i, left to right. Surfaces turned away are left out
+  /** A strip of a drawing on a surface in space, like a roof. fn(i, o) puts the upper and lower edge of slice i into o: x, y, z, x, y, z. Surfaces that face away are left out. */
   strip3(name: string, n: number, fn, bias = 0, u0 = 0, u1 = 1, v0 = 0, v1 = 1) {
     if (!room(n * 2 + 2)) return;
     const solid = PT[name],
@@ -263,7 +276,7 @@ export const G = {
       item(m, n, at);
     }
   },
-  // an inked edge along a line in space, w pixels wide
+  /** An inked edge along a line in space, w pixels wide. */
   edge3(n: number, fn, w: number, bias = 0, name = 'tLine') {
     let zs = 0;
     for (let i = 0; i <= n; i++) {
@@ -283,6 +296,7 @@ export const G = {
       w / 14,
     );
   },
+  /** Where a point in space lands in the window: x, y and how much bigger things are there. */
   spot(x: number, y: number, z: number) {
     const s = f / (f - Math.min(z, f * 0.93));
     out[0] = ex + (x - ex) * s;
@@ -290,6 +304,7 @@ export const G = {
     out[2] = s;
     return out;
   },
+  /** A rope from one place to another, w pixels thick, hanging through by sag. */
   rope(col: string, x0: number, y0: number, x1: number, y1: number, w: number, z: number, sag = 0) {
     const n = sag ? 8 : 1;
     let dx = y0 - y1,
@@ -313,6 +328,7 @@ export const G = {
       z,
     );
   },
+  /** A plain box in 'ink', 'red' or 'paper'. */
   box(col: string, x: number, y: number, w: number, h: number, z: number) {
     G.cloth(
       col,
@@ -326,6 +342,7 @@ export const G = {
       z,
     );
   },
+  /** A sea from height y down, with waves of radius R. drift moves it sideways. */
   sea(
     y: number,
     R: number,
@@ -343,9 +360,11 @@ export const G = {
       h: o.h,
     });
   },
+  /** Photograph i of the page on the four corners p. hot: 0 a three-colour print, 1 the real picture. */
   photo(i: number, p: number[], z: number, hot) {
     prints.push({ i, p: [...p], z, hot });
   },
+  /** The dragon's body, d drawing units behind its head: where it is in the window, its depth and its radius. For things that hang from it. */
   body(d: number) {
     const q = clamp(d / DL, 0, NR - 0.001),
       j = q | 0,
@@ -360,7 +379,7 @@ export const G = {
     r.w = w;
     return r;
   },
-  // a rod with red ends, for anything that hangs
+  /** A rod with red ends, for anything that hangs. */
   bar(x0: number, x1: number, y: number, z: number, k = u) {
     G.box('ink', x0, y - 9 * k, x1 - x0, 18 * k, z);
     G.box('paper', x0, y - 4 * k, x1 - x0, 2.2 * k, z + 0.1);
