@@ -1,0 +1,88 @@
+/* the map: every page on one winding line */
+#open {
+  position: fixed;
+  z-index: 4;
+  right: 22px;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #b0121b;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px #0d0d0d;
+  transition: transform 0.25s;
+}
+#open:hover {
+  transform: scale(1.12);
+}
+#open i {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow:
+    0 7.5px #fff,
+    0 15px #fff;
+}
+dialog {
+  border: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: #0d0d0d;
+  color: #fff;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #0d0d0d;
+}
+#map ol {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4vh;
+  padding: 64px 8vw 40px;
+  position: relative;
+}
+#map li {
+  margin-left: calc((1 + var(--x)) * min(20vw, 300px));
+}
+#map li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34em;
+  font:
+    400 clamp(26px, 5.9vh, 60px)/1 'League Gothic',
+    Impact,
+    sans-serif;
+}
+#map li a::before {
+  content: '';
+  width: 0.42em;
+  height: 0.42em;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  flex: none;
+  transition: 0.2s;
+}
+#map li a:hover::before,
+#map li a[aria-current]::before {
+  background: #b0121b;
+  border-color: #b0121b;
+  transform: scale(1.5);
+}
+.shut {
+  position: fixed;
+  right: 8vw;
+  top: 22px;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 0;
+  z-index: 2;
+}

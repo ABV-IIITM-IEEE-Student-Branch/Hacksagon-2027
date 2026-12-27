@@ -1,0 +1,62 @@
+/* hanging paper for reading text. On wide screens the canvas draws the paper, so the dragon can fly round it. On phones it is drawn here */
+.paper {
+  position: relative;
+  color: #131313;
+  background: #f4f2ee;
+  box-shadow: 0 0 0 4px #131313;
+}
+.paper::before,
+.paper::after {
+  content: '';
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  top: -11px;
+  height: 22px;
+  border: 3px solid #131313;
+  background:
+    linear-gradient(#b0121b, #b0121b) 0 0/13px 100% no-repeat,
+    linear-gradient(#b0121b, #b0121b) 100% 0/13px 100% no-repeat,
+    linear-gradient(#f4f2ee, #f4f2ee) 50% 5px / calc(100% - 42px) 2px no-repeat,
+    #131313;
+}
+.paper::after {
+  top: auto;
+  bottom: -11px;
+}
+.cloth.live .paper {
+  background: none;
+  box-shadow: none;
+}
+.cloth.live .paper::before,
+.cloth.live .paper::after {
+  display: none;
+}
+.cloth.live .paper > * {
+  opacity: 0;
+  transition: opacity 0.16s;
+}
+.cloth.live .paper.read > * {
+  opacity: 1;
+  transition: opacity 0.35s;
+}
+.paper h3 {
+  font:
+    400 clamp(30px, 3.6vw, 58px)/0.96 'League Gothic',
+    Impact,
+    sans-serif;
+  text-wrap: balance;
+}
+.paper h4 {
+  font-weight: 700;
+  font-size: inherit;
+  margin: 1.25em 0 0.35em;
+}
+.paper a:focus-visible {
+  outline-color: #b0121b;
+  box-shadow: none;
+}
+.away main {
+  opacity: 0;
+  transition: opacity 0.16s;
+}

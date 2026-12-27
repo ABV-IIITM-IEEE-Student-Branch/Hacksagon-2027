@@ -1,0 +1,184 @@
+/* the curtain: a bamboo rod with a strip of cloth for every page. It takes the colours of the screen behind it */
+body {
+  --K: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 46' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23F4F2EE'%3E%3Cpath fill='%23131313' stroke-width='2' vector-effect='non-scaling-stroke' d='M1 0C2 14 .6 28 1.4 41C14 44.6 28 44.4 41 42.4S72 39.6 98.6 42.2C99.6 28 98 14 99 0'/%3E%3Cpath stroke-width='1.3' stroke-dasharray='5 4' vector-effect='non-scaling-stroke' d='M3 35.6C16 38.8 28 38.8 41 36.8S72 34 97 36.6'/%3E%3C/g%3E%3C/svg%3E");
+  --W: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 46' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23131313'%3E%3Cpath fill='%23F4F2EE' stroke-width='2' vector-effect='non-scaling-stroke' d='M1 0C2 14 .6 28 1.4 41C14 44.6 28 44.4 41 42.4S72 39.6 98.6 42.2C99.6 28 98 14 99 0'/%3E%3Cpath stroke-width='1.3' stroke-dasharray='5 4' vector-effect='non-scaling-stroke' d='M3 35.6C16 38.8 28 38.8 41 36.8S72 34 97 36.6'/%3E%3C/g%3E%3C/svg%3E");
+  --R: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 46' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23F4F2EE'%3E%3Cpath fill='%23B0121B' stroke-width='2' vector-effect='non-scaling-stroke' d='M1 0C2 14 .6 28 1.4 41C14 44.6 28 44.4 41 42.4S72 39.6 98.6 42.2C99.6 28 98 14 99 0'/%3E%3Cpath stroke-width='1.3' stroke-dasharray='5 4' vector-effect='non-scaling-stroke' d='M3 35.6C16 38.8 28 38.8 41 36.8S72 34 97 36.6'/%3E%3C/g%3E%3C/svg%3E");
+  --c: var(--K);
+  --t: #f4f2ee;
+  --c1: var(--W);
+  --t1: #131313;
+  --c2: var(--R);
+  --t2: #fff;
+  --rod: #f4f2ee;
+  --ground: #0d0d0d;
+}
+body[data-g='1'] {
+  --c: var(--R);
+  --t: #fff;
+  --c1: var(--K);
+  --t1: #fff;
+  --c2: var(--W);
+  --t2: #b0121b;
+  --ground: #b0121b;
+}
+body[data-g='2'] {
+  --c: var(--W);
+  --t: #131313;
+  --c1: var(--K);
+  --t1: #f4f2ee;
+  --rod: #131313;
+  --ground: #fff;
+}
+.rail {
+  position: fixed;
+  z-index: 5;
+  left: 5vw;
+  right: 5vw;
+  top: calc(13px + env(safe-area-inset-top, 0px));
+  padding: 4px calc(3vw - 1px) 0;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+.rail::before,
+.rail::after {
+  content: '';
+  position: absolute;
+  pointer-events: auto;
+}
+.rail::before {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 8px;
+  border: 2px solid var(--rod);
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--rod) 2px, var(--ground) 2px) 0 0 / calc(100% / 7) 100%;
+  z-index: 2;
+}
+.rail::after {
+  left: -5px;
+  right: -5px;
+  top: -3px;
+  height: 44px;
+  z-index: -1;
+  background:
+    linear-gradient(var(--rod), var(--rod)) 0 0/9px 14px no-repeat,
+    linear-gradient(var(--rod), var(--rod)) 100% 0/9px 14px no-repeat;
+  border-radius: 4px;
+}
+.rail nav {
+  display: flex;
+  gap: 2px;
+  margin: 0 2px 0 auto;
+}
+.flap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 3px 14px 9px;
+  color: var(--t);
+  background: var(--c) 0 0/100% 100% no-repeat;
+  white-space: nowrap;
+  pointer-events: auto;
+  transform-origin: 50% 0;
+  transform: perspective(240px) rotateX(calc(var(--w, 0) * 1deg));
+  transition: transform 0.55s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.flap:hover,
+.more:hover > .flap {
+  transform: perspective(240px) rotateX(-26deg);
+}
+.flap[aria-current],
+.flap.here {
+  background-image: var(--c1);
+  color: var(--t1);
+}
+.reg {
+  background-image: var(--c2);
+  color: var(--t2);
+}
+.flap svg {
+  margin-left: 7px;
+  transition: transform 0.25s;
+}
+.flap[aria-expanded='true'] svg {
+  transform: scaleY(-1);
+}
+.up nav:not(:focus-within) .flap {
+  transform: perspective(240px) rotateX(-91deg);
+  transition: transform 0.32s cubic-bezier(0.5, 0, 0.8, 0.5) calc(var(--i) * 18ms);
+  pointer-events: none;
+}
+.more {
+  position: relative;
+  display: block;
+}
+.drop {
+  position: absolute;
+  right: 0;
+  top: 44px;
+  min-width: 100%;
+  padding: 14px 0 18px;
+  background: var(--c) 0 0/100% 100% no-repeat;
+  color: var(--t);
+  visibility: hidden;
+  transform-origin: 50% 0;
+  transform: perspective(500px) rotateX(-88deg);
+  transition:
+    transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1),
+    visibility 0s 0.3s;
+  pointer-events: auto;
+}
+.drop.on {
+  visibility: visible;
+  transform: none;
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.drop a {
+  display: block;
+  padding: 8px 18px;
+}
+.drop a:hover,
+.drop a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+.rail :focus-visible {
+  outline: 3px solid var(--rod);
+  outline-offset: -7px;
+  box-shadow: none;
+}
+.spare {
+  display: none !important;
+}
+@media (max-width: 1239px) {
+  .spare {
+    display: block !important;
+  }
+  .wide {
+    display: none;
+  }
+}
+@media (max-width: 1079px) {
+  .rail nav {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .rail {
+    left: -12px;
+    right: -12px;
+    padding: 4px calc(8vw + 12px) 0;
+  }
+  .flap {
+    height: 46px;
+    padding: 5px 12px 9px;
+    font-size: 14px;
+  }
+}

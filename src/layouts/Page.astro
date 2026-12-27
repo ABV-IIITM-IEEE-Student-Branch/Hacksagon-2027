@@ -1,5 +1,13 @@
 ---
-import '../styles/site.css';
+// the order matters: later files may change what earlier ones say
+import '../styles/fonts.css';
+import '../styles/base.css';
+import '../styles/curtain.css';
+import '../styles/map.css';
+import '../styles/home.css';
+import '../styles/plain.css';
+import '../styles/paper.css';
+import '../styles/pages.css';
 import gothic from '../fonts/league-gothic.woff2?url';
 import montserrat from '../fonts/montserrat.woff2?url';
 import Curtain from '../components/Curtain.astro';
@@ -47,7 +55,7 @@ const colour = { ink: '#0D0D0D', red: '#B0121B', paper: '#FFFFFF' }[ground];
       <slot />
     </main>
     <script>
-      import '../engine/main.js';
+      import '../engine/main';
     </script>
   </body>
 </html>

@@ -19,43 +19,39 @@ const groups = [
   <Screen name="t-bench" ground="red" class="bench">
     <div class="at list">
       <h1 class="big title l t">Themes</h1>
-      {
-        groups.map(({ title, list }) => (
-          <div>
-            <h2 class="say l t">{title}</h2>
-            <ul>
-              {list.map((track) => (
-                <li>
-                  <a href={`#${track.id}`}>
-                    <span class="big l t">{track.short}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
+      {groups.map(({ title, list }) => (
+        <div>
+          <h2 class="say l t">{title}</h2>
+          <ul>
+            {list.map((track) => (
+              <li>
+                <a href={`#${track.id}`}>
+                  <span class="big l t">{track.short}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
-    {
-      tracks.map((track, i) => (
-        <article class:list={['paper', 'track', i ? 'off' : 'on']} data-box="track" id={track.id}>
-          <h3>{track.name}</h3>
-          <p>{track.goal}</p>
-          <h4>Technology stack</h4>
-          <ul>
-            {track.stack.map((line) => (
-              <li>{line}</li>
-            ))}
-          </ul>
-          <h4>Ideas to start from</h4>
-          <ul>
-            {track.ideas.map((line) => (
-              <li>{line}</li>
-            ))}
-          </ul>
-        </article>
-      ))
-    }
+    {tracks.map((track, i) => (
+      <article class:list={['paper', 'track', i ? 'off' : 'on']} data-box="track" id={track.id}>
+        <h3>{track.name}</h3>
+        <p>{track.goal}</p>
+        <h4>Technology stack</h4>
+        <ul>
+          {track.stack.map((line) => (
+            <li>{line}</li>
+          ))}
+        </ul>
+        <h4>Ideas to start from</h4>
+        <ul>
+          {track.ideas.map((line) => (
+            <li>{line}</li>
+          ))}
+        </ul>
+      </article>
+    ))}
   </Screen>
 
   <NextPage href="/rewards" name="Rewards" ground="red" sun="paper" />

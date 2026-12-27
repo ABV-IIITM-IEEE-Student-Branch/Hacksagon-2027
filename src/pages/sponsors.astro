@@ -15,27 +15,29 @@ import { tiers, latest, earlier } from '../content/sponsors';
   reading
 >
   <Screen name="s-open" ground="paper" height={2.2}>
-    <h1 class="at big title left head"><Lines of={['Sponsors']} /></h1>
+    <h1 class="at big title left head">
+      <Lines of={['Sponsors']} />
+    </h1>
     <p class="at lead left low" data-p>
       Collaborate with us to empower the next generation of innovators.
     </p>
   </Screen>
 
   <Screen name="s-tiers" inner="hung">
-    <h2 class="big title"><Lines of={['Five ways to join in']} /></h2>
+    <h2 class="big title">
+      <Lines of={['Five ways to join in']} />
+    </h2>
     <div class="tiers">
-      {
-        tiers.map(({ name, gets }, i) => (
-          <article class="paper tier" style={`--i:${i}`}>
-            <h3>{name}</h3>
-            <ul>
-              {gets.map((line) => (
-                <li>{line}</li>
-              ))}
-            </ul>
-          </article>
-        ))
-      }
+      {tiers.map(({ name, gets }, i) => (
+        <article class="paper tier" style={`--i:${i}`}>
+          <h3>{name}</h3>
+          <ul>
+            {gets.map((line) => (
+              <li>{line}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
     </div>
     <p class="asks lead">
       <a class="u" href={`mailto:${site.email}?subject=Sponsoring%20Hacksagon%202027`}>
@@ -48,27 +50,31 @@ import { tiers, latest, earlier } from '../content/sponsors';
   </Screen>
 
   <Screen name="s-wall" inner="hung">
-    <h2 class="big title"><Lines of={['They backed us']} /></h2>
+    <h2 class="big title">
+      <Lines of={['They backed us']} />
+    </h2>
     <div class="paper roll">
       <h3>{latest.edition}</h3>
       <div class="rows">
-        {
-          latest.groups.map(({ title, logos }) => (
-            <div>
-              <h4>{title}</h4>
-              <ul class="logos">
-                {logos.map((logo) => (
-                  <LogoItem logo={logo} />
-                ))}
-              </ul>
-            </div>
-          ))
-        }
+        {latest.groups.map(({ title, logos }) => (
+          <div>
+            <h4>{title}</h4>
+            <ul class="logos">
+              {logos.map((logo) => (
+                <LogoItem logo={logo} />
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
     <div class="paper roll">
       <h3>Earlier editions</h3>
-      <ul class="logos" style="margin-top:30px">{earlier.map((logo) => <LogoItem logo={logo} />)}</ul>
+      <ul class="logos" style="margin-top:30px">
+        {earlier.map((logo) => (
+          <LogoItem logo={logo} />
+        ))}
+      </ul>
     </div>
   </Screen>
 
