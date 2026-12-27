@@ -64,9 +64,18 @@ async function journey(page, check) {
     page.until(`document.querySelector('.more .flap').getAttribute('aria-expanded') === '${open}'`);
   await page.move(...(await page.run(box('.more .flap'))).slice(0, 2));
   check('More opens when you point at it', await more(true));
-  await tap(page, '.more .flap');
-  await wait(200);
-  check('and the click that follows does not close it', await more(true));
+  await page.press('Escape', 27);
+  await more(false);
+  // inside the page, so a slow computer cannot stretch the moment between pointing and clicking
+  const after = await page.run(`(async () => {
+    const strip = document.querySelector('.more'), button = strip.querySelector('.flap');
+    strip.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
+    await new Promise((r) => setTimeout(r, 150));
+    button.click();
+    await new Promise((r) => setTimeout(r, 150));
+    return button.getAttribute('aria-expanded');
+  })()`);
+  check('and the click that follows does not close it', after === 'true');
   await page.press('Escape', 27);
   check('Escape does', (await more(false)) && (await wait(200), await more(false)));
 
