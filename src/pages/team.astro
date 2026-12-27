@@ -17,14 +17,30 @@ import { team } from '../content/team';
   </Screen>
 
   <Screen name="m-crew" ground="red" inner="hung">
-    <ul class="crew">
-      {team.map(({ name, role }) => (
-        <li data-box="crew">
-          <h2 class="big l t">{name}</h2>
-          <p class="say l t">{role}</p>
-        </li>
-      ))}
-    </ul>
+    {team.map(({ title, top, people }) => (
+      <div class:list={['row', { top }]} style={`--n:${people.length}`}>
+        {title && (
+          <h2 class="big" data-p>
+            {title}
+          </h2>
+        )}
+        <ul class="crew">
+          {people.map((person) => (
+            <li>
+              <i class="seat" data-box="crew" data-with={person.with} />
+              <h3 class="big" data-p>
+                {person.name}
+              </h3>
+              {person.role && (
+                <p class="say" data-p>
+                  {person.role}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
   </Screen>
 
   <NextPage href="/brochure" name="Brochure" ground="red" sun="paper" />

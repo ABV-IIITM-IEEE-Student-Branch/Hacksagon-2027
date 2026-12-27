@@ -440,21 +440,49 @@
   font-size: clamp(15px, 1.22vw, 19px);
   line-height: 1.55;
 }
+/* the team: a row of figures over their names. .seat is where the canvas draws a figure */
+.row {
+  --seat: min(calc(var(--s) * 0.4), calc(84vw / var(--n) * 1.24));
+}
+.row + .row {
+  margin-top: calc(var(--s) * 0.13);
+}
+/* room for the dragon to leave without touching the last names */
+.row:last-child {
+  margin-bottom: calc(var(--s) * 0.14);
+}
+.row > .big {
+  font-size: min(calc(var(--s) * 0.11), 6.6vw);
+  line-height: 0.95;
+  margin: calc(var(--s) * 0.2) 0 calc(var(--s) * 0.04);
+}
 .crew {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: calc(var(--s) * 0.09) 2vw;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: calc(var(--s) * 0.07) 2vw;
+}
+.top .crew {
+  --seat: calc(var(--s) * 0.46);
+  grid-template-columns: repeat(var(--n), minmax(0, 25vw));
+  justify-content: center;
+}
+.seat {
+  display: block;
+  height: var(--seat);
 }
 .crew li {
-  padding-top: calc(var(--s) * 0.4);
   text-align: center;
 }
 .crew .l {
   margin: 0 auto;
 }
 .crew .big {
-  font-size: min(calc(var(--s) * 0.07), 4.4vw);
-  margin-bottom: 0.12em;
+  font-size: min(calc(var(--s) * 0.062), calc(84vw / var(--n) * 0.19));
+  line-height: 1;
+  margin-bottom: 0.15em;
+}
+.top .crew .big {
+  font-size: min(calc(var(--s) * 0.075), 5vw);
 }
 .book {
   left: 8vw;
@@ -537,15 +565,24 @@
   .mate .big {
     font-size: 11vw;
   }
-  .crew {
+  .row {
+    --seat: calc(var(--s) * 0.21);
+  }
+  .row > .big {
+    font-size: 13vw;
+    margin-top: calc(var(--s) * 0.14);
+  }
+  .crew,
+  .top .crew {
     grid-template-columns: 1fr 1fr;
-    gap: calc(var(--s) * 0.055) 4vw;
+    gap: calc(var(--s) * 0.045) 4vw;
   }
-  .crew li {
-    padding-top: calc(var(--s) * 0.25);
+  .top .crew {
+    --seat: calc(var(--s) * 0.25);
   }
-  .crew .big {
-    font-size: 9.4vw;
+  .crew .big,
+  .top .crew .big {
+    font-size: 8.4vw;
   }
   .book {
     top: 23.5%;
