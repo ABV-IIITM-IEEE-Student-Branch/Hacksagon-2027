@@ -18,7 +18,6 @@ export let SECTIONS: (Screen & { id: string; paint: number[] | null })[] = [];
 /** The page has ordinary text over the canvas, so the camera follows the scroll exactly. */
 export let tight = false;
 
-// tight: the page has ordinary text over the canvas, so the camera follows the scroll exactly
 /** Reads which screens this page has. */
 export const enlist = () => {
   tight = $('main')!.dataset.tight !== undefined;
@@ -45,22 +44,26 @@ export const cam = (y: number) => {
 /** Stretches where the world sinks while the text scrolls on, as on the way up the castle: from, to, how far. */
 let climbs: number[][] = [];
 
-export const ramp = (t: number) =>
-    t <= 0
-      ? 0
-      : t >= 1
-        ? 1
-        : t < 0.12
-          ? (t * t) / 0.2112
-          : t > 0.88
-            ? 1 - (1 - t) ** 2 / 0.2112
-            : (t - 0.06) / 0.88,
-  rise = (y: number) => {
-    let r = 0;
-    for (const k of climbs) r += k[2] * ramp((y - k[0]) / (k[1] - k[0]));
-    return r;
-  };
+/** 0 to 1 at an even pace, with a soft start and end. */
+const ramp = (t: number) =>
+  t <= 0
+    ? 0
+    : t >= 1
+      ? 1
+      : t < 0.12
+        ? (t * t) / 0.2112
+        : t > 0.88
+          ? 1 - (1 - t) ** 2 / 0.2112
+          : (t - 0.06) / 0.88;
 
+/** How far the world has sunk when the page is scrolled to y. */
+export const rise = (y: number) => {
+  let r = 0;
+  for (const k of climbs) r += k[2] * ramp((y - k[0]) / (k[1] - k[0]));
+  return r;
+};
+
+/** Measures every screen. */
 export function layOut() {
   let O = 0;
   secs = [...document.querySelectorAll<HTMLElement>('main section')].map((el) => {
@@ -79,8 +82,7 @@ export function layOut() {
 }
 
 /** What a screen can ask about itself when its flight depends on its text. */
-export // for screens whose length depends on their text: pin(element, across, down, depth) is a point on that element, reached when it is mid-screen
-const about = (i: number) => {
+export const about = (i: number) => {
   const s = secs[i],
     top = s.el.querySelector('.in')!.getBoundingClientRect().top;
   return {
