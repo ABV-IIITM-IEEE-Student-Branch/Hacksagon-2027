@@ -1,0 +1,218 @@
+/* The menu: a longer cloth that falls from the rod, with every page on one straight thread. */
+#menu {
+  --c: var(--K);
+  --t: #f4f2ee;
+  --c1: var(--W);
+  --t1: #131313;
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100vw, 430px);
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: none;
+  color: #f4f2ee;
+  overflow: hidden;
+  touch-action: none;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.4;
+}
+#menu::backdrop {
+  background: rgb(13 13 13 / 0.6);
+}
+/* the rod, in the place of the one behind it */
+#menu::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  left: 6px;
+  right: 6px;
+  top: calc(13px + env(safe-area-inset-top, 0px));
+  height: 8px;
+  border: 2px solid #f4f2ee;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #f4f2ee 2px, #0d0d0d 2px) 0 0 / 25% 100%;
+}
+.fall {
+  position: absolute;
+  inset: calc(17px + env(safe-area-inset-top, 0px)) 0 0;
+  overflow: hidden;
+}
+.drape {
+  position: absolute;
+  inset: -40px 16px 14px;
+  padding: 104px 0 44px;
+  display: flex;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23F4F2EE'%3E%3Cpath fill='%230D0D0D' stroke-width='2' vector-effect='non-scaling-stroke' d='M.6 0C1.6 60 .2 130 .9 196.6C14 198.6 28 198.4 41 197.4S72 196 99 197.4C99.7 130 98.4 60 99.4 0'/%3E%3Cpath stroke-width='1.3' stroke-dasharray='6 5' vector-effect='non-scaling-stroke' d='M2.6 194C16 195.6 28 195.6 41 194.6S72 193.2 97.6 194.6'/%3E%3C/g%3E%3C/svg%3E")
+    0 0/100% 100% no-repeat;
+}
+.shut {
+  position: absolute;
+  z-index: 1;
+  right: calc(8vw - 16px);
+  top: 40px;
+  background-image: var(--c1);
+  color: var(--t1);
+}
+#menu ul {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: 0 24px 0 calc(8vw - 4px);
+}
+#menu li {
+  position: relative;
+  flex: 0 1 74px;
+  min-height: 42px;
+}
+/* in the middle when there is room, and still within reach when there is not */
+#menu li:first-child {
+  margin-top: auto;
+}
+#menu li:last-child {
+  margin-bottom: auto;
+}
+#menu li a {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font:
+    400 clamp(28px, min(5.5vh, 11.6vw), 50px)/1 'League Gothic',
+    Impact,
+    sans-serif;
+}
+/* the thread, and a bead for every page. The page you are on is a red sun */
+#menu li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 11.5px;
+  top: 50%;
+  width: 3px;
+  height: 100%;
+  background: #f4f2ee;
+}
+#menu li a::before {
+  content: '';
+  position: relative;
+  z-index: 1;
+  flex: none;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid #f4f2ee;
+  background: #0d0d0d;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+#menu li a:hover::before,
+#menu li a[aria-current]::before {
+  background: #b0121b;
+  transform: scale(1.5);
+}
+#menu a:focus-visible,
+.shut:focus-visible {
+  outline: 3px solid #f4f2ee;
+  outline-offset: -4px;
+  box-shadow: none;
+}
+
+/* Wide windows show the pages on the rod, and keep the red sun for the menu. Narrower ones have a strip of their own for it, at the top where people look. */
+.sunbutton {
+  position: fixed;
+  z-index: 4;
+  right: 22px;
+  bottom: 22px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #b0121b;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px #0d0d0d;
+  transition: transform 0.25s;
+}
+.sunbutton:hover {
+  transform: scale(1.12);
+}
+.sunbutton i {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow:
+    0 7.5px #fff,
+    0 15px #fff;
+}
+.burger {
+  display: none;
+  margin-left: 2px;
+  background-image: var(--c1);
+  color: var(--t1);
+}
+@media (max-width: 1079px) {
+  .burger {
+    display: flex;
+  }
+  .rail .reg {
+    margin-left: auto;
+  }
+  .sunbutton {
+    display: none;
+  }
+}
+@media (min-width: 600px) {
+  .shut {
+    right: calc(8vw - 17px);
+  }
+  #menu ul {
+    padding-left: 34px;
+  }
+}
+@media (max-width: 599px) {
+  #menu::before {
+    left: -12px;
+    right: -12px;
+  }
+  .drape {
+    inset: -40px 7px 10px;
+  }
+  #menu {
+    font-size: 14px;
+  }
+  .shut {
+    right: calc(8vw - 7px);
+  }
+  #menu ul {
+    padding-left: calc(8vw + 3px);
+  }
+}
+@media (max-width: 399px) {
+  #menu {
+    font-size: 13.5px;
+  }
+}
+@media (max-width: 359px) {
+  #menu {
+    font-size: 12px;
+  }
+}
+@media (max-height: 560px) {
+  .drape {
+    padding: 58px 0 30px;
+  }
+  #menu ul {
+    margin-right: 96px;
+  }
+}

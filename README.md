@@ -42,7 +42,7 @@ Everything a team member is likely to change is in `src/content/`. Open the file
 | questions and answers | `questions.ts` |
 | rewards | `rewards.ts` |
 | the About page | `about.ts` |
-| the pages in the curtain and the map | `pages.ts` |
+| the pages in the curtain and the menu | `pages.ts` |
 
 ## Where the rest is
 

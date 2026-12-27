@@ -1,4 +1,4 @@
-/** What the curtain across the top and the map behind the red sun do. Their links come from src/content/pages. */
+/** What the curtain across the top and its menu do. Their links come from src/content/pages. */
 
 import { $ } from './maths';
 import { calm } from './view';
@@ -13,15 +13,14 @@ const rail = $('.rail')!,
   more = $('.more')!,
   knob = $('.more .flap')!,
   drop = $('#drop')!,
-  map = $<HTMLDialogElement>('#map')!,
-  sun = $('#open')!;
+  menu = $<HTMLDialogElement>('#menu')!;
 const here = () => location.pathname.replace(/(\/index\.html|\/)$/, '') || '/';
 
 // where you are
 export const mark = () => {
   const at = here();
   document
-    .querySelectorAll('.rail nav a, #map a')
+    .querySelectorAll('.rail nav a, #menu a')
     .forEach((a) =>
       a.getAttribute('href') === at
         ? a.setAttribute('aria-current', 'page')
@@ -85,13 +84,41 @@ addEventListener('pointerdown', (e) => {
   if (!more.contains(e.target as Node)) fold(false);
 });
 
-sun.onclick = () => {
-  map.showModal ? map.showModal() : map.setAttribute('open', '');
-  (map.querySelector<HTMLElement>('[aria-current]') || map.querySelector('a'))!.focus();
+// the menu falls from the rod like a longer curtain, and is pulled up again
+const drape = $('.drape')!;
+const above = { transform: 'translateY(-101%)' };
+let rising: Animation | null = null;
+const open = () => {
+  if (menu.open) return;
+  menu.showModal();
+  const page = (menu.querySelector<HTMLElement>('[aria-current]') || menu.querySelector('a'))!;
+  const list = page.closest('ul')!;
+  list.scrollTop = page.offsetTop - list.clientHeight / 2; // for windows too low to show every page
+  page.focus({ preventScroll: true });
+  if (!calm)
+    drape.animate([above, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.2, 1.1, .35, 1)' });
 };
-const close = () => (map.close ? map.close() : map.removeAttribute('open'));
-map.addEventListener('click', (e) => {
-  if (e.target === map || (e.target as Element).closest('.shut')) close();
+const close = () => {
+  if (!menu.open || rising) return;
+  if (calm) return menu.close();
+  rising = drape.animate([{ transform: 'none' }, above], {
+    duration: 220,
+    easing: 'cubic-bezier(.5, 0, .9, .6)',
+    fill: 'forwards',
+  });
+  rising.onfinish = () => {
+    menu.close();
+    rising!.cancel();
+    rising = null;
+  };
+};
+document.querySelectorAll<HTMLElement>('[data-menu]').forEach((button) => (button.onclick = open));
+menu.addEventListener('cancel', (e) => {
+  e.preventDefault(); // Escape
+  close();
+});
+menu.addEventListener('click', (e) => {
+  if (!(e.target as Element).closest('.drape') || (e.target as Element).closest('.shut')) close();
 });
 
 // links inside the site travel through a sun instead of loading a new page. If anything is missing, they are ordinary links
@@ -102,7 +129,7 @@ const ours = (t) => {
 addEventListener('click', (e) => {
   const a = ours(e.target);
   if (!a) return;
-  if (map.contains(a)) close();
+  if (menu.contains(a)) close();
   fold(false);
   if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !trip.go) return;
   const r = a.getBoundingClientRect();
