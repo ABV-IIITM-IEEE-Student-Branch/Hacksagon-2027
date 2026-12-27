@@ -4,6 +4,7 @@ import Screen from '../components/Screen.astro';
 import Lines from '../components/Lines.astro';
 import Rupee from '../components/Rupee.astro';
 import NextPage from '../components/NextPage.astro';
+import photographs from '../pictures/winners.webp?url';
 import { prizePool, gifts, winners } from '../content/rewards';
 
 const shots = Array.from({ length: winners.photos }, (_, i) => ({
@@ -17,7 +18,7 @@ const shots = Array.from({ length: winners.photos }, (_, i) => ({
   description="The prize pool, what finalists take home, and past winners of Hacksagon."
   ground="paper"
   reading
-  photos={{ sheet: '/assets/winners.webp', grid: [4, 3, 1] }}
+  photos={{ sheet: photographs, grid: [4, 3, 1] }}
 >
   <Screen name="r-open" ground="paper" height={2.2}>
     <h1 class="at big sum l t" data-digits="inr" data-id="sum">

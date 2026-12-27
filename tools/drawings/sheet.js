@@ -1,4 +1,4 @@
-/* Runs in the browser: draws everything and packs it onto one sheet, public/assets/ink.webp.
+/* Runs in the browser: draws everything and packs it onto one sheet, src/pictures/ink.webp.
    The engine reads the sheet's three colour channels as
      red    paper or ink, and a thin paper edge just outside each shape
      green  the shape

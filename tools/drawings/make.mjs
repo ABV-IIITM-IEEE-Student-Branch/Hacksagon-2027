@@ -1,4 +1,4 @@
-/* npm run drawings: draws every character and writes public/assets/ink.webp, src/engine/draw/sheet.ts and the catalogue in docs/pictures */
+/* npm run drawings: draws every character and writes src/pictures/ink.webp, src/engine/draw/sheet.ts and the catalogue in docs/pictures */
 import { readFileSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { openBrowser, savePicture } from '../browser.mjs';
@@ -34,11 +34,11 @@ if (left.length) {
   );
   process.exit(1);
 }
-savePicture(here('../../public/assets/ink.webp'), sheet);
+savePicture(here('../../src/pictures/ink.webp'), sheet);
 savePicture(here('../../docs/pictures/drawings.webp'), catalogue);
 writeFileSync(
   here('../../src/engine/draw/sheet.ts'),
-  `/** Where each drawing is on public/assets/ink.webp: x, y, width, height on the sheet; left, top of that cut in the drawing; width, height of the whole drawing; scale. Written by \`npm run drawings\`. */
+  `/** Where each drawing is on src/pictures/ink.webp: x, y, width, height on the sheet; left, top of that cut in the drawing; width, height of the whole drawing; scale. Written by \`npm run drawings\`. */
 export const RECT: Record<string, number[]> = {
 ${Object.entries(places)
   .map(([name, place]) => `  ${name}: [${place.join(', ')}],`)
@@ -46,5 +46,5 @@ ${Object.entries(places)
 };
 `,
 );
-const size = Math.round(statSync(here('../../public/assets/ink.webp')).size / 1024);
+const size = Math.round(statSync(here('../../src/pictures/ink.webp')).size / 1024);
 console.log(`${Object.keys(places).length} drawings, sheet ${full}% full, ${size} KB`);

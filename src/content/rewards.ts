@@ -9,5 +9,5 @@ export const gifts = [
   { title: 'Medals', text: 'Medals for the winners, and awards to take home.' },
 ];
 
-/** The photographs are cells of public/assets/winners.webp, four across and three down. */
+/** The photographs are cells of src/pictures/winners.webp, four across and three down. */
 export const winners = { edition: 'Hacksagon 2025', photos: 12, across: 4 };

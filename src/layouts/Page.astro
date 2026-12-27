@@ -10,6 +10,7 @@ import '../styles/paper.css';
 import '../styles/pages.css';
 import gothic from '../fonts/league-gothic.woff2?url';
 import montserrat from '../fonts/montserrat.woff2?url';
+import drawings from '../pictures/ink.webp?url';
 import Curtain from '../components/Curtain.astro';
 
 interface Props {
@@ -39,7 +40,7 @@ const colour = { ink: '#0D0D0D', red: '#B0121B', paper: '#FFFFFF' }[ground];
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" as="font" type="font/woff2" href={gothic} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={montserrat} crossorigin />
-    <link rel="preload" as="image" href="/assets/ink.webp" />
+    <link rel="preload" as="image" href={drawings} />
   </head>
   <body data-g={number}>
     <Curtain />

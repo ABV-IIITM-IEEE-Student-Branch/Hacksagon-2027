@@ -1,5 +1,6 @@
 /** Starting up: everything is loaded side by side, and the work is cut into pieces so the phone keeps answering. */
 
+import drawings from '../pictures/ink.webp?url';
 import { carve } from './dragon';
 import { makeBuffers, texture } from './draw/batch';
 import { buildPrograms, compiled } from './draw/programs';
@@ -23,7 +24,7 @@ const sheet = new Image();
 export function start() {
   buildPrograms();
   makeBuffers();
-  sheet.src = '/assets/ink.webp';
+  sheet.src = drawings;
   if (history.state && history.state.y) scrollTo(0, history.state.y);
   now.scroll = scrollY;
   const fonts = Promise.all([
