@@ -1,0 +1,5 @@
+# large original artwork and review pictures: the page does not load these
+source-art/
+stills/
+
+.vercel/
