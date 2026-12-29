@@ -12,6 +12,22 @@
 .live .mark {
   background: none;
 }
+@media (max-aspect-ratio: 3/4) {
+  .mark {
+    left: 4vw;
+    width: 92vw;
+    top: 48%;
+  }
+  .mark + .say {
+    left: 0;
+    right: 0;
+    bottom: max(14%, calc(5% + var(--gap)));
+    font-size: min(4.2vw, 19px);
+  }
+  .mark + .say .l {
+    margin: 0 auto;
+  }
+}
 .num {
   right: 8vw;
   top: 13%;
