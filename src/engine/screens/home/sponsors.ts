@@ -11,6 +11,9 @@ const tiers: [string, number, number, number][] = [
   ['s1', 1.45, 0, -3400],
 ];
 
+/** Top-to-bottom order of tier banners on narrow portrait screens. */
+const mobileTiers = ['s0', 's1', 's2', 's3', 's4', 's5'];
+
 /** down the road of banners towards the sun */
 export const sponsors: Screen = {
   rest: 0.8,
@@ -35,12 +38,61 @@ export const sponsors: Screen = {
       go = G.clamp((q + 0.35) / 2.3) * 2900,
       hx = G.w / 2,
       hy = Y(424),
-      wide = G.tall ? 0.62 : 1,
       P = (x: number, y: number, z: number) => {
         const s = f / (f - z);
-        return [hx + x * u * s * wide, hy + y * u * s, s];
+        return [hx + x * u * s, hy + y * u * s, s];
       };
     stars(G, 40, 20, 420, 0.8);
+    if (G.tall) {
+      // Portrait screens: stack the sponsor flags cleanly in one vertical column
+      // below "Put your name on a banner", with the dragon and road behind them.
+      G.style(0.3);
+      for (const s of [-1, 1]) {
+        const a = P(s * 240, 420, 500),
+          b = P(s * 240, 420, -7000);
+        G.rope('paper', a[0], a[1], b[0], b[1], 2 * u, -7400 * u);
+      }
+      const w = min(G.w * 0.62, 280),
+        topY = G.h * 0.3,
+        zoneH = G.h * 0.48,
+        step = zoneH / mobileTiers.length,
+        h = min(48, step * 0.72),
+        x0 = hx - w / 2,
+        edge = 3 * u,
+        poleX = x0 - 10 * u,
+        stripe = 8 * u;
+      G.style(0.25, 1, 1);
+      G.box('ink', poleX - 2.5 * u, topY - 10 * u, 5 * u, zoneH - (step - h) + 22 * u, -24 * u);
+      G.box('paper', poleX - 0.8 * u, topY - 10 * u, 1.6 * u, zoneH - (step - h) + 22 * u, -23 * u);
+      const show = G.clamp((q + 0.3) / 0.35);
+      for (let i = 0; i < mobileTiers.length; i++) {
+        const id = mobileTiers[i],
+          y0 = topY + i * step,
+          sway = sin(t * 1.9 - i * 0.65) * 4 * u,
+          left = x0 + sway * 0.25,
+          right = x0 + w + sway * 0.25,
+          z = -20;
+        G.style(0, show, 1);
+        G.box('ink', left - edge, y0 - edge, w + edge * 2, h + edge * 2, z * u);
+        G.box('paper', left, y0, w, h, (z + 0.5) * u);
+        G.box('red', left, y0, stripe, h, (z + 1) * u);
+        G.box('red', right - stripe, y0, stripe, h, (z + 1) * u);
+        G.rope('paper', poleX, y0 + h * 0.25, left, y0 + h * 0.25, 1.6 * u, (z - 0.5) * u);
+        G.rope('paper', poleX, y0 + h * 0.75, left, y0 + h * 0.75, 1.6 * u, (z - 0.5) * u);
+        const word = G.word(id);
+        if (word) {
+          word.free = [left + w / 2, y0 + h / 2];
+          word.scale = min(((w - stripe * 2) * 0.8) / word.w, (h * 0.64) / word.h);
+          word.show = show;
+        }
+      }
+      const gateY = G.h * 0.94,
+        gateK = min(G.w / 420, 0.85);
+      G.style(0.15, 1, 1);
+      G.put('gate', hx, gateY, -1200 * u, 1.05 * gateK, 0, 1, 0.5, 1);
+      G.style();
+      return;
+    }
     G.style(0.35);
     for (const s of [-1, 1]) {
       const a = P(s * 330, 380, 500),
@@ -60,7 +112,7 @@ export const sponsors: Screen = {
         [px, py, s] = P(side * (520 + 40 * size), 380, z),
         top = P(side * (520 + 40 * size), 380 - 640 * size, z),
         k = s * u,
-        w = 200 * size * k * wide,
+        w = 200 * size * k,
         h = 390 * size * k;
       G.style(G.clamp(-z / 9000), a, 1);
       G.box('ink', px - 5 * k, top[1], 10 * k, py - top[1], (z - 2) * u);
@@ -112,10 +164,10 @@ export const sponsors: Screen = {
       const z = -4700 + go,
         [px, py, s] = P(0, 380, z);
       G.style(G.clamp(-z / 12000), 1, 1);
-      G.put('gate', px, py, z * u, 3.1 * s * u * wide, 0, 1, 0.5, 1);
+      G.put('gate', px, py, z * u, 3.1 * s * u, 0, 1, 0.5, 1);
       const w = G.word('s0');
       if (w) {
-        w.free = [px, py - 3.1 * 205 * s * u * wide];
+        w.free = [px, py - 3.1 * 205 * s * u];
         w.scale = min(1.2, s * 1.5);
         w.show = G.clamp((z + 4300) / 700);
       }
