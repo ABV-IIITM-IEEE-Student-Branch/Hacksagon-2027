@@ -84,6 +84,7 @@
   font-size: min(calc(var(--s) * 0.15), 10vw);
 }
 .list .say {
+  font-size: clamp(18px, min(2.1vw, 3.3vh), 32px);
   margin-bottom: 0.35em;
 }
 .list li .big {
@@ -151,6 +152,9 @@
   .list .title {
     font-size: min(21vw, 38vh);
     margin-bottom: 0.35em;
+  }
+  .list .say {
+    font-size: min(5.6vw, 30px);
   }
   .list ul {
     margin-bottom: 1.5em;
