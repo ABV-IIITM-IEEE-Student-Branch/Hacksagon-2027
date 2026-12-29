@@ -23,26 +23,124 @@ export const logoFile = ({ file, name }: Logo) => {
   return found;
 };
 
+export const whySponsor = [
+  'Hacksagon brings together dynamic student talent from across India to build hardware and software solutions over 36 hours at ABV-IIITM Gwalior.',
+  'The 2027 edition builds on 2026: 4,900+ participants, 1,000+ team registrations, 3L+ impressions on Unstop, and 180+ teams in the offline finale.',
+  'Sponsoring puts your brand in front of students, professionals and industry leaders across our campus events and digital campaigns.',
+];
+
+export const sponsorBenefits = [
+  {
+    title: 'Brand visibility',
+    text: 'Logo placement on brochures, invitations, the official website and event materials.',
+  },
+  {
+    title: 'On-campus branding',
+    text: 'Banners, posters and acknowledgment boards at key locations across campus.',
+  },
+  {
+    title: 'Main stage recognition',
+    text: 'Your logo displayed on the backdrop flex design during the event.',
+  },
+  {
+    title: 'Social media exposure',
+    text: 'Publicity across associated social channels before, during and after the hackathon.',
+  },
+  {
+    title: 'Recruitment potential',
+    text: 'Engage directly with skilled participants for hiring and internships.',
+  },
+  {
+    title: 'Brand alignment',
+    text: 'Position your organisation as a leader in innovation and technology.',
+  },
+];
+
 export const tiers = [
   {
-    name: 'Event',
+    name: 'Title',
+    price: '150K INR · 1,650 USD',
     gets: [
-      'A place on our social media',
-      'Hoardings at the entrance of the event',
-      'Featured on our website',
-      'Event brochures and invitation letters',
+      'Logo on home page, main banner, brochures and prominent locations',
+      'Dedicated page in the navigation bar, co-host credit and "Powered by"',
+      'Logo on email templates, participant T-shirts and ID cards',
+      'Custom banner, flyers in kits, dedicated booth and merchandise distribution',
+      'Product video on website and creative social media reel',
+      'Opening ceremony recognition, talk, 4 mentors/reps and workshop/event',
+      'Sponsored tracks (if possible), pre- and post-event mail, participant database',
+      'Recruiters: LinkedIn & GitHub profiles, presentations, IIIT Gwalior drive, project repos and interview room',
     ],
   },
   {
     name: 'Platinum',
-    gets: ['Prominent branding on stage', 'Recognition during the opening ceremony', 'Social media posts'],
+    price: '80K INR · 900 USD',
+    gets: [
+      'Logo on home page, main banner, brochures and prominent locations',
+      'Logo on participant T-shirts and ID cards',
+      'Custom banner, flyers in kits and merchandise distribution',
+      'Product video on website and social media promotion',
+      'Opening ceremony recognition, talk, 2 mentors/reps and workshop/event',
+      'Sponsored tracks (if possible)',
+      'Recruiters: LinkedIn & GitHub profiles, presentations, IIIT Gwalior drive, project repos and interview room',
+    ],
   },
   {
     name: 'Diamond',
-    gets: ['Logo on event materials', 'Shout-out in our newsletter', 'Dedicated booth space'],
+    price: '50K INR · 550 USD',
+    gets: [
+      'Logo on home page, main banner, brochures and prominent locations',
+      'Custom banner, flyers in kits, logo on ID cards and merchandise distribution',
+      'Social media promotion',
+      'Opening ceremony recognition, 1 mentor/rep and workshop/event',
+      'Recruiters: LinkedIn & GitHub profiles, presentations and IIIT Gwalior drive',
+    ],
   },
-  { name: 'Gold', gets: ['Branding on digital banners', 'Website mention'] },
-  { name: 'Silver', gets: ['Acknowledgment in the event program', 'Logo included at prominent locations'] },
+  {
+    name: 'Gold',
+    price: '35K INR · 385 USD',
+    gets: [
+      'Logo on sponsors page, main banner, brochures and prominent locations',
+      'Custom banner at venue and merchandise distribution',
+      'Social media promotion and opening ceremony recognition',
+      'Recruiters: LinkedIn and GitHub profiles',
+    ],
+  },
+  {
+    name: 'Silver',
+    price: '25K INR · 275 USD',
+    gets: [
+      'Logo on sponsors page, main banner, brochures and prominent locations',
+      'Merchandise distribution and social media promotion',
+      'Opening ceremony recognition',
+      'Recruiters: LinkedIn and GitHub profiles',
+    ],
+  },
+];
+
+export const tierNote =
+  'For in-kind sponsors, we offer a social media shout-out and a feature on the sponsors page. Product videos are provided by the sponsor. Workshops can be online or offline. Emails are sent by organisers and reviewed before sending.';
+
+export const partnerKinds = [
+  {
+    name: 'Promotion partner',
+    text: 'Enhances event visibility through social media, blogs and other marketing channels.',
+  },
+  {
+    name: 'Food and hospitality',
+    text: 'Brands sponsoring meals, refreshments or accommodation for participants during the event.',
+  },
+  {
+    name: 'Gift partner',
+    text: 'Entities sponsoring cash prizes, gift vouchers, internships or product giveaways for winning teams.',
+  },
+  {
+    name: 'Media partner',
+    text: 'Platforms that help promote the event before, during and after the hackathon.',
+  },
+  {
+    name: 'Technology partner',
+    text: 'Organisations providing technical tools, platforms, APIs or software licenses for participants.',
+  },
 ];
 
 /** The latest edition with sponsors. When the 2027 ones are known, move this to `earlier` and start a new list. */

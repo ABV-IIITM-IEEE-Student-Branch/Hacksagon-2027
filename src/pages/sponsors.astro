@@ -5,12 +5,12 @@ import Lines from '../components/Lines.astro';
 import LogoItem from '../components/LogoItem.astro';
 import NextPage from '../components/NextPage.astro';
 import { site } from '../content/site';
-import { tiers, latest, earlier } from '../content/sponsors';
+import { whySponsor, sponsorBenefits, tiers, tierNote, latest, earlier } from '../content/sponsors';
 ---
 
 <Page
   title="Sponsors, Hacksagon 2027"
-  description="What sponsors of Hacksagon receive, and the companies that have backed it so far."
+  description="Why sponsor Hacksagon 2027, packages in INR and USD, partner categories, and the companies that have backed it so far."
   ground="paper"
   reading
 >
@@ -24,13 +24,31 @@ import { tiers, latest, earlier } from '../content/sponsors';
   </Screen>
 
   <Screen name="s-tiers" inner="hung">
-    <h2 class="big title">
+    <div class="paper roll why-sponsor">
+      <h3>Why sponsor us</h3>
+      <div class="why-copy">
+        {whySponsor.map((line) => (
+          <p>{line}</p>
+        ))}
+      </div>
+      <ul class="benefits">
+        {sponsorBenefits.map(({ title, text }) => (
+          <li>
+            <strong>{title}</strong>
+            <span>{text}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <h2 class="big title sub-head">
       <Lines of={['Five ways to join in']} />
     </h2>
     <div class="tiers">
-      {tiers.map(({ name, gets }, i) => (
+      {tiers.map(({ name, price, gets }, i) => (
         <article class="paper tier" style={`--i:${i}`}>
           <h3>{name}</h3>
+          <p class="tier-price">{price}</p>
           <ul>
             {gets.map((line) => (
               <li>{line}</li>
@@ -39,15 +57,19 @@ import { tiers, latest, earlier } from '../content/sponsors';
         </article>
       ))}
     </div>
+    <p class="say tier-note" data-p>
+      {tierNote}
+    </p>
+
     <p class="asks lead">
       <a class="u" href={`mailto:${site.email}?subject=Sponsoring%20Hacksagon%202027`}>
         <Lines of={['Write to us about 2027']} />
       </a>
       <a class="u" href={site.sponsorBrochure} target="_blank" rel="noopener">
-        <Lines of={['Open the 2027 sponsorship brochure']} />
+        <Lines of={['2027 sponsorship brochure (PDF)']} />
       </a>
       <a class="u" href={site.sponsorBrochureLow} target="_blank" rel="noopener">
-        <Lines of={['Open the compressed brochure (PDF)']} />
+        <Lines of={['Compressed brochure (PDF)']} />
       </a>
     </p>
   </Screen>

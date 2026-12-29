@@ -56,6 +56,7 @@ export const screens: Record<string, Screen> = {
   'm-crew': team.crew,
   'b-open': brochure.open,
   'x-open': contact.open,
+  'x-people': contact.people,
 
   // the last screen of every page
   next,
