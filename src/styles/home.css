@@ -47,6 +47,9 @@
   line-height: 0.92;
   cursor: pointer;
 }
+.tracks a {
+  display: inline-block;
+}
 .day {
   transform: translateY(-50%);
 }

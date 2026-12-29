@@ -7,9 +7,10 @@ export const site = {
   /** Paste the Unstop link here once registration is live. While it is empty, Register leads to the last sun on the home page. */
   register: '',
 
-  /** Both are the 2026 editions until the 2027 files are ready. */
+  /** The general brochure is still the 2026 edition until the 2027 file is ready. */
   brochure: 'https://drive.google.com/file/d/1KcnswVUjCV9mlPGB_YNLEVPu5VGOsPhn/view',
-  sponsorBrochure: 'https://drive.google.com/file/d/19xKfibIeLEUxWbi2abcHB1Z5wlgWfCkN/view',
+  sponsorBrochure: 'https://drive.google.com/file/d/1D8wM7klc3ruxgKW6hcybzwTLrUOUEBR2/view?usp=drivesdk',
+  sponsorBrochureLow: 'https://drive.google.com/file/d/17teGxkny6W-EiNkj3Hkl31kSGPM23mLm/view?usp=drivesdk',
 
   address:
     'ABV-Indian Institute of Information Technology and Management, Morena Link Road, Gwalior, Madhya Pradesh 474015',

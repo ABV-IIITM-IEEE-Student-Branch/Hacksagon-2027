@@ -70,8 +70,10 @@ const outside = site.register ? { target: '_blank', rel: 'noopener' } : {};
   <Screen name="tracks" ground="paper" height={2.4} stop={{ id: 'tracks', at: 0.7 }}>
     <ul class="tracks at big">
       {tracks.map((track) => (
-        <li class="l t" tabindex="0">
-          {track.short}
+        <li>
+          <a class="l t" href={`/themes#${track.id}`}>
+            {track.short}
+          </a>
         </li>
       ))}
     </ul>
