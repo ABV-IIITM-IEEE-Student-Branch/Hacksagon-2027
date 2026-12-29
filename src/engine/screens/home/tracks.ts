@@ -51,7 +51,7 @@ export const tracks: Screen = {
     // the lines are measured again when the window changes, and only then
     if (st.all !== all) {
       st.all = all;
-      st.list = all.filter((w) => w.el.tagName === 'LI');
+      st.list = all.filter((w) => w.el.tagName === 'A');
     }
     const w = st.list[st.on];
     if (w) {
@@ -73,18 +73,23 @@ export const tracks: Screen = {
     pass(G, 'cloud', 1.5, 2.85, 760, 300, -600);
   },
 
-  /** Pointing at a track holds its seal. */
+  /** Pointing at a track holds its seal. Clicking opens its explanation on /themes. */
   wire(G, wake) {
     const state = G.state.tracks || (G.state.tracks = { on: -1, at: 0, hold: -1 });
     document.querySelectorAll<HTMLElement>('.tracks li').forEach((li, i) => {
+      const a = li.querySelector('a');
       const set = (on: boolean) => {
-        const word = G.words(G.find('tracks')).find((w) => w.el === li);
+        const word = G.words(G.find('tracks')).find((w) => w.el === (a || li));
         if (word) word.to = on ? 1 : 0;
         state.hold = on ? i : -1;
         wake();
       };
-      li.onpointerenter = li.onfocus = () => set(true);
-      li.onpointerleave = li.onblur = () => set(false);
+      li.onpointerenter = () => set(true);
+      li.onpointerleave = () => set(false);
+      if (a) {
+        a.onfocus = () => set(true);
+        a.onblur = () => set(false);
+      }
     });
   },
 };
