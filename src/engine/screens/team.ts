@@ -3,7 +3,7 @@ import type { Stage } from '../stage';
 import { INK, type Point, RED, type Screen } from '../types';
 import { flock, hills, lantern, middle, pass, stars } from './kit';
 
-/** the team: until there are photographs, a builder in a straw hat stands in for everyone. Point at one and the hat comes off */
+/** A builder in a straw hat, used on the opening screen and for anyone whose photo is not up yet. */
 const person = (
   G: Stage,
   x: number,
@@ -36,7 +36,7 @@ const person = (
   );
 };
 
-/** What someone has with them. The names are the ones src/content/team.ts may use. */
+/** What a stand-in figure has with it. The names are the ones src/content/team.ts may use. */
 const things: Record<string, (G: Stage, x: number, y: number, k: number, i: number, z: number) => void> = {
   laptop: (G, x, y, k, i, z) =>
     G.put(floor(G.t * 1.4 + i) & 1 ? 'laptopA' : 'laptopB', x + 78 * k, y, z + 2, 0.6 * k, 0, 1, 0.5, 1),
@@ -82,6 +82,36 @@ const things: Record<string, (G: Stage, x: number, y: number, k: number, i: numb
     );
   },
 };
+
+const card = [0, 0, 0, 0, 0, 0, 0, 0];
+
+/** Draws a framed 4:5 portrait print that develops into full colour when pointed at. */
+const portrait = (G: Stage, shot: number, x: number, bottom: number, w: number, h: number, hot: number) => {
+  const { u } = G,
+    pad = max(5, 7 * u),
+    edge = max(2.2, 3.2 * u),
+    ph = min(h - 24 * u, (w - pad * 2 - edge * 2) * 1.25),
+    pw = ph * 0.8,
+    px = x - pw / 2,
+    py = bottom - pad - edge - ph,
+    z = -20 * u;
+  G.style();
+  G.box('ink', px - pad - edge, py - pad - edge, pw + (pad + edge) * 2, ph + (pad + edge) * 2, z - 1.2 * u);
+  G.box('paper', px - pad, py - pad, pw + pad * 2, ph + pad * 2, z - 0.7 * u);
+  card[0] = px;
+  card[1] = py;
+  card[2] = px + pw;
+  card[3] = py;
+  card[4] = px;
+  card[5] = py + ph;
+  card[6] = px + pw;
+  card[7] = py + ph;
+  G.photo(shot, card, z, hot);
+  G.box('ink', x - 8 * u, py - pad - edge - 7 * u, 16 * u, 20 * u, z + 0.5 * u);
+  G.box('red', x - 5.5 * u, py - pad - edge - 4.5 * u, 11 * u, 15 * u, z + 0.9 * u);
+};
+
+const max = (a: number, b: number) => (a > b ? a : b);
 
 export const open: Screen = {
   intro: 2.8,
@@ -158,7 +188,7 @@ const sideBySide = (all: Element[]) => {
 };
 
 export const crew: Screen = {
-  // behind every row of figures, once from the left, once from the right
+  // behind every row of portraits and figures, once from the left, once from the right
   points: (P) => {
     const l: Point[] = [];
     sideBySide(P.all('.seat')).forEach((row, r, all) => {
@@ -185,13 +215,20 @@ export const crew: Screen = {
       const y = q.y - G.oyCam() + q.h - 9 * u;
       if (y < -40 || y - q.h > G.h) return;
       const x = q.x + q.w / 2,
-        k = min(q.h / 245, q.w / 190),
-        z = -40 + (i % 4) * 3,
-        has = q.el.dataset.with,
-        over = abs(hand.x - x) < q.w / 2 && hand.y > y - q.h && hand.y < y + 100 * u;
+        shotText = q.el.dataset.shot,
+        over =
+          (hand.on && abs(hand.x - x) < q.w / 2 && hand.y > y - q.h && hand.y < y + 100 * u) ||
+          (shotText !== undefined && G.tall && abs(y - q.h / 2 - G.h * 0.5) < q.h * 0.7);
       st[i] = (st[i] || 0) + ((over ? 1 : 0) - (st[i] || 0)) * min(1, G.dt * 9);
-      person(G, x, y, k, i, st[i], z, 1, has === 'cheer');
-      things[has]?.(G, x, y, k, i, z * u);
+      if (shotText !== undefined) {
+        portrait(G, Number(shotText), x, y - 5 * u, q.w, q.h, st[i]);
+      } else {
+        const k = min(q.h / 245, q.w / 190),
+          z = -40 + (i % 4) * 3,
+          has = q.el.dataset.with;
+        person(G, x, y, k, i, st[i], z, 1, has === 'cheer');
+        things[has]?.(G, x, y, k, i, z * u);
+      }
       G.style();
     });
   },
