@@ -4,15 +4,21 @@ import Screen from '../components/Screen.astro';
 import Lines from '../components/Lines.astro';
 import NextPage from '../components/NextPage.astro';
 import { team } from '../content/team';
+import portraits from '../pictures/team.webp?url';
 ---
 
-<Page title="Meet our team, Hacksagon 2027" description="The people who run Hacksagon 2027." reading>
+<Page
+  title="Meet our team, Hacksagon 2027"
+  description="The people who run Hacksagon 2027."
+  reading
+  photos={{ sheet: portraits, grid: [4, 5, 0.781] }}
+>
   <Screen name="m-open" height={2.2}>
     <h1 class="at big title left head">
       <Lines of={['Meet', 'our team']} />
     </h1>
     <p class="at lead left low" data-p style="width:min(84vw,19em)">
-      The people behind Dragonverse. Their names go up here soon.
+      The people behind Dragonverse. The ABV-IIITM IEEE Student Branch Executive Committee for 2027.
     </p>
   </Screen>
 
@@ -27,7 +33,17 @@ import { team } from '../content/team';
         <ul class="crew">
           {people.map((person) => (
             <li>
-              <i class="seat" data-box="crew" data-with={person.with} />
+              <i
+                class="seat"
+                data-box="crew"
+                data-with={person.with}
+                data-shot={person.photo}
+                style={
+                  person.photo !== undefined
+                    ? `--x:${person.photo % 4};--y:${Math.floor(person.photo / 4)}`
+                    : undefined
+                }
+              />
               <h3 class="big" data-p>
                 {person.name}
               </h3>
