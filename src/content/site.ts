@@ -1,7 +1,7 @@
 /** Links and facts used all over the site. */
 export const site = {
   name: 'Hacksagon 2027',
-  theme: 'Dragonverse',
+  theme: 'Hacksagon 27',
   email: 'ieeestudentbranch@iiitm.ac.in',
 
   /** Paste the Unstop link here once registration is live. While it is empty, Register leads to the last sun on the home page. */

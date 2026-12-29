@@ -1,7 +1,7 @@
 ---
 /** The cloth curtain across the top, and the menu that drops from it. What they do is in src/engine/curtain. */
 import { pages, menu } from '../content/pages';
-import { registerLink } from '../content/site';
+import { registerLink, site } from '../content/site';
 
 const rod = pages.filter((page) => !page.more);
 const under = pages.filter((page) => page.more || page.spare);
@@ -12,7 +12,7 @@ const outside = !registerLink.startsWith('/');
 
 <header class="rail">
   <a class="flap brand" href="/">
-    {here === '/' ? 'Dragonverse 2027' : 'Hacksagon 2027'}
+    {site.theme}
   </a>
   <nav aria-label="Pages">
     {rod.map((page, i) => (
