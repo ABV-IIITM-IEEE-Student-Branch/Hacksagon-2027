@@ -1,7 +1,18 @@
+import { RECT } from '../../draw/sheet';
 import { cos, PI, sin } from '../../maths';
-import { INK, RED, type Screen } from '../../types';
+import { INK, RED, type Screen, type Stage } from '../../types';
 import { passCastle } from '../castle';
-import { crane, hills, pass, wrap } from '../kit';
+import { crane, pass, wrap } from '../kit';
+
+const mountains = (G: Stage, y: number, k: number, z: number, fade: number, drift: number, cut: number) => {
+  const r = RECT.ridge,
+    w = 1022 * k * G.u,
+    h = r[3] * cut * k * G.u;
+  G.style(fade);
+  for (let x = -wrap(drift / w) * w; x < G.w + w; x += w)
+    G.part('ridge', x, y - h, r[2] * k * G.u, h, 0, cut, 1, 1, z * G.u);
+  G.style();
+};
 
 /** night, a red sun, a quiet sea */
 export const hero: Screen = {
@@ -52,11 +63,13 @@ export const hero: Screen = {
     [1680, 540, 300],
     [1540, 660, 330, { n: -1 }],
   ],
-  suns: [{ ground: INK, sun: RED, x: 720, y: 450, r: 387, z: -900, swell: [0.62, 1.22] }],
+  suns: [{ ground: INK, sun: RED, x: 720, y: 450, r: 387, z: -900, glow: 0.72, swell: [0.62, 1.22] }],
   draw(G) {
     const { X, Y, u, t } = G,
-      k = G.tall ? u * 1.3 : u;
-    hills(G, Y(866), 0.46, -700, 0.83, t * 1.5);
+      k = G.tall ? u * 1.3 : u,
+      mk = G.tall ? 1.55 : G.slim ? 1.22 : 1.05;
+    mountains(G, Y(854), mk, -820, 0.78, t * 1.1 + 140 * u, G.tall ? 0.92 : 0.78);
+    mountains(G, Y(858), mk * 0.68, -720, 0.86, t * 1.7 + 520 * u, G.tall ? 0.84 : 0.75);
     for (let i = 0; i < 3; i++) {
       const p = wrap(t * 0.021 + 0.3 - i * 0.045);
       G.style(0.1, 1, 1);
