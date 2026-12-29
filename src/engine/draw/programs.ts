@@ -98,7 +98,7 @@ export function buildPrograms() {
   pShot = prog(
     `attribute vec2 a;uniform vec4 uA;uniform vec2 uR,uP[4];varying vec2 v,w;void main(){v=uA.xy+a*uA.zw;w=a;vec2 p=mix(mix(uP[0],uP[1],a.x),mix(uP[2],uP[3],a.x),a.y);${PLACE}}`,
     INKP +
-      'uniform sampler2D uT;uniform vec2 uH;varying vec2 v,w;void main(){vec3 c=texture2D(uT,v).rgb;float l=dot(c,vec3(.3,.59,.11));vec2 g=mat2(.707,-.707,.707,.707)*(w*vec2(uH.y,uH.y*.667));float d=(sin(g.x*3.1416)*sin(g.y*3.1416))*.13;vec3 p=mix(INK,RED,smoothstep(-.02,.02,l+d-.3));p=mix(p,PAPER,smoothstep(-.02,.02,l+d-.56));gl_FragColor=vec4(mix(p,c,uH.x),1.);}',
+      'uniform sampler2D uT;uniform vec3 uH;varying vec2 v,w;void main(){vec3 c=texture2D(uT,v).rgb;float l=dot(c,vec3(.3,.59,.11));vec2 g=mat2(.707,-.707,.707,.707)*(w*uH.yz);float d=(sin(g.x*3.1416)*sin(g.y*3.1416))*.13;vec3 p=mix(INK,RED,smoothstep(-.02,.02,l+d-.3));p=mix(p,PAPER,smoothstep(-.02,.02,l+d-.56));gl_FragColor=vec4(mix(p,c,uH.x),1.);}',
     ['a'],
   );
 }
