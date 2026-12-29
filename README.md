@@ -54,10 +54,11 @@ Everything a team member is likely to change is in `src/content/`. Open the file
 | the About page | `about.ts` |
 | the pages in the curtain and the menu | `pages.ts` |
 
-**The team page** is a list of rows. Each person has a name, a role if you like, and something their figure holds:
+**The team page** is a list of rows. Each person has a name, a role if you like, a `photo` index into `src/pictures/team.webp`, or `with` for a stand-in figure until a photo is added:
 
 ```ts
-{ name: 'Soon', role: 'Webmaster', with: 'laptop' },
+{ name: 'Shivansh Katiyar', role: 'Chair', photo: 0 },
+{ name: 'Disha Kwatra', role: 'Student Advisor', photo: 18 },
 ```
 
 `with` can be `laptop`, `robot`, `drone`, `lantern`, `tea`, `pouch`, `brush`, `letter`, `crane`, or `cheer` for raised arms.
@@ -88,7 +89,7 @@ Everything a team member is likely to change is in `src/content/`. Open the file
 ## Still to be replaced
 
 - **Register:** the Unstop link. Paste it into `site.ts`.
-- **Team:** every name is a placeholder.
+- **Team:** 2027 Executive Committee names and all 20 portraits are up.
 - **Themes:** the tracks are the 2026 ones.
 - **Brochures:** both links lead to the 2026 files.
 - **Sponsors:** the logos are from 2026 and earlier, and are labelled so.
