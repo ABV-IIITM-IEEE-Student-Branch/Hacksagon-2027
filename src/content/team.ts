@@ -22,7 +22,7 @@ export const team: Row[] = [
     people: [
       { name: 'Shivansh Katiyar', role: 'Chair', photo: 0 },
       { name: 'Prabal Poddar', role: 'Secretary', photo: 1 },
-      { name: 'Disha Kwatra', role: 'Student Advisor', with: 'lantern' },
+      { name: 'Disha Kwatra', role: 'Student Advisor', photo: 18 },
     ],
   },
   {
@@ -47,7 +47,7 @@ export const team: Row[] = [
       { name: 'Rishita Pareek', photo: 9 },
       { name: 'Eva Chaudhari', photo: 10 },
       { name: 'Priyanshi Sai', photo: 11 },
-      { name: 'Srajal Baghel', with: 'brush' },
+      { name: 'Srajal Baghel', photo: 19 },
     ],
   },
   {

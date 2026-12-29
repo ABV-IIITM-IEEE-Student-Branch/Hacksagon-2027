@@ -58,7 +58,7 @@ Everything a team member is likely to change is in `src/content/`. Open the file
 
 ```ts
 { name: 'Shivansh Katiyar', role: 'Chair', photo: 0 },
-{ name: 'Disha Kwatra', role: 'Student Advisor', with: 'lantern' },
+{ name: 'Disha Kwatra', role: 'Student Advisor', photo: 18 },
 ```
 
 `with` can be `laptop`, `robot`, `drone`, `lantern`, `tea`, `pouch`, `brush`, `letter`, `crane`, or `cheer` for raised arms.
@@ -89,7 +89,7 @@ Everything a team member is likely to change is in `src/content/`. Open the file
 ## Still to be replaced
 
 - **Register:** the Unstop link. Paste it into `site.ts`.
-- **Team:** 2027 Executive Committee names and 18 portraits are up; photos for Disha Kwatra and Srajal Baghel are still needed.
+- **Team:** 2027 Executive Committee names and all 20 portraits are up.
 - **Themes:** the tracks are the 2026 ones.
 - **Brochures:** both links lead to the 2026 files.
 - **Sponsors:** the logos are from 2026 and earlier, and are labelled so.
