@@ -1,7 +1,7 @@
 import { cos, PI, sin } from '../maths';
 import { PAPER, RED, type Screen } from '../types';
 import { castle } from './castle';
-import { crane, hills, wrap } from './kit';
+import { crane, hills, middle, wrap } from './kit';
 
 /** contact: a crane takes your letter to the castle */
 export const open: Screen = {
@@ -71,5 +71,22 @@ export const open: Screen = {
       0,
     );
     G.style();
+  },
+};
+
+export const people: Screen = {
+  points: (P) => {
+    const h = P.all('.title .l')[0],
+      cards = P.all('.contact-card'),
+      last = cards[cards.length - 1];
+    return [
+      P.pin(h, 1.3, 0.2, -160),
+      P.pin(last, 1.15, 0.4, -220),
+      P.pin(last, 0.5, 1.15, -180),
+      P.pin(last, -0.25, 1.05, -120),
+    ];
+  },
+  draw(G) {
+    if (middle(G)) hills(G, G.h * 1.01, 0.8, -5000, 0.82, G.t * 1.4);
   },
 };

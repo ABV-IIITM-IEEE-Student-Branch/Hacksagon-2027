@@ -3,7 +3,7 @@ import Page from '../layouts/Page.astro';
 import Screen from '../components/Screen.astro';
 import Lines from '../components/Lines.astro';
 import NextPage from '../components/NextPage.astro';
-import { site } from '../content/site';
+import { contacts, site } from '../content/site';
 ---
 
 <Page
@@ -38,6 +38,24 @@ import { site } from '../content/site';
         ))}
       </ul>
     </address>
+  </Screen>
+
+  <Screen name="x-people" ground="red" inner="hung">
+    <h2 class="big title">
+      <Lines of={['Contact us']} />
+    </h2>
+    <p class="lead" data-p style="margin-bottom:calc(var(--s) * 0.06);max-width:34em">
+      Have questions about participating, sponsoring or partnering with Hacksagon 2027? Write directly to us.
+    </p>
+    <ul class="contacts">
+      {contacts.map(({ name, role, email }) => (
+        <li class="paper contact-card">
+          <h3>{name}</h3>
+          <p>{role}</p>
+          <a href={`mailto:${email}`}>{email}</a>
+        </li>
+      ))}
+    </ul>
   </Screen>
 
   <NextPage href="/" name="Start" label="Back to the" ground="red" sun="ink" />
