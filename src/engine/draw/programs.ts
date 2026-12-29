@@ -48,8 +48,7 @@ const prog = (vs: string, fs: string, at: string[]): Program => {
 export function buildPrograms() {
   pDisc = prog(
     `attribute vec2 a;uniform vec4 uB;uniform vec2 uR;varying vec2 v;void main(){vec2 p=uB.xy+a*uB.zw;v=p;${PLACE}}`,
-    SUN +
-      'uniform vec3 uC;uniform float uG;varying vec2 v;void main(){float m=sun(v);if(m>=1.||uG<=.001){gl_FragColor=vec4(uC*m,m);return;}vec2 d=v-uSun.xy;float R=max(uSun.z,1.);if(d.y<.26*R){gl_FragColor=vec4(uC*m,m);return;}vec2 q=vec2(d.x/(2.1*R),(d.y-.88*R)/((d.y>.88*R?1.25:.62)*R));float t=max(0.,1.-dot(q,q)),g=t*t*t*uG;vec3 gc=mix(uC,vec3(.92,.22,.18),.18*g);gl_FragColor=vec4(uC*m+gc*g*(1.-m),m+g*(1.-m));}',
+    SUN + 'uniform vec3 uC;varying vec2 v;void main(){float m=sun(v);gl_FragColor=vec4(uC*m,m);}',
     ['a'],
   );
   // lettering: red channel = letter, green = the gap cut round it, blue = its outline. Letters lean as the dragon passes

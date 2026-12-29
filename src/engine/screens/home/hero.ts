@@ -63,7 +63,7 @@ export const hero: Screen = {
     [1680, 540, 300],
     [1540, 660, 330, { n: -1 }],
   ],
-  suns: [{ ground: INK, sun: RED, x: 720, y: 450, r: 387, z: -900, glow: 0.72, swell: [0.62, 1.22] }],
+  suns: [{ ground: INK, sun: RED, x: 720, y: 450, r: 387, z: -900, swell: [0.62, 1.22] }],
   draw(G) {
     const { X, Y, u, t } = G,
       k = G.tall ? u * 1.3 : u,
