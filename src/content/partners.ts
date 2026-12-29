@@ -13,7 +13,7 @@ export const partners: { name: string; text: string; logo: Logo }[] = [
   },
   {
     name: 'ABV-IIITM IEEE Student Branch',
-    text: 'Established in 2019, a dynamic platform that connects academia and industry. Workshops, seminars and competitions give students hands-on experience, enhance their technical skills and prepare them for challenges.',
+    text: 'Established in 2019 as part of IEEE’s 400,000+ member global network, connecting academia and industry through workshops, seminars and competitions. Honoured with the Outstanding Student Branch Award 2026 by the IEEE India Council and named Best Upcoming Student Branch of the IEEE MP Section in 2024.',
     logo: { file: 'ieee-abv-iiitm', name: 'ABV-IIITM IEEE Student Branch', width: 280, height: 99 },
   },
 ];

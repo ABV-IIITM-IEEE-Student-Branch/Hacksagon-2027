@@ -5,11 +5,11 @@ export const years = [
   },
   {
     year: '2025',
-    text: 'Three rigorous stages from January to June. 2,700+ people registered, and 600+ of them, in 150+ teams, reached the offline finals.',
+    text: 'Three rigorous stages from January to June. 2,700+ participants in 700+ teams, and 600+ of them in 150+ teams reached the offline finals.',
   },
   {
     year: '2026',
-    text: '4,900+ participants in 1,000+ teams, on 10 tracks across software and hardware. 180+ teams built at the finale.',
+    text: '4,900+ participants in 1,000+ teams and 3L+ impressions on Unstop, on 10 tracks across software and hardware. 180+ teams built at the finale.',
   },
   {
     year: '2027',
