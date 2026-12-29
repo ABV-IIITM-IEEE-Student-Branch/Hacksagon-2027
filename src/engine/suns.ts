@@ -8,7 +8,7 @@ import { cx, cy, ex, ey, f, fx, fy, slim, tall, u, uc, vh, vw } from './view';
 import { M, PX, PY, PZ, step } from './path';
 
 /** The sun of this moment: place, size, depth, how ragged its edge is, the colour of the ground and its own. */
-export const S = { x: 0, y: 0, r: 0, z: 0, ink: 0, g: 0, c: 1, i: 0 };
+export const S = { x: 0, y: 0, r: 0, z: 0, ink: 0, g: 0, c: 1, i: 0, glow: 0 };
 
 let suns: any[] = [];
 
@@ -60,7 +60,8 @@ export function sunAt(v: number, s: number, c: number) {
     y = ry,
     r = rr,
     z = a.z * u,
-    ink = 0;
+    ink = 0,
+    glow = a.glow || 0;
   if (a.ball) {
     const [b1, b2] = a.ball,
       e = ss(b1, b2, v);
@@ -84,6 +85,7 @@ export function sunAt(v: number, s: number, c: number) {
       r = mix(r, full, q);
       ink = 0.2 * Math.sin(PI * Math.min(1, e * 1.02)) * (1 - e * 0.4);
       z = mix(z, -9000 * u, ss(0, 0.7, e));
+      glow *= 1 - ss(0, 0.6, e);
     }
   }
   S.x = x;
@@ -94,4 +96,5 @@ export function sunAt(v: number, s: number, c: number) {
   S.g = a.ground;
   S.c = a.sun;
   S.i = i;
+  S.glow = glow;
 }

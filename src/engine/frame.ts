@@ -81,11 +81,20 @@ function slab(z0: number, z1: number) {
 
 function disc() {
   if (S.r < 0.5) return;
-  const p = use(pDisc),
-    e = S.r * (1 + S.ink * 1.3) + 2;
+  const g = S.glow,
+    e = S.r * (1 + S.ink * 1.3) + 2,
+    ex0 = g > 0 ? Math.max(e, S.r * 2.15) : e,
+    ey1 = g > 0 ? Math.max(e, S.r * 2.15) : e,
+    x0 = Math.max(-2, S.x - ex0),
+    y0 = Math.max(-2, S.y - e),
+    x1 = Math.min(vw + 2, S.x + ex0),
+    y1 = Math.min(vh + 2, S.y + ey1);
+  if (x1 <= x0 || y1 <= y0) return;
+  const p = use(pDisc);
   flat();
-  gl.uniform4f(p.uB, S.x - e, S.y - e, e * 2, e * 2);
+  gl.uniform4f(p.uB, x0, y0, x1 - x0, y1 - y0);
   gl.uniform3fv(p.uC, COL[S.c]);
+  gl.uniform1f(p.uG, g);
   fill();
 }
 
@@ -135,6 +144,7 @@ function swallow() {
   gl.uniform4f(p.uSun, gone.x, gone.y, r, ink);
   gl.uniform4f(p.uB, gone.x - q, gone.y - q, q * 2, q * 2);
   gl.uniform3fv(p.uC, COL[gone.c]);
+  gl.uniform1f(p.uG, 0);
   fill();
   forget();
   if (e >= 1 && gone.done) {

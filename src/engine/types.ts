@@ -59,6 +59,8 @@ export interface Sun {
   ball?: number[];
   /** When it starts to swell, and when it fills the window. */
   swell?: number[];
+  /** Soft glow below the sun (0 to 1). */
+  glow?: number;
   /** Changes for tall and for squarish windows. */
   N?: Partial<Sun>;
   S?: Partial<Sun>;

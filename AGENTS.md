@@ -49,7 +49,7 @@ Two things matter most to the owners, in this order: **it is smooth on every dev
 
 ## Rules for the look
 
-1. Three flat colours: ink `#0D0D0D`, red `#B0121B`, and paper, which is `#F4F2EE` in drawings and white as the ground of a screen. No gradients, glows, shadows, blur, glass or emoji.
+1. Three flat colours: ink `#0D0D0D`, red `#B0121B`, and paper, which is `#F4F2EE` in drawings and white as the ground of a screen. No gradients, glows, shadows, blur, glass or emoji (except the subtle red glow below the sun on the home hero screen).
 2. Two typefaces: League Gothic for large words, Montserrat for the rest.
 3. No generated or painted pictures. Characters are drawn with code in `tools/drawings/`, in the style of the team's own dragon, cloud and pagoda.
 4. The dragon is the main character. It flies in real depth, in front of things and behind them. Its head is the team's drawing: do not redraw it.
