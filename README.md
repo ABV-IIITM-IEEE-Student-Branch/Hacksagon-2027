@@ -91,7 +91,7 @@ Everything a team member is likely to change is in `src/content/`. Open the file
 - **Register:** the Unstop link. Paste it into `site.ts`.
 - **Team:** 2027 Executive Committee names and all 20 portraits are up.
 - **Themes:** the tracks are the 2026 ones.
-- **Brochures:** the 2027 sponsorship brochure links (high quality and compressed) are up; the general event brochure is still the 2026 file.
+- **Brochures:** the 2027 sponsorship brochure links (high quality and compressed) are up.
 - **Sponsors:** the logos are from 2026 and earlier, and are labelled so.
 - **Mentors and judges:** empty places until names are confirmed.
 - **Wordmark:** the bulb still reads "Hacksagon 2025". It is `src/pictures/wordmark.webp`. Keep its proportions, 1822 to 348, or change them for `.mark` in `src/styles/home.css` too.
