@@ -1,7 +1,7 @@
 import { RECT } from '../../draw/sheet';
 import { max, PI, sin } from '../../maths';
 import { PAPER, type Point, type PointOptions, RED, type Screen } from '../../types';
-import { castle } from '../castle';
+import { fort } from '../fort';
 import { crane, hills, wrap } from '../kit';
 
 /** down and round the castle keep. w: 1 = true position in space, b: 1 = measured from the last screen of this section */
@@ -36,7 +36,7 @@ const clouds = [
   [330, 900, 520, 420, 50],
 ];
 
-/** down past the castle, the dragon winding round its keep */
+/** down past Gwalior Fort, the dragon winding round its twin domes */
 export const end: Screen = {
   rest: 1.5,
   points: [
@@ -91,11 +91,9 @@ export const end: Screen = {
       C = G.K,
       k = tall ? u * 1.05 : u,
       s = C(1720) - C(720),
-      ck = (s / 1000) * (tall ? 0.77 : G.slim ? 0.74 : 1),
-      cx = C(tall ? 800 : 1010),
-      foot = G.oy + G.sh - G.h / 2 + (((tall ? 1133 : 806) - 450) * s) / 1000,
-      room = foot - G.oy - G.h * 0.1,
-      floors = tall ? 8 : G.clamp(Math.round((room / ck - 370) / 112), 8, 12);
+      ck = (s / 1000) * (tall ? 0.6 : G.slim ? 0.68 : 0.82),
+      cx = C(tall ? 720 : 1010),
+      foot = G.oy + G.sh - G.h / 2 + (((tall ? 1133 : 806) - 450) * s) / 1000;
     hills(G, Y(905), 0.86, -4000, 0.8, t * 1.2);
     for (let i = 0; i < 9; i++) {
       const p = wrap(t * (0.016 + 0.004 * (i % 3)) + i * 0.137),
@@ -119,10 +117,8 @@ export const end: Screen = {
       G.style(z < 0 ? 0.3 : 0);
       G.put('cloud', X(x) + sin(t * 0.11 + x) * d * u, G.Y(y) - (z > 0 ? (q - 0.3) * 260 * u : 0), z * u, kk);
     }
-    castle(G, cx, foot, ck, {
-      floors,
-      wings: true,
-      turn: G.mix(0.95, -0.36, ss(-0.35, E + 0.32, q)) + sin(t * 0.13) * 0.025,
+    fort(G, cx, foot, ck, {
+      turn: G.mix(0.62, -0.34, ss(-0.35, E + 0.32, q)) + sin(t * 0.13) * 0.025,
       z: -40 * u,
     });
     G.sea(Y(tall ? 822 : 850), 38 * k, 605 * u, { ink: 0.85, drift: t * 8, last: 1 });
