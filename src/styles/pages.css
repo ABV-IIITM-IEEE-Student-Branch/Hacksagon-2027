@@ -359,18 +359,86 @@
   gap: 64px 32px;
   align-items: start;
 }
-.tier {
-  padding: calc(var(--s) * 0.055) 18px calc(var(--s) * 0.07);
+.why-sponsor {
+  margin-bottom: calc(var(--s) * 0.14);
+}
+.why-copy {
+  display: grid;
+  gap: 0.7em;
+  margin-top: 1em;
+  max-width: 68ch;
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.5;
+}
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 32px;
+  margin-top: 1.8em;
+}
+.benefits li {
   font-size: 15px;
   line-height: 1.45;
+}
+.benefits strong {
+  display: block;
+  margin-bottom: 0.25em;
+  color: #b0121b;
+}
+.tier {
+  padding: calc(var(--s) * 0.055) 18px calc(var(--s) * 0.07);
+  font-size: 14.5px;
+  line-height: 1.42;
   min-height: calc(var(--s) * (0.58 - 0.055 * var(--i)));
 }
 .tier h3 {
   font-size: clamp(30px, calc(4.2vw - 0.32vw * var(--i)), 62px);
-  margin-bottom: 0.4em;
+  margin-bottom: 0.12em;
+}
+.tier-price {
+  font-weight: 700;
+  color: #b0121b;
+  margin-bottom: 0.9em;
+  font-size: 14px;
 }
 .tier li + li {
-  margin-top: 0.75em;
+  margin-top: 0.65em;
+}
+.tier-note {
+  margin-top: 2.2em;
+  max-width: 68ch;
+  line-height: 1.5;
+}
+.sub-head {
+  margin-bottom: calc(var(--s) * 0.07);
+}
+.partner-kinds {
+  margin-top: calc(var(--s) * 0.14);
+}
+.contacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 64px 48px;
+}
+.contact-card {
+  padding: calc(var(--s) * 0.05) 22px calc(var(--s) * 0.055);
+  font-size: 15px;
+  line-height: 1.48;
+}
+.contact-card h3 {
+  font-size: clamp(28px, 2.5vw, 40px);
+  margin-bottom: 0.25em;
+}
+.contact-card p {
+  margin-bottom: 0.7em;
+}
+.contact-card a {
+  font-weight: 700;
+  color: #b0121b;
+  word-break: break-word;
+}
+.contact-card a:hover {
+  text-decoration: underline;
 }
 .asks {
   margin-top: calc(var(--s) * 0.12);
@@ -540,6 +608,15 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 56px 40px;
     margin: 0 8px;
+  }
+  .benefits,
+  .contacts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+  }
+  .contact-card {
+    margin: 0 6px;
+    padding: 34px 20px 38px;
   }
   .tier {
     min-height: 0;

@@ -70,9 +70,12 @@ export const list: Screen = {
       l.push(
         ...(P.tall
           ? [P.pin(e, a(0.95), 1.2, -210), P.pin(e, a(1.12), 1.7, -240), P.pin(e, a(1.1), 2.6, -240)]
-          : [P.pin(e, a(0.84), 1.3, 110), P.pin(e, a(1.4), 1.44, 140), P.pin(e, a(2.0), 1.36, 150)]),
+          : [P.pin(e, a(0.84), 1.3, 110), P.pin(e, a(1.4), 1.44, 140), P.pin(e, a(2.0), 1.36, -200)]),
       );
     });
+    const kinds = P.all('.partner-kinds')[0];
+    if (kinds)
+      l.push(P.pin(kinds, 0.85, -0.25, -220), P.pin(kinds, 0.5, 0.5, -240), P.pin(kinds, 0.15, 1.15, -180));
     return l;
   },
   draw(G) {

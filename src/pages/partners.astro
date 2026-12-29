@@ -4,12 +4,12 @@ import Screen from '../components/Screen.astro';
 import Lines from '../components/Lines.astro';
 import NextPage from '../components/NextPage.astro';
 import { partners } from '../content/partners';
-import { logoFile } from '../content/sponsors';
+import { logoFile, partnerKinds } from '../content/sponsors';
 ---
 
 <Page
   title="Partners, Hacksagon 2027"
-  description="The technical partners of Hacksagon: IEEE India Council, IEEE MP Section and the ABV-IIITM IEEE Student Branch."
+  description="The technical partners of Hacksagon and the five ways to partner with Hacksagon 2027."
   ground="red"
   reading
 >
@@ -38,6 +38,18 @@ import { logoFile } from '../content/sponsors';
         </div>
       </article>
     ))}
+
+    <div class="paper roll partner-kinds">
+      <h3>Five ways to partner</h3>
+      <ul class="benefits">
+        {partnerKinds.map(({ name, text }) => (
+          <li>
+            <strong>{name}</strong>
+            <span>{text}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   </Screen>
 
   <NextPage href="/team" name="Our team" ground="paper" sun="ink" />
