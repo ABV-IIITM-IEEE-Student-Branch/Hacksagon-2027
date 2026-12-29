@@ -1,3 +1,5 @@
+import { site } from './site';
+
 export const years = [
   {
     year: '2020',
@@ -13,7 +15,7 @@ export const years = [
   },
   {
     year: '2027',
-    text: 'Dragonverse. Registration opens on 15 January, and the 36-hour finale runs from 26 to 28 March in Gwalior.',
+    text: `${site.theme}. Registration opens on 15 January, and the 36-hour finale runs from 26 to 28 March in Gwalior.`,
   },
 ];
 

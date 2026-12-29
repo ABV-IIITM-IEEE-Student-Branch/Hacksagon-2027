@@ -1,6 +1,6 @@
 # For AI agents
 
-This is the website of Hacksagon 2027, theme Dragonverse, a 36-hour hackathon at ABV-IIITM Gwalior. It is live at https://hacksagon-2027.vercel.app, and every merge to `main` changes the live site.
+This is the website of Hacksagon 27, a 36-hour hackathon at ABV-IIITM Gwalior. It is live at https://hacksagon-2027.vercel.app, and every merge to `main` changes the live site.
 
 Read this file completely before you change anything. Then read the guide for your task:
 

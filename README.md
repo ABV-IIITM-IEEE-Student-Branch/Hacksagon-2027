@@ -1,6 +1,6 @@
 # Hacksagon 2027
 
-The Dragonverse website. One drawn dragon flies through every page as you scroll, and a cast of ink characters lives on every screen.
+The Hacksagon 27 website. One drawn dragon flies through every page as you scroll, and a cast of ink characters lives on every screen.
 
 Live: https://hacksagon-2027.vercel.app
 

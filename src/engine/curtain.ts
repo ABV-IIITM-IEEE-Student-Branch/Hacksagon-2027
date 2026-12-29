@@ -30,7 +30,6 @@ export const mark = () => {
     'here',
     [...drop.children].some((a) => a.getAttribute('href') === at && getComputedStyle(a).display !== 'none'),
   );
-  $('.brand')!.textContent = at === '/' ? 'Dragonverse 2027' : 'Hacksagon 2027';
 };
 
 // it lifts out of the way while you read down, and drops back when you turn round

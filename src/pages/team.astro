@@ -1,4 +1,5 @@
 ---
+import { site } from '../content/site';
 import Page from '../layouts/Page.astro';
 import Screen from '../components/Screen.astro';
 import Lines from '../components/Lines.astro';
@@ -18,7 +19,7 @@ import portraits from '../pictures/team.webp?url';
       <Lines of={['Meet', 'our team']} />
     </h1>
     <p class="at lead left low" data-p style="width:min(84vw,19em)">
-      The people behind Dragonverse. The ABV-IIITM IEEE Student Branch Executive Committee for 2027.
+      The people behind {site.theme}. Their names go up here soon.
     </p>
   </Screen>
 
