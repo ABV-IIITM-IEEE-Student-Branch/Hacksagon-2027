@@ -209,6 +209,18 @@ const characters = [
     'scene.G.state.crew[1] > 0.9',
   ],
   [
+    '/sponsors',
+    'the brochure turns its pages, and fetches only the ones that are near',
+    async (page) => {
+      await seen(page, '.turn');
+      await settled(page);
+      await tap(page, '[data-turn="1"]');
+      await page.until(`document.querySelector('.count').textContent === '2 of 21'`);
+      await tap(page, '[data-turn="1"]');
+    },
+    `document.querySelector('.count').textContent === '3 of 21' && [...document.querySelectorAll('img.leaf')].filter((i) => i.currentSrc && i.complete && i.naturalWidth).length < 9`,
+  ],
+  [
     '/themes#disaster',
     'a link straight to a track opens it',
     async () => {},

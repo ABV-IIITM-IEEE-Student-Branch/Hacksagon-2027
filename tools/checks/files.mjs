@@ -8,6 +8,7 @@ const limits = {
   fonts: 60,
   drawings: 200, // the sheet with every character
   photographs: 300, // one sheet of photographs
+  leaf: 210, // one page of a brochure
   logo: 16,
   visit: 450, // a first visit to the home page, everything included
 };
@@ -37,6 +38,8 @@ export async function files(site, check) {
   within('the drawings', size(named('ink')), limits.drawings);
   for (const sheet of ['prints', 'winners'])
     within(`photographs, ${sheet}`, size(named(sheet)), limits.photographs);
+  const leaves = all.filter((file) => /^_astro\/\d\d\.[\w-]{8}\.webp$/.test(file));
+  within('the heaviest page of a brochure', Math.max(0, ...leaves.map(size)), limits.leaf);
   const weight = (file) => statSync(`src/pictures/logos/${file}`).size;
   const heaviest = readdirSync('src/pictures/logos').sort((a, b) => weight(b) - weight(a))[0];
   within(`the heaviest logo, ${heaviest}`, weight(heaviest), limits.logo);

@@ -106,7 +106,7 @@ export const faq: Screen = {
       const state = G.state.faq || (G.state.faq = { on: 0, at: -9 });
       if (state.on !== n) {
         state.on = n;
-        state.at = G.t;
+        state.at = G.live ? G.t : -9; // time stands still for people who asked for less motion
       }
       buttons.forEach((button, i) => button.setAttribute('aria-expanded', String(i === n)));
       answers.forEach((answer, i) => answer.classList.toggle('on', i === n));

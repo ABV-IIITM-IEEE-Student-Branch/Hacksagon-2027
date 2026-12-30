@@ -115,7 +115,7 @@ export const bench: Screen = {
     const word = (row: Element) => G.words(G.find('t-bench')).find((w) => row.contains(w.el));
 
     const pick = (n: number, first = false) => {
-      G.state.bench = { on: n, at: G.t };
+      G.state.bench = { on: n, at: G.live ? G.t : -9 };
       papers.forEach((paper, i) => {
         paper.classList.toggle('on', i === n);
         paper.classList.toggle('off', i !== n && !stacked());

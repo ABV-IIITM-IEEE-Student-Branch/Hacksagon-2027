@@ -32,7 +32,7 @@ Two things matter most to the owners, in this order: **it is smooth on every dev
 |---|---|
 | `npm install`, `npm run dev` | work on it at http://localhost:4321 |
 | `npm run check` | types and content. Must show 0 errors |
-| `npm test` | builds the site and checks everything, in about a minute. `npm test -- speed` runs one part: `files`, `pages`, `touch`, `quiet` or `speed` |
+| `npm test` | builds the site and checks everything, in about a minute. `npm test -- speed` runs one part: `files`, `pages`, `flight`, `touch`, `quiet` or `speed` |
 | `npm run look -- /team 0.3 0.4 --on=phone,desktop` | puts pictures of a page at these moments (0 top, 1 end) side by side in `looks/`. **Open them and look** |
 | `npm run format` | tidies the code |
 | `npm run drawings` | redraws the sheet of characters and the [catalogue](docs/pictures/drawings.webp) |
@@ -53,10 +53,11 @@ Two things matter most to the owners, in this order: **it is smooth on every dev
 2. Two typefaces: League Gothic for large words, Montserrat for the rest.
 3. No generated or painted pictures. Characters are drawn with code in `tools/drawings/`, in the style of the team's own dragon, cloud and pagoda.
 4. The dragon is the main character. It flies in real depth, in front of things and behind them. Its head is the team's drawing: do not redraw it.
-5. Where people stop to read, nothing covers the text.
-6. Few things, each with room around it. When a screen feels empty, first ask what it could do without.
-7. The last screen of the home page (`end`) has the castle, the dragon, cranes and water. No people and no robots. The owners asked for that.
-8. The menu lists real pages only, in one straight line, and opens from the top on phones.
+5. Where people stop to read, nothing covers the text. Send the dragon down the margin (`beside`) or behind the row (`behind`), both in `kit.ts`. *Checked.*
+6. The dragon is never cut. It passes wholly in front of a letter, a paper or a drawing, or wholly behind it.
+7. Few things, each with room around it. When a screen feels empty, first ask what it could do without.
+8. The last screen of the home page (`end`) has the castle, the dragon, cranes and water. No people and no robots. The owners asked for that.
+9. The menu lists real pages only, in one straight line, and opens from the top on phones.
 
 ## Rules for speed
 
@@ -84,12 +85,15 @@ These are strict. They hold for everything that is reached from `draw(G)`, `tick
 
     | | At most | Now |
     |---|---|---|
-    | the engine, all JavaScript | 45 KB | 42 KB |
-    | words and styles of one page | 12 KB | 10 KB |
-    | the sheet of drawings | 200 KB | 182 KB |
+    | the engine, all JavaScript | 45 KB | 44.6 KB |
+    | words and styles of one page | 12 KB | 11.9 KB |
+    | the sheet of drawings | 200 KB | 187 KB |
     | one sheet of photographs | 300 KB | 260 KB |
+    | one page of a brochure | 210 KB | 198 KB |
     | one logo | 16 KB | 14 KB |
-    | a first visit to the home page, everything | 450 KB | 415 KB |
+    | a first visit to the home page, everything | 450 KB | 424 KB |
+
+    The engine and the sponsors page are full: when something comes, something else has to go.
 
 12. **Pictures are WebP,** as large as they are shown and no larger, with `width`, `height` and `loading="lazy"`. They live in `src/pictures/` and are imported with `?url`, never in `public/`: browsers keep files for a year, and only an imported picture gets a new address when it changes. *Checked.*
 13. **The first screen comes first.** What it does not need waits until it is near. Cut long work into pieces with `breath()`.
@@ -142,6 +146,9 @@ A new flight for the dragon needs no 3D code at all: change the `points` of the 
 ## Traps
 
 - **`G.put` and the dragon's `points` use places as you see them** in the window, whatever the depth. Models and `strip3` stand in space: the further away, the closer to the middle of the window they appear.
+- **On a phone the sheet of 1440 x 900 is squeezed to a quarter of its width,** so a round loop becomes a hairpin. Give points a place of their own there with `P: [x, y, z]`, on a sheet of 390 x 844.
+- **`at` counts how far the camera has moved, not the scroll.** While a screen waits, the camera stands still, so `at: 0` holds until the screen begins to leave.
+- **Papers hang at depth 290,** in front of the dragon. What lies on a paper needs 295, or the paper a `data-z` of its own.
 - **`G.boxes()` gives places in the long picture.** Subtract `G.oyCam()` to get the place in the window.
 - **Places are measured when the page opens and when the window changes its size,** not later. Do not move marked elements by script.
 - **The first ground of a page** is written in three places that must agree: `ground` of `<Page>`, `ground` of its first `<Screen>`, and `suns[0].ground` in the engine. The `sun` of the previous page's `<NextPage>` must be the same colour. *Checked.*

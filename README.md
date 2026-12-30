@@ -33,9 +33,9 @@ Then open http://localhost:4321. Pages refresh by themselves when you save.
 | `npm run look -- /team` | takes pictures of a page on a desktop and a phone, in `looks/` |
 | `npm run build`, `npm run preview` | makes the finished site in `dist/`, and shows it |
 | `npm run format` | tidies the code |
-| `npm run drawings`, `npm run photos` | remake the sheet of characters and the sheets of photographs |
+| `npm run drawings`, `npm run photos`, `npm run brochure` | remake the sheet of characters, the sheets of photographs and the pages of a brochure |
 
-`npm test`, `look`, `drawings` and `photos` use the Chrome or Edge you already have.
+`npm test`, `look`, `drawings`, `photos` and `brochure` use the Chrome or Edge you already have.
 
 ## Change the content
 
@@ -43,25 +43,28 @@ Everything a team member is likely to change is in `src/content/`. Open the file
 
 | To change | Open |
 |---|---|
-| the Unstop link, email, brochures, social links | `site.ts` |
+| the Unstop link, who to write to, the PDFs, social links | `site.ts` |
 | dates and what happens on them | `schedule.ts` |
 | the ten tracks | `tracks.ts` |
 | the team | `team.ts` |
-| sponsors and their logos | `sponsors.ts`, with the logo in `src/pictures/logos/` |
+| packages, open collaborations, sponsors and their logos | `sponsors.ts`, with the logo in `src/pictures/logos/` |
+| mentors and judges | `mentors.ts` |
 | technical partners | `partners.ts` |
 | questions and answers | `questions.ts` |
 | rewards | `rewards.ts` |
 | the About page | `about.ts` |
 | the pages in the curtain and the menu | `pages.ts` |
 
-**The team page** is a list of rows. Each person has a name, a role if you like, a `photo` index into `src/pictures/team.webp`, or `with` for a stand-in figure until a photo is added:
+**The team page** is a list of rows. Each person has a name, a role if you like, and a `photo`, which counts the portraits in `src/pictures/team.webp`. Without one, a drawn builder stands in:
 
 ```ts
 { name: 'Shivansh Katiyar', role: 'Chair', photo: 0 },
 { name: 'Disha Kwatra', role: 'Student Advisor', photo: 18 },
 ```
 
-`with` can be `laptop`, `robot`, `drone`, `lantern`, `tea`, `pouch`, `brush`, `letter`, `crane`, or `cheer` for raised arms.
+**When registration opens,** paste the Unstop link into `register` in `site.ts`. "Registrations open soon on Unstop" turns into "Register on Unstop" everywhere, with the link.
+
+**A brochure** is shown as pictures, one for every page, because they load quickly and need nothing from outside. Export its pages from Canva as PNG into a folder and run `npm run brochure -- path/to/folder brochure`. The pages appear on the Brochure page by themselves. For the sponsors' one, write `sponsor-brochure` instead. The links to the PDFs are in `site.ts`.
 
 **To replace a picture,** such as the wordmark or a logo, put the new file in `src/pictures/` under the old name. It gets a new address when the site is built, so everyone sees it at once, even people whose browser has kept the old one.
 
@@ -88,11 +91,10 @@ Everything a team member is likely to change is in `src/content/`. Open the file
 
 ## Still to be replaced
 
-- **Register:** the Unstop link. Paste it into `site.ts`.
-- **Team:** 2027 Executive Committee names and all 20 portraits are up.
+- **Register:** the Unstop link. Until then the site says that registrations open soon.
+- **Brochure:** the one for participants. Blank pages hold its place.
+- **Mentors and judges:** empty scrolls until their names are revealed.
 - **Themes:** the tracks are the 2026 ones.
-- **Brochures:** the 2027 sponsorship brochure links (high quality and compressed) are up.
 - **Sponsors:** the logos are from 2026 and earlier, and are labelled so.
-- **Mentors and judges:** empty places until names are confirmed.
 - **Wordmark:** the bulb still reads "Hacksagon 2025". It is `src/pictures/wordmark.webp`. Keep its proportions, 1822 to 348, or change them for `.mark` in `src/styles/home.css` too.
 - **Dates:** all tentative.
