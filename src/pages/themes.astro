@@ -35,7 +35,7 @@ const groups = [
       ))}
     </div>
     {tracks.map((track, i) => (
-      <article class:list={['paper', 'track', i ? 'off' : 'on']} data-box="track" id={track.id}>
+      <article class:list={['paper', 'track', i ? 'off' : 'on']} data-box="track" data-z="-30" id={track.id}>
         <h3>{track.name}</h3>
         <p>{track.goal}</p>
         <h4>Technology stack</h4>

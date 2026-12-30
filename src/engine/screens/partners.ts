@@ -1,6 +1,6 @@
 import { sin } from '../maths';
 import { PAPER, type Point, RED, type Screen } from '../types';
-import { flock, hills, middle, pass } from './kit';
+import { beside, flock, hills, middle, pass } from './kit';
 
 export const open: Screen = {
   intro: 2.8,
@@ -19,9 +19,11 @@ export const open: Screen = {
     [1060, 372, -90, { N: [1010, 376, -90] }],
     [930, 436, 50, { v: 0, look: [-1, 0.1, 0.14], N: [860, 426, 50] }],
     [920, 418, 55, { v: 0.5, look: [-1, 0.1, 0.14], N: [852, 412, 55] }],
-    [760, 470, 180],
-    [520, 600, 280, { at: 0.2 }],
-    [220, 640, 240, { at: 0.45 }],
+    // out on the left, between the title and the words
+    [760, 420, 120, { at: 0, P: [150, 400, 60] }],
+    [470, 470, 40, { at: 0, P: [60, 440, 20] }],
+    [160, 540, 0, { at: 0, P: [-14, 500, 0] }],
+    [-140, 620, 20, { at: 0.1, P: [-44, 600, 10] }],
   ],
   suns: [
     {
@@ -56,34 +58,36 @@ const bamboo = [
 ];
 
 export const list: Screen = {
+  // behind a logo and below its words to the other side, where the next one hangs
   points: (P) => {
+    const mates = P.all('.mate'),
+      kinds = P.all('.partner-kinds');
+    if (P.tall) return beside(P, [...mates, ...kinds], 1, true, 0.13);
     const l: Point[] = [];
-    P.all('.mate .paper').forEach((e, i) => {
-      const r = i % 2,
-        a = (q: number) => (r ? 1 - q : q);
+    mates.forEach((mate, i) => {
+      const e = mate.querySelector('.paper')!,
+        r = i % 2,
+        a = (q: number) => (r ? 1 - q : q),
+        low = 1 + ((mate.clientHeight - e.clientHeight) / 2 + 0.1 * P.vh) / e.clientHeight,
+        out = P.pin(e, 0, low - 0.1, -20);
+      out[0] = r ? 40 : 1400;
       l.push(
-        P.pin(e, a(-0.17), -0.12, 120, { v: true, early: 0.34 }),
-        P.pin(e, a(0.03), 0.3, -150),
-        P.pin(e, a(0.34), 0.66, -190),
-        P.pin(e, a(0.56), 1.06, -50),
-      );
-      l.push(
-        ...(P.tall
-          ? [P.pin(e, a(0.95), 1.2, -210), P.pin(e, a(1.12), 1.7, -240), P.pin(e, a(1.1), 2.6, -240)]
-          : [P.pin(e, a(0.84), 1.3, 110), P.pin(e, a(1.4), 1.44, 140), P.pin(e, a(2.0), 1.36, -200)]),
+        P.pin(e, a(-0.17), -0.06, 60, { v: true, early: 0.3 }),
+        P.pin(e, a(0.05), 0.4, -150),
+        P.pin(e, a(0.5), 0.72, -170),
+        P.pin(e, a(0.92), low - 0.06, -60),
+        P.pin(e, a(1.5), low, 20),
+        out,
       );
     });
-    const kinds = P.all('.partner-kinds')[0];
-    if (kinds)
-      l.push(P.pin(kinds, 0.85, -0.25, -220), P.pin(kinds, 0.5, 0.5, -240), P.pin(kinds, 0.15, 1.15, -180));
-    return l;
+    return [...l, ...beside(P, kinds, 0, true)];
   },
   draw(G) {
     const { u, t } = G;
     if (!middle(G)) return;
     hills(G, G.h * 1.01, 0.8, -5000, 0.84, t * 1.4);
+    if (G.tall) return; // no room for bamboo beside the words
     for (const [x, s, i] of bamboo) {
-      if (G.tall && i !== 1) continue;
       G.style(0.5 + i * 0.1);
       const w = sin(t * 0.6 + i) * 0.012;
       for (let j = 0; j < 3; j++)

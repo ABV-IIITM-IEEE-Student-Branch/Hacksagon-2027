@@ -45,8 +45,8 @@ export const behind = (P: About, all: Element[], first = 0, at = 0.48) => {
   return l;
 };
 
-/** A flight down the margin beside things that fill the width, where nobody reads. first: 0 begins on the right, 1 on the left. It crosses to the other side below each one, unless it is the last on the page. */
-export const beside = (P: About, all: Element[], first = 0, last = false) => {
+/** A flight down the margin beside things that fill the width, where nobody reads. first: 0 begins on the right, 1 on the left. It crosses to the other side below each one, unless it is the last on the page. gap: how far below, in windows. */
+export const beside = (P: About, all: Element[], first = 0, last = false, gap = 0.05) => {
   const l: Point[] = [];
   all.forEach((e, i) => {
     const way = (i + first) % 2 ? -1 : 1,
@@ -57,7 +57,7 @@ export const beside = (P: About, all: Element[], first = 0, last = false) => {
       p[0] = 720 + way * (P.tall ? 778 : 664 + (j % 2 ? 10 : -10));
       l.push(p);
     }
-    if (!last || i < all.length - 1) l.push(P.pin(e, 0.5, 1 + 0.05 / h, 20));
+    if (!last || i < all.length - 1) l.push(P.pin(e, 0.5, 1 + gap / h, 20));
   });
   return l;
 };
