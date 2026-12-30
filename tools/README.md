@@ -48,7 +48,7 @@ Every character is drawn by a small function in `tools/drawings/`:
 | `animals.js` | cranes, koi, the boat |
 | `people.js` | builders, robot, drone, lanterns, gate, pine, bamboo, mountains, the ten seals |
 | `castle.js` | roofs, walls and stones of the castle |
-| `rewards.js` | shirt, pouch, coin, trophy, certificate, letter |
+| `rewards.js` | shirt, pouch, notes, trophy, certificate, letter |
 | `signs.js` | words painted on cloth: the banners of the sponsors' road |
 | `pen.js` | the pen they all use |
 

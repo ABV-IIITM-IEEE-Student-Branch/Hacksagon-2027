@@ -3,7 +3,7 @@ export const prizePool = '2,50,000';
 
 /** What hangs on the line. `drawing` is one of the drawings in docs/pictures/drawings.webp. */
 export const gifts = [
-  { title: 'Cash prizes', text: 'Attractive cash prizes worth up to ₹2,50,000.', drawing: 'coin' },
+  { title: 'Cash prizes', text: 'Attractive cash prizes worth up to ₹2,50,000.', drawing: 'notes' },
   { title: 'Trophies', text: 'Trophies for the winners to take home.', drawing: 'trophy' },
   { title: 'Certificates', text: 'Certificates to show what you built.', drawing: 'certificate' },
   { title: 'T-shirts', text: 'Exclusive event T-shirts for everyone in the final round.', drawing: 'shirt' },

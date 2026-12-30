@@ -37,7 +37,7 @@ const SCALE = {
   spire: 0.86,
   shirt: 0.88,
   pouch: 0.88,
-  coin: 0.88,
+  notes: 0.88,
   trophy: 0.88,
   certificate: 0.88,
   letter: 0.94,

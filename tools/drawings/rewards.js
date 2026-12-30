@@ -246,47 +246,62 @@ function pouch() {
     RED,
   );
 }
-function coin() {
-  line(
-    [
-      [66, 0],
-      [66, 12],
-    ],
-    3,
-  );
-  g.fillStyle = INK;
-  g.beginPath();
-  g.arc(66, 78, 63, 0, 7);
-  g.fill();
-  g.strokeStyle = PAPER;
-  g.lineWidth = 3;
-  g.beginPath();
-  g.arc(66, 78, 55, 0, 7);
-  g.stroke();
-  g.fillStyle = RED;
-  g.beginPath();
-  g.arc(66, 78, 45, 0, 7);
-  g.fill();
-  for (let i = 0; i < 28; i++) {
-    const a = (i * Math.PI) / 14;
-    line(
-      [
-        [66 + Math.cos(a) * 49, 78 + Math.sin(a) * 49],
-        [66 + Math.cos(a) * 52, 78 + Math.sin(a) * 52],
-      ],
-      2.4,
-      PAPER,
-    );
-  }
+/* Three bank notes under one peg. */
+function notes() {
+  const note = (turn, front) => {
+    g.save();
+    g.translate(76, 82);
+    g.rotate(rad(turn));
+    shape(new Path2D('M-64 -35H64V35H-64Z'), PAPER, 4.8);
+    g.lineWidth = 2.2;
+    g.strokeRect(-55, -26, 110, 52);
+    if (front)
+      for (const side of [-1, 1]) {
+        // fine waves on either side of the mark, and a figure in two corners
+        for (const y of [-7, 0, 7])
+          line(
+            [
+              [side * 47, y],
+              [side * 41, y - 3],
+              [side * 35, y + 3],
+              [side * 29, y],
+            ],
+            2.2,
+          );
+        g.fillStyle = INK;
+        g.fillRect(side * 44 - 7, side * 17 - 3, 14, 6);
+      }
+    else
+      for (let x = -44; x < 48; x += 8)
+        line(
+          [
+            [x, -20],
+            [x - 5, 20],
+          ],
+          1.8,
+        );
+    g.restore();
+  };
+  note(-21);
+  note(17);
+  note(-2, true);
+  shape(new Path2D('M96 83A20 20 0 1 1 56 83A20 20 0 1 1 96 83Z'), RED, 4);
   g.save();
-  g.translate(49, 50);
-  g.scale(56, 56);
+  g.translate(68, 71);
+  g.scale(25, 25);
   g.fillStyle = g.strokeStyle = PAPER;
   g.fill(new Path2D('M0 0H.6V.13H0ZM0 .24H.6V.37H0ZM.02 .52H.22L.56 1H.35L.02 .6Z'));
   g.lineWidth = 0.14;
   g.stroke(new Path2D('M.04 .065H.16C.34 .065 .42 .16 .42 .3C.42 .46 .33 .56 .16 .56H.02'));
   g.restore();
-  shape(new Path2D('M58 8H74V20H58Z'), PAPER, 3.4);
+  line(
+    [
+      [76, 0],
+      [76, 28],
+    ],
+    3,
+  );
+  shape(new Path2D('M71 27H81V51H71Z'), INK, 3.4);
 }
 /* A cup on a little swing, so that it can hang on the line like everything else. */
 function trophy() {
@@ -503,7 +518,7 @@ function letter() {
 const REWARDS = [
   ['shirt', 172, 156, shirt],
   ['pouch', 120, 158, pouch],
-  ['coin', 132, 144, coin],
+  ['notes', 152, 144, notes],
   ['trophy', 128, 160, trophy],
   ['certificate', 164, 146, certificate],
   ['letter', 126, 90, letter],
