@@ -94,11 +94,11 @@ export function buildPrograms() {
       'varying vec2 v,g;uniform vec3 uC0,uC1,uL0,uL1;uniform vec4 uP,uD;void main(){float M=sun(g),R=uP.x,h=R*.5,A=0.,m=R*.16;vec3 C=vec3(0.),B=mix(uC0,uC1,M),L=mix(uL0,uL1,M);for(int i=0;i<5;i++){float j=floor((v.y+m)/h)-float(i);if(j<0.||A>.99)break;float y=R+j*h+sin(uP.z*1.1+j*1.9)*m,x=mod(v.x+uD.x*(1.+j*.3)+sin(uP.z*.5+j*2.3)*R*.3+mod(j,2.)*R,2.*R)-R,d=length(vec2(x,v.y-y)),q=R-d,a=clamp(q*uP.w+.5,0.,1.);if(a>0.){float w=uP.y,l=min(min(abs(q-w*.5),abs(q-R*.3)),min(abs(q-R*.56),abs(q-R*.8)));C+=(1.-A)*a*mix(B,L,(1.-smoothstep(w*.5-.5/uP.w,w*.5+.5/uP.w,l))*uD.y);A+=(1.-A)*a;}}gl_FragColor=vec4(C,A)*uD.z*smoothstep(0.,uD.w*.45,uD.w-v.y);}',
     ['a'],
   );
-  // photographs as three-colour prints that turn back into the real picture when you point at them
+  // photographs printed in ink and red on paper. They turn back into the real picture when you point at them
   pShot = prog(
-    `attribute vec2 a;uniform vec4 uA;uniform vec2 uR,uP[4];varying vec2 v,w;void main(){v=uA.xy+a*uA.zw;w=a;vec2 p=mix(mix(uP[0],uP[1],a.x),mix(uP[2],uP[3],a.x),a.y);${PLACE}}`,
+    `attribute vec2 a;uniform vec4 uA;uniform vec2 uR,uP[4];varying vec2 v;void main(){v=uA.xy+a*uA.zw;vec2 p=mix(mix(uP[0],uP[1],a.x),mix(uP[2],uP[3],a.x),a.y);${PLACE}}`,
     INKP +
-      'uniform sampler2D uT;uniform vec3 uH;varying vec2 v,w;void main(){vec3 c=texture2D(uT,v).rgb;float l=dot(c,vec3(.3,.59,.11));vec2 g=mat2(.707,-.707,.707,.707)*(w*uH.yz);float d=(sin(g.x*3.1416)*sin(g.y*3.1416))*.13;vec3 p=mix(INK,RED,smoothstep(-.02,.02,l+d-.3));p=mix(p,PAPER,smoothstep(-.02,.02,l+d-.56));gl_FragColor=vec4(mix(p,c,uH.x),1.);}',
+      'uniform sampler2D uT;uniform float uH;varying vec2 v;void main(){vec3 c=texture2D(uT,v).rgb;float l=smoothstep(.02,.95,dot(c,vec3(.3,.59,.11)));gl_FragColor=vec4(mix(mix(mix(INK,RED,smoothstep(0.,.5,l)),PAPER,smoothstep(.4,.95,l)),c,uH),1.);}',
     ['a'],
   );
 }

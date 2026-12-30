@@ -117,12 +117,7 @@ function hang() {
       0.992 / now.album[0],
       (now.album[2] - 0.008) / now.album[1],
     );
-    gl.uniform3f(
-      p.uH,
-      o.hot,
-      clamp(H(o.p[2] - o.p[0], o.p[3] - o.p[1]) / 4.4, 20, 120),
-      clamp(H(o.p[4] - o.p[0], o.p[5] - o.p[1]) / 4.4, 20, 120),
-    );
+    gl.uniform1f(p.uH, o.hot);
     fill();
   }
 }
