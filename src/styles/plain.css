@@ -13,12 +13,18 @@
   background: #fff;
   color: #0d0d0d;
 }
-.flat .names,
 .flat .caps {
   display: none;
 }
+.flat .answers {
+  position: static;
+  width: auto;
+  height: auto;
+}
 .flat .ans {
   position: static;
+  padding: 0;
+  margin-top: 1.6em;
   visibility: visible;
 }
 .flat .faq .in {

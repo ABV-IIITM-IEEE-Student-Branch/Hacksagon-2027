@@ -6,7 +6,6 @@ import { prints } from './home/prints';
 import { tracks } from './home/tracks';
 import { dates } from './home/dates';
 import { prize } from './home/prize';
-import { masters } from './home/masters';
 import { sponsors } from './home/sponsors';
 import { faq } from './home/faq';
 import { register } from './home/register';
@@ -32,7 +31,6 @@ export const screens: Record<string, Screen> = {
   tracks,
   dates,
   prize,
-  masters,
   sponsors,
   faq,
   register,

@@ -12,6 +12,13 @@
 .live .mark {
   background: none;
 }
+.mark + .say {
+  bottom: calc(16% + var(--gap));
+}
+.soon {
+  left: 8vw;
+  bottom: calc(7% + var(--gap));
+}
 @media (max-aspect-ratio: 3/4) {
   .mark {
     left: 4vw;
@@ -21,11 +28,16 @@
   .mark + .say {
     left: 0;
     right: 0;
-    bottom: max(14%, calc(5% + var(--gap)));
+    bottom: calc(15% + var(--gap));
     font-size: min(4.2vw, 19px);
   }
   .mark + .say .l {
     margin: 0 auto;
+  }
+  .soon {
+    left: 0;
+    right: 0;
+    text-align: center;
   }
 }
 .num {
@@ -88,40 +100,79 @@
   display: inline-block;
   width: 0.37em;
 }
-.names {
-  left: 50%;
-  top: 50%;
-}
 .road {
-  left: 50%;
-  top: 40%;
+  top: 15.5%;
+  font-size: min(calc(var(--s) * 0.15), 13vw);
 }
-.road .big {
-  font-size: min(calc(var(--s) * 0.1), 9vw);
+/* the questions hang on a thread, like the pages in the menu. The answer comes on paper that the canvas draws into .answers */
+.asked {
+  top: max(12%, 78px);
 }
 .ask {
   left: 8vw;
   top: 35%;
 }
+.ask::before {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 1.2em;
+  bottom: 1.2em;
+  width: 3px;
+  background: #131313;
+}
 .ask button {
-  display: block;
-  padding: 0.1em 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0.18em 0;
+}
+.ask button::before {
+  content: '';
+  flex: none;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  border: 3px solid #131313;
+  background: #f4f2ee;
+  transform: scale(0.72);
+  transition: transform 0.2s;
+}
+.ask button:hover::before {
+  transform: scale(0.9);
+}
+.ask button[aria-expanded='true']::before {
+  background: radial-gradient(#b0121b 48%, #131313 50%, #131313 60%, #f4f2ee 62%);
+  transform: scale(1.12);
 }
 .ask .big {
   font-size: min(calc(var(--s) * 0.066), 9.4vw);
   line-height: 1.02;
 }
+.answers {
+  left: 51.5vw;
+  width: 31.5vw;
+  top: 33%;
+  height: 45%;
+}
 .ans {
-  position: absolute;
-  left: 54vw;
-  top: 39%;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: 0.75em;
+  padding: 0 2.2vw;
   font-weight: 700;
-  font-size: clamp(16px, 1.75vw, 28px);
-  line-height: 1.36;
+  font-size: clamp(16px, 1.8vw, 30px);
+  line-height: 1.4;
   visibility: hidden;
 }
 .ans.on {
   visibility: visible;
+}
+.ans h3 {
+  font-size: 3.3vw;
+  line-height: 0.95;
 }
 .sun {
   left: 50%;
@@ -136,6 +187,10 @@
 .sun .l {
   margin: 0 auto;
 }
+.signup {
+  font-size: min(calc(var(--s) * 0.108), 11.6vw);
+  line-height: 1;
+}
 .bye {
   left: 8vw;
   top: max(55.5%, calc(50% + 74px));
@@ -149,9 +204,6 @@
   line-height: 1.5;
 }
 @media (max-aspect-ratio: 1/1) {
-  .mj {
-    font-size: 10vw !important;
-  }
   .who {
     top: 67%;
   }
@@ -179,13 +231,25 @@
     top: 45%;
   }
   .ask .big {
-    font-size: min(calc(var(--s) * 0.055), 6.4vw);
+    font-size: min(calc(var(--s) * 0.055), 6vw);
+  }
+  .answers {
+    left: 52vw;
+    width: 42vw;
+    top: 36%;
+    height: 40%;
+  }
+  .ans h3 {
+    font-size: 4.4vw;
   }
 }
+.mid.cta {
+  top: auto;
+  bottom: calc(6.5% + var(--gap));
+  transform: none;
+  text-align: center;
+}
 @media (max-aspect-ratio: 3/4) {
-  .mj {
-    font-size: 17vw !important;
-  }
   .title {
     font-size: min(calc(var(--s) * 0.13), 21vw);
   }
@@ -201,23 +265,47 @@
   }
   .clock {
     top: 31%;
-    font-size: 38vw;
+    font-size: min(38vw, calc(var(--s) * 0.18));
   }
   .clocksay {
     left: 8vw;
     top: 47%;
   }
+  .asked {
+    font-size: min(calc(var(--s) * 0.11), 20vw);
+  }
   .ask {
-    top: 24%;
+    top: 24.5%;
+  }
+  .ask::before {
+    left: 9px;
+  }
+  .ask button {
+    gap: 16px;
+    padding: 0.14em 0;
+  }
+  .ask button::before {
+    width: 21px;
+    height: 21px;
+    border-width: 2.5px;
   }
   .ask .big {
-    font-size: min(calc(var(--s) * 0.044), 9vw);
+    font-size: min(calc(var(--s) * 0.042), 8.6vw);
     line-height: 1.06;
   }
+  .answers {
+    left: 9vw;
+    width: 82vw;
+    top: 64%;
+    height: 24.5%;
+  }
   .ans {
-    left: 14vw;
-    top: 65.5%;
-    font-size: clamp(15px, 4.1vw, 20px);
+    padding: 0 6vw;
+    gap: 0.5em;
+    font-size: clamp(14.5px, 4.1vw, 20px);
+  }
+  .ans h3 {
+    font-size: min(8.2vw, calc(var(--s) * 0.042));
   }
   .bye {
     top: max(54%, calc(50% + 70px));
@@ -234,14 +322,11 @@
     left: 8vw;
     right: auto;
   }
-  .mj {
-    top: 10.5% !important;
+  .road {
+    top: max(15%, 104px);
+    font-size: 17vw;
   }
-  .mjs {
-    top: 25.5% !important;
-  }
-  .cta {
-    bottom: auto;
-    top: 23%;
+  .purse {
+    top: 50%;
   }
 }

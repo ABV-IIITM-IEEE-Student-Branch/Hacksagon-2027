@@ -133,6 +133,26 @@ section {
 .live .t {
   color: transparent;
 }
+/* a wooden plate with red ends, like the rods the papers hang from: where a click leads somewhere important */
+.plate {
+  display: inline-block;
+  padding: 0.62em calc(1.15em + 11px) 0.68em;
+  font-weight: 700;
+  font-size: clamp(min(15px, 4.1vw), 1.2vw, 20px);
+  line-height: 1.2;
+  text-align: center;
+  color: #131313;
+  border: 3px solid #131313;
+  background:
+    linear-gradient(#b0121b, #b0121b) 0 0/11px 100% no-repeat,
+    linear-gradient(#b0121b, #b0121b) 100% 0/11px 100% no-repeat,
+    #f4f2ee;
+  box-shadow: 0 0 0 2px #f4f2ee;
+}
+.plate:hover {
+  color: #fff;
+  background: #b0121b;
+}
 a:focus-visible,
 button:focus-visible,
 li:focus-visible {

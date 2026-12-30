@@ -91,7 +91,7 @@ const outside = site.register ? { target: '_blank', rel: 'noopener' } : {};
   </Screen>
 
   <Screen name="prize" ground="red" height={2.5} stop={{ id: 'prizes', at: 0.6 }}>
-    <div class="at mid">
+    <div class="at mid purse">
       <p class="big l t" data-hue="red" data-text="2.5L+" style="font-size:min(calc(var(--s)*.245),25vw)">
         <Rupee />
         2.5L+
@@ -102,36 +102,15 @@ const outside = site.register ? { target: '_blank', rel: 'noopener' } : {};
     </div>
   </Screen>
 
-  <Screen name="masters" ground="paper" height={2.4} stop={{ id: 'mentors', at: 0.7 }}>
-    <h2 class="at big title left mj" style="top:max(11.5%,78px);font-size:min(calc(var(--s)*.155),12vw)">
-      <Lines of={['Mentors', 'and judges']} />
-    </h2>
-    <p class="at say left mjs" style="top:42.5%">
-      <Lines of={['Their names go up here first.']} />
-    </p>
-    <p class="at names say" aria-hidden="true">
-      {[0, 1, 2, 3].map((i) => (
-        <span class="l t" data-on="0" data-id={`m${i}`}>
-          Soon
-        </span>
-      ))}
-    </p>
-  </Screen>
-
   <Screen name="sponsors" height={3.2} stop={{ id: 'sponsors', at: 0.8 }}>
-    <h2 class="at big title mid" style="top:15.5%;font-size:min(calc(var(--s)*.15),13vw)">
+    <h2 class="at big title mid road">
       <Lines of={['Sponsors']} />
     </h2>
-    <ul class="at road">
-      {['Title', 'Platinum', 'Diamond', 'Gold', 'Silver', 'Partners'].map((tier, i) => (
-        <li class="big l t" data-on="0" data-id={`s${i}`}>
-          {tier}
-        </li>
-      ))}
-    </ul>
-    <a class="at say left low cta" href={`mailto:${site.email}?subject=Sponsoring%20Hacksagon%202027`}>
-      <Lines of={['Put your name on a banner']} />
-    </a>
+    <p class="at mid low cta">
+      <a class="plate" href="/sponsors">
+        Put your name on a banner
+      </a>
+    </p>
   </Screen>
 
   <Screen name="faq" ground="red" class="faq" height={2.4} stop={{ id: 'questions', at: 0.5 }}>

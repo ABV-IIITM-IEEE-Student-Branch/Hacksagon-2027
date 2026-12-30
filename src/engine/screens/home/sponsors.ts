@@ -1,177 +1,165 @@
+import { RECT } from '../../draw/sheet';
 import { min, sin } from '../../maths';
+import type { Stage } from '../../stage';
 import { INK, RED, type Screen } from '../../types';
 import { stars } from '../kit';
 
-/** Banners along the road: which line of text, size, side, and how far down the road. */
-const tiers: [string, number, number, number][] = [
-  ['s5', 1, 0, -900],
-  ['s4', 1.05, 1, -1500],
-  ['s3', 1.15, 0, -2100],
-  ['s2', 1.3, 1, -2750],
-  ['s1', 1.45, 0, -3400],
-];
+/** The banners along the road, from the first you pass to the last before the gate. Their words are drawings on the sheet, see tools/drawings/signs.js. */
+const WORDS = ['signPartners', 'signSilver', 'signGold', 'signDiamond', 'signPlatinum', 'signTitle'];
 
-/** Top-to-bottom order of tier banners on narrow portrait screens. */
-const mobileTiers = ['s0', 's1', 's2', 's3', 's4', 's5'];
+/** The road. Wide windows have a pair of banners for every word, phones one at a time, left and right in turn, because two would not leave room between them.
+    half: from the middle of the road to a pole. long, wide: the cloth. step: from one banner to the next. far: where the first one stands. way: how far we travel. */
+const WIDE = {
+  k: 1,
+  half: 560,
+  ground: 380,
+  pole: 660,
+  long: 400,
+  wide: 208,
+  step: 640,
+  far: -800,
+  way: 3500,
+};
+const TALL = {
+  k: 1.5,
+  half: 285,
+  ground: 350,
+  pole: 580,
+  long: 400,
+  wide: 180,
+  step: 520,
+  far: -230,
+  way: 2750,
+};
 
-/** down the road of banners towards the sun */
+const EYE = 1200;
+/** The middle of the road at the horizon, one unit in pixels, and the road itself. Set once in every frame. */
+let hx = 0,
+  hy = 0,
+  k = 1,
+  road = WIDE;
+
+/** A cloth that waves on its pole. e0, e1: from which height to which, 0 its top and 1 its foot. m: a margin round it. */
+const wave = (
+  G: Stage,
+  col: string,
+  x: number,
+  y: number,
+  s: number,
+  dir: number,
+  e0: number,
+  e1: number,
+  m: number,
+  z: number,
+  at: number,
+) =>
+  G.cloth(
+    col,
+    e1 - e0 > 0.5 ? 10 : 1,
+    (j: number, o: number[]) => {
+      const e = e0 + ((e1 - e0) * j) / (e1 - e0 > 0.5 ? 10 : 1),
+        blow = sin(G.t * 2.1 - e * 4 + z * 0.01) * 12 * s * e,
+        pole = x - dir * m + blow * 0.25,
+        free = x + dir * (road.wide * s + m) + blow;
+      o[0] = min(pole, free);
+      o[2] = pole + free - o[0];
+      o[1] = o[3] = y + (road.long * e + (j ? m / s : -m / s) * (m ? 1 : 0)) * s;
+    },
+    at,
+  );
+
+const banner = (G: Stage, word: string, side: number, z: number) => {
+  if (z > EYE * 0.72 || z < -7200) return;
+  const s = (k * EYE) / (EYE - z),
+    { u } = G,
+    x = hx + side * road.half * s,
+    foot = hy + road.ground * s,
+    top = foot - road.pole * s,
+    dir = -side,
+    cloth = x + dir * 9 * s,
+    y = top + 26 * s,
+    fade = G.clamp((-z - 500) / 9000),
+    d = z * u;
+  if (x - road.wide * s > G.w || x + road.wide * s < 0) return;
+  G.style(fade, 1, 1);
+  G.box('ink', x - 5.5 * s, top - 8 * s, 11 * s, foot - top + 8 * s, d - 3);
+  G.box('paper', x - 1.8 * s, top - 4 * s, 3.6 * s, foot - top, d - 2.9);
+  // the bar that holds the cloth open, and its red knobs
+  G.box('ink', min(x, x + dir * (road.wide + 22) * s), y - 9 * s, (road.wide + 22) * s, 7 * s, d - 2);
+  G.box('red', x - 9 * s, top - 14 * s, 18 * s, 14 * s, d - 1);
+  G.box('red', x + dir * (road.wide + 20) * s - 5 * s, y - 13 * s, 10 * s, 15 * s, d - 1);
+  wave(G, 'ink', cloth, y, s, dir, 0, 1, 4.5 * s, z, d);
+  wave(G, 'paper', cloth, y, s, dir, 0, 1, 0, z, d + 0.3);
+  G.style(fade);
+  wave(G, 'red', cloth, y, s, dir, 0.075, 0.11, 0, z, d + 0.6);
+  wave(G, 'red', cloth, y, s, dir, 0.865, 0.9, 0, z, d + 0.6);
+  const e = 0.485,
+    blow = sin(G.t * 2.1 - e * 4 + z * 0.01) * 12 * s * e;
+  G.put(
+    word,
+    cloth + (dir * road.wide * s) / 2 + blow * 0.62,
+    y + road.long * e * s,
+    d + 0.9,
+    (road.wide * 0.8 * s) / (RECT.signPlatinum[6] / RECT.signPlatinum[8]),
+  );
+};
+
+/** down the road of banners, through the gate, towards the sun */
 export const sponsors: Screen = {
   rest: 0.8,
   points: [
-    // we ride behind it down the road, towards the sun at the end
-    [700, 870, 560, { at: 0 }],
-    [900, 720, 180, { at: 0 }],
-    [860, 636, -260, { at: 0, v: -0.05 }],
-    [690, 586, -700, { at: 0 }],
-    [600, 551, -1150, { at: 0 }],
-    [700, 526, -1600, { at: 0, v: 0.8 }],
-    [830, 501, -2050, { at: 0 }],
-    [800, 476, -2500, { at: 0 }],
-    [700, 451, -3000, { at: 0, v: 1.6 }],
-    [720, 426, -3800, { at: 0 }],
+    // we ride behind it down the road
+    [1010, 1010, 300, { at: 0, N: [1240, 980, 260] }],
+    [985, 800, 60, { at: 0, N: [1130, 810, 40] }],
+    [860, 672, -340, { at: 0, v: -0.05, N: [880, 700, -340] }],
+    [690, 606, -800, { at: 0, N: [610, 630, -800] }],
+    [600, 560, -1300, { at: 0, N: [520, 575, -1300] }],
+    [700, 530, -1800, { at: 0, v: 0.8, N: [700, 536, -1800] }],
+    [830, 506, -2300, { at: 0, N: [860, 510, -2300] }],
+    [800, 484, -2800, { at: 0, N: [820, 486, -2800] }],
+    [700, 462, -3300, { at: 0, v: 1.6, N: [690, 464, -3300] }],
+    [720, 432, -4100, { at: 0 }],
     [820, 345, -4300, { at: 0.3 }],
   ],
-  suns: [{ ground: INK, sun: RED, x: 720, y: 424, r: 58, z: -6000, ball: [-0.4, 0.1], swell: [1.9, 2.5] }],
+  suns: [{ ground: INK, sun: RED, x: 720, y: 424, r: 58, z: -6600, ball: [-0.4, 0.1], swell: [1.9, 2.5] }],
   draw(G) {
-    const { Y, u, t, q } = G,
-      f = 1200,
-      go = G.clamp((q + 0.35) / 2.3) * 2900,
-      hx = G.w / 2,
-      hy = Y(424),
-      P = (x: number, y: number, z: number) => {
-        const s = f / (f - z);
-        return [hx + x * u * s, hy + y * u * s, s];
-      };
+    const { u, q } = G,
+      go = G.clamp((q + 0.35) / 2.3);
+    road = G.tall ? TALL : WIDE;
+    k = u * road.k;
+    hx = G.w / 2;
+    hy = G.Y(424);
     stars(G, 40, 20, 420, 0.8);
-    if (G.tall) {
-      // Portrait screens: stack the sponsor flags cleanly in one vertical column
-      // below "Put your name on a banner", with the dragon and road behind them.
-      G.style(0.3);
-      for (const s of [-1, 1]) {
-        const a = P(s * 240, 420, 500),
-          b = P(s * 240, 420, -7000);
-        G.rope('paper', a[0], a[1], b[0], b[1], 2 * u, -7400 * u);
-      }
-      const w = min(G.w * 0.62, 280),
-        topY = G.h * 0.3,
-        zoneH = G.h * 0.48,
-        step = zoneH / mobileTiers.length,
-        h = min(48, step * 0.72),
-        x0 = hx - w / 2,
-        edge = 3 * u,
-        poleX = x0 - 10 * u,
-        stripe = 8 * u;
-      G.style(0.25, 1, 1);
-      G.box('ink', poleX - 2.5 * u, topY - 10 * u, 5 * u, zoneH - (step - h) + 22 * u, -24 * u);
-      G.box('paper', poleX - 0.8 * u, topY - 10 * u, 1.6 * u, zoneH - (step - h) + 22 * u, -23 * u);
-      const show = G.clamp((q + 0.3) / 0.35);
-      for (let i = 0; i < mobileTiers.length; i++) {
-        const id = mobileTiers[i],
-          y0 = topY + i * step,
-          sway = sin(t * 1.9 - i * 0.65) * 4 * u,
-          left = x0 + sway * 0.25,
-          right = x0 + w + sway * 0.25,
-          z = -20;
-        G.style(0, show, 1);
-        G.box('ink', left - edge, y0 - edge, w + edge * 2, h + edge * 2, z * u);
-        G.box('paper', left, y0, w, h, (z + 0.5) * u);
-        G.box('red', left, y0, stripe, h, (z + 1) * u);
-        G.box('red', right - stripe, y0, stripe, h, (z + 1) * u);
-        G.rope('paper', poleX, y0 + h * 0.25, left, y0 + h * 0.25, 1.6 * u, (z - 0.5) * u);
-        G.rope('paper', poleX, y0 + h * 0.75, left, y0 + h * 0.75, 1.6 * u, (z - 0.5) * u);
-        const word = G.word(id);
-        if (word) {
-          word.free = [left + w / 2, y0 + h / 2];
-          word.scale = min(((w - stripe * 2) * 0.8) / word.w, (h * 0.64) / word.h);
-          word.show = show;
-        }
-      }
-      const gateY = G.h * 0.94,
-        gateK = min(G.w / 420, 0.85);
-      G.style(0.15, 1, 1);
-      G.put('gate', hx, gateY, -1200 * u, 1.05 * gateK, 0, 1, 0.5, 1);
-      G.style();
-      return;
-    }
+    // the road: two edges that meet at the horizon, and boards that pass below us
+    const edge = road.half * 0.62,
+      way = go * road.way;
     G.style(0.35);
-    for (const s of [-1, 1]) {
-      const a = P(s * 330, 380, 500),
-        b = P(s * 330, 380, -7000);
-      G.rope('paper', a[0], a[1], b[0], b[1], 2 * u, -7400 * u);
-    }
+    for (const s of [-1, 1])
+      G.rope(
+        'paper',
+        hx + s * edge * k * 1.8,
+        hy + road.ground * k * 1.8,
+        hx + s * edge * k * 0.14,
+        hy + road.ground * k * 0.14,
+        2 * u,
+        -7400 * u,
+      );
     for (let i = 0; i < 16; i++) {
-      const z = 420 - ((i * 330 - ((go * 1.0) % 330) + 5280) % 5280),
-        a = P(-330, 380, z),
-        b = P(330, 380, z);
+      const z = 420 - ((i * 330 - (way % 330) + 5280) % 5280),
+        s = (k * EYE) / (EYE - z);
       G.style(G.clamp(0.3 - z / 5200));
-      G.rope('paper', a[0], a[1], b[0], b[1], 2.6 * u * a[2], -7390 * u);
+      G.box('paper', hx - edge * s, hy + road.ground * s, 2 * edge * s, 2.4 * s, -7390 * u);
     }
-    const flag = (id: string, size: number, side: number, z: number, label: boolean) => {
-      if (z > 860 || z < -6400) return false;
-      const a = G.clamp((860 - z) / 60),
-        [px, py, s] = P(side * (520 + 40 * size), 380, z),
-        top = P(side * (520 + 40 * size), 380 - 640 * size, z),
-        k = s * u,
-        w = 200 * size * k,
-        h = 390 * size * k;
-      G.style(G.clamp(-z / 9000), a, 1);
-      G.box('ink', px - 5 * k, top[1], 10 * k, py - top[1], (z - 2) * u);
-      G.box('paper', px - 1.6 * k, top[1], 3.2 * k, py - top[1], (z - 1) * u);
-      const x0 = px - side * 6 * k,
-        y0 = top[1] + 18 * k,
-        dir = -side,
-        cl = (m: number, col: string, zz: number) =>
-          G.cloth(
-            col,
-            10,
-            (j: number, o: number[]) => {
-              const e = j / 10,
-                r = sin(t * 2.1 - e * 4 + z * 0.01) * 13 * k * e;
-              o[0] = x0 - m + r * 0.3;
-              o[2] = x0 + dir * w + dir * m + r;
-              if (dir < 0) {
-                const c = o[0];
-                o[0] = o[2];
-                o[2] = c + 2 * m;
-              }
-              o[1] = o[3] = y0 - m + (h + 2 * m) * e;
-            },
-            zz * u,
-          );
-      cl(4 * k, 'ink', z);
-      cl(0, 'paper', z + 0.5);
-      G.style(G.clamp(-z / 9000), a);
-      G.box('red', min(x0, x0 + dir * w), y0 + h * 0.1, w, h * 0.035, (z + 1) * u);
-      G.box('red', min(x0, x0 + dir * w), y0 + h * 0.82, w, h * 0.035, (z + 1) * u);
-      const word = label && G.word(id);
-      if (word) {
-        word.free = [x0 + (dir * w) / 2 + sin(t * 2.1 - 2 + z * 0.01) * 5 * k, y0 + h * 0.47];
-        word.scale = (w * 0.8) / word.w;
-        word.show = a * G.clamp((z + 5200) / 900);
-      }
-      return true;
-    };
-    for (const [id, size, left, z0] of tiers) {
-      const z = z0 + go;
-      const seen = flag(id, size, left ? -1 : 1, z, true);
-      flag(id, size, left ? 1 : -1, z - 40, false);
-      if (!seen) {
-        const w = G.word(id);
-        if (w) w.show = 0;
-      }
+    for (let i = 0; i < WORDS.length; i++) {
+      const z = road.far - i * road.step + way;
+      if (G.tall) banner(G, WORDS[i], i % 2 ? 1 : -1, z);
+      else for (const side of [-1, 1]) banner(G, WORDS[i], side, z - (side > 0 ? 60 : 0));
     }
-    {
-      const z = -4700 + go,
-        [px, py, s] = P(0, 380, z);
-      G.style(G.clamp(-z / 12000), 1, 1);
-      G.put('gate', px, py, z * u, 3.1 * s * u, 0, 1, 0.5, 1);
-      const w = G.word('s0');
-      if (w) {
-        w.free = [px, py - 3.1 * 205 * s * u];
-        w.scale = min(1.2, s * 1.5);
-        w.show = G.clamp((z + 4300) / 700);
-      }
-    }
+    // the gate stands behind the last banner
+    const z = road.far - WORDS.length * road.step - 500 + way,
+      s = (k * EYE) / (EYE - z);
+    G.style(G.clamp(-z / 12000), 1, 1);
+    G.put('gate', hx, hy + road.ground * s, z * u, 2.5 * s, 0, 1, 0.5, 1);
     G.style();
   },
 };
