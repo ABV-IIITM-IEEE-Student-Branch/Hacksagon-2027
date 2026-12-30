@@ -3,14 +3,48 @@ import Page from '../layouts/Page.astro';
 import Screen from '../components/Screen.astro';
 import Lines from '../components/Lines.astro';
 import LogoItem from '../components/LogoItem.astro';
+import Reader from '../components/Reader.astro';
 import NextPage from '../components/NextPage.astro';
-import { site } from '../content/site';
-import { whySponsor, sponsorBenefits, tiers, tierNote, latest, earlier } from '../content/sponsors';
+import { site, writeTo } from '../content/site';
+import {
+  earlier,
+  latest,
+  openHand,
+  perks,
+  perksNote,
+  reach,
+  sponsorBenefits,
+  tiers,
+  whySponsor,
+} from '../content/sponsors';
+
+const leaves = import.meta.glob<string>('../pictures/sponsor-brochure/*.webp', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+const brochure = Object.keys(leaves)
+  .sort()
+  .map((file) => leaves[file]);
+
+// a row of the table: a dot for every package that has it, or words
+const cells = (upTo: (typeof perks)[number]['list'][number][1]) =>
+  typeof upTo === 'number'
+    ? tiers.map((_, i) => ({ yes: i < upTo, word: '', span: 1 }))
+    : [
+        ...upTo.map(([word, span = 1]) => ({ yes: true, word, span })),
+        ...Array.from({ length: tiers.length - upTo.reduce((all, [, span = 1]) => all + span, 0) }, () => ({
+          yes: false,
+          word: '',
+          span: 1,
+        })),
+      ];
+const letter = writeTo('Sponsoring Hacksagon 2027');
 ---
 
 <Page
   title="Sponsors, Hacksagon 2027"
-  description="Why sponsor Hacksagon 2027, packages in INR and USD, partner categories, and the companies that have backed it so far."
+  description="Why sponsor Hacksagon 2027, what each package holds, open collaborations, the brochure, and the companies that have backed it so far."
   ground="paper"
   reading
 >
@@ -23,53 +57,102 @@ import { whySponsor, sponsorBenefits, tiers, tierNote, latest, earlier } from '.
     </p>
   </Screen>
 
+  <Screen name="s-why" inner="hung">
+    <h2 class="big title">
+      <Lines of={['Why sponsor us']} />
+    </h2>
+    <p class="lead" data-p style="max-width:34em">
+      {whySponsor}
+    </p>
+    <ul class="figures">
+      {reach.map(({ figure, of }) => (
+        <li>
+          <span class="big l t">{figure}</span>
+          <p class="say" data-p>
+            {of}
+          </p>
+        </li>
+      ))}
+    </ul>
+    <ul class="paper roll benefits">
+      {sponsorBenefits.map(({ title, text }) => (
+        <li>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ul>
+  </Screen>
+
   <Screen name="s-tiers" inner="hung">
-    <div class="paper roll why-sponsor">
-      <h3>Why sponsor us</h3>
-      <div class="why-copy">
-        {whySponsor.map((line) => (
-          <p>{line}</p>
+    <h2 class="big title">
+      <Lines of={['Five packages']} />
+    </h2>
+    <div class="paper roll packages">
+      <table>
+        <thead>
+          <tr>
+            <td></td>
+            {tiers.map(({ name, inr, usd }) => (
+              <th scope="col">
+                <b>{name}</b> <span>{inr}</span> <span>{usd}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        {perks.map(({ group, list }) => (
+          <tbody>
+            <tr>
+              <th scope="rowgroup" colspan={tiers.length + 1}>
+                {group}
+              </th>
+            </tr>
+            {list.map(([perk, upTo]) => (
+              <tr>
+                <th scope="row">{perk}</th>
+                {cells(upTo).map(({ yes, word, span }) => (
+                  <td colspan={span > 1 ? span : undefined}>
+                    {word || (yes ? <i role="img" aria-label="Yes" /> : <span class="hush">No</span>)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
         ))}
-      </div>
-      <ul class="benefits">
-        {sponsorBenefits.map(({ title, text }) => (
-          <li>
-            <strong>{title}</strong>
-            <span>{text}</span>
+      </table>
+      <p class="fine">{perksNote}</p>
+    </div>
+  </Screen>
+
+  <Screen name="s-hand" inner="hung hand">
+    <h2 class="big title">
+      <Lines of={openHand.title} />
+    </h2>
+    <div>
+      <p class="lead" data-p>
+        {openHand.text}
+      </p>
+      <ul>
+        {openHand.ideas.map((idea) => (
+          <li class="say" data-p>
+            {idea}
           </li>
         ))}
       </ul>
+      <a class="plate" href={letter}>
+        Plan it with us
+      </a>
     </div>
+  </Screen>
 
-    <h2 class="big title sub-head">
-      <Lines of={['Five ways to join in']} />
+  <Screen name="s-book" inner="hung">
+    <h2 class="big title">
+      <Lines of={['The brochure']} />
     </h2>
-    <div class="tiers">
-      {tiers.map(({ name, price, gets }, i) => (
-        <article class="paper tier" style={`--i:${i}`}>
-          <h3>{name}</h3>
-          <p class="tier-price">{price}</p>
-          <ul>
-            {gets.map((line) => (
-              <li>{line}</li>
-            ))}
-          </ul>
-        </article>
-      ))}
-    </div>
-    <p class="say tier-note" data-p>
-      {tierNote}
-    </p>
-
-    <p class="asks lead">
-      <a class="u" href={`mailto:${site.email}?subject=Sponsoring%20Hacksagon%202027`}>
-        <Lines of={['Write to us about 2027']} />
-      </a>
-      <a class="u" href={site.sponsorBrochure} target="_blank" rel="noopener">
-        <Lines of={['2027 sponsorship brochure (PDF)']} />
-      </a>
-      <a class="u" href={site.sponsorBrochureLow} target="_blank" rel="noopener">
-        <Lines of={['Compressed brochure (PDF)']} />
+    <Reader title="Preview of the sponsorship brochure 2027" pages={brochure} />
+    <p class="after">
+      <a class="plate" href={site.sponsorBrochure} target="_blank" rel="noopener">
+        Open the PDF
       </a>
     </p>
   </Screen>
@@ -95,7 +178,7 @@ import { whySponsor, sponsorBenefits, tiers, tierNote, latest, earlier } from '.
     </div>
     <div class="paper roll">
       <h3>Earlier editions</h3>
-      <ul class="logos" style="margin-top:30px">
+      <ul class="logos many">
         {earlier.map((logo) => (
           <LogoItem logo={logo} />
         ))}

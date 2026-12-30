@@ -1,27 +1,33 @@
-import { floor } from '../maths';
+import type { Stage } from '../stage';
 import { INK, PAPER, type Screen } from '../types';
-import { flock, hills, lantern, lights, middle, pass, stars } from './kit';
+import { beside, flock, hills, lantern, lights, middle, pass, stars } from './kit';
+import { leafThrough } from './reader';
 
 export const open: Screen = {
   intro: 2.8,
   rest: 0.3,
+  // behind the gate from the right, out at its left, and up to the sun
   points: [
-    [1060, 470, -4600, { N: [980, 480, -4600] }],
-    [1060, 500, -3000, { N: [980, 500, -3000] }],
-    [1060, 560, -1500, { N: [980, 540, -1500] }],
-    [1060, 620, -640, { N: [980, 580, -640] }],
-    [1056, 640, -70, { N: [975, 600, -70] }],
-    [985, 660, 210, { N: [860, 650, 160] }],
-    [820, 650, 300, { N: [560, 680, 220] }],
-    [620, 590, 230, { N: [250, 640, 180] }],
-    [500, 480, 70, { N: [120, 530, 60] }],
-    [560, 372, -50, { N: [230, 420, -20] }],
-    [690, 330, 30, { N: [390, 372, 30] }],
-    [770, 338, 80, { v: 0, look: [1, 0.06, 0.1], N: [470, 372, 80] }],
-    [782, 322, 85, { v: 0.5, look: [1, 0.06, 0.1], N: [482, 358, 85] }],
-    [1000, 330, 200],
-    [1240, 480, 300, { at: 0.15 }],
-    [1420, 640, 260, { at: 0.4 }],
+    [1500, 330, -3600],
+    [1200, 260, -2600],
+    [900, 360, -1700],
+    [1250, 520, -1000],
+    [1560, 600, -480],
+    [1600, 645, -270, { P: [450, 640, -260] }],
+    [1440, 640, -250, { P: [370, 642, -250] }],
+    [1240, 596, -250, { P: [292, 612, -250] }],
+    [1040, 626, -250, { P: [216, 634, -250] }],
+    [840, 640, -240, { P: [140, 640, -230] }],
+    [660, 612, -170, { P: [68, 604, -160] }],
+    [545, 530, -70, { P: [34, 526, -60] }],
+    [530, 422, 10, { P: [46, 440, 10] }],
+    [616, 344, 60, { P: [104, 386, 60] }],
+    [770, 338, 85, { v: 0, look: [1, 0.06, 0.1], P: [176, 372, 85] }],
+    [782, 322, 90, { v: 0.5, look: [1, 0.06, 0.1], P: [184, 358, 90] }],
+    [1000, 330, 200, { P: [270, 350, 180] }],
+    [1240, 480, 300, { at: 0.15, P: [352, 420, 250] }],
+    [1440, 660, 260, { at: 0.4, P: [390, 560, 230] }],
+    [1600, 760, 120, { at: 0.7, P: [410, 700, 120] }],
   ],
   suns: [
     {
@@ -37,68 +43,37 @@ export const open: Screen = {
   ],
   draw(G) {
     const { X, Y, u, t } = G;
-    if (G.ground() !== PAPER) return;
-    hills(G, Y(905), 0.8, -4000, 0.8, t * 1.6);
+    if (G.ground() === PAPER) hills(G, Y(905), 0.8, -4000, 0.8, t * 1.6);
     flock(G, 3, Y(200), 0.3, -1);
-    G.style();
+    G.style(0, 1, G.ground() === INK ? 1 : 0);
     const x = X(G.tall ? 980 : 1060),
       y = Y(G.tall ? 770 : 894),
       k = (G.tall ? 1.6 : 2.02) * u;
     G.put('gate', x, y, -60 * u, k, 0, 1, 0.5, 1);
     for (const s of [-1, 1])
       lantern(G, x + s * 118 * k, y - 214 * k, -58, ((0.5 * k) / u) * 0.62 * u, s + 1, false);
+    G.style();
     pass(G, 'cloud', 0.7, 1.7, 420, 660, 420, 80);
   },
 };
 
-export const tiers: Screen = {
-  points: (P) => {
-    const h = P.all('.title .l')[0],
-      b = P.all('.tier'),
-      c = P.tall ? 2 : 5,
-      l = [P.pin(h, 1.35, -0.9, 60)];
-    b.forEach((e, i) => {
-      const r = floor(i / c) % 2;
-      l.push(
-        P.pin(
-          e,
-          r ? 0.3 : 0.55,
-          P.tall ? 1.0 : 1.05,
-          i % 2 ? 120 : -150,
-          i % c === 0 ? { v: true, early: 0.1 } : {},
-        ),
-      );
-    });
-    const z = b[b.length - 1];
-    l.push(P.pin(z, 1.5, 1.1, 90), P.pin(z, 1.1, P.tall ? 1.5 : 1.75, -100));
-    return l;
-  },
-  draw(G) {
-    if (middle(G)) stars(G, 60, 0, 900, 0.8);
-    lights(G, 26, () => 0.8, 61);
-  },
+/** Night with paper lanterns, behind everything there is to read. */
+const night = (seed: number) => (G: Stage) => {
+  if (middle(G)) stars(G, 60, 0, 900, 0.8);
+  lights(G, 28, () => 0.8, seed);
 };
 
+/** A stretch of the page the dragon passes at the side: 0 on the right, 1 on the left. */
+const read = (side: number, seed: number): Screen => ({
+  points: (P) => beside(P, P.all('.in'), side),
+  draw: night(seed),
+});
+
+export const why = read(0, 61);
+export const tiers = read(1, 71);
+export const hand = read(0, 77);
+export const book: Screen = { ...read(1, 79), wire: leafThrough };
 export const wall: Screen = {
-  points: (P) => {
-    const h = P.all('.title .l')[0],
-      b = P.all('.roll'),
-      l = [P.pin(h, 1.5, 0.1, 60, { v: true, early: 0.2 })];
-    b.forEach((e) => {
-      l.push(
-        P.pin(e, 1.03, 0.06, -170),
-        P.pin(e, 1.055, 0.3, 40),
-        P.pin(e, 0.97, 0.55, -190),
-        P.pin(e, 0.4, 0.8, -230),
-        P.pin(e, -0.05, 0.9, -40, { v: true, early: 0.1 }),
-        P.pin(e, 0.12, 1.05, 130),
-        P.pin(e, 0.5, 1.09, 100),
-      );
-    });
-    return l;
-  },
-  draw(G) {
-    if (middle(G)) stars(G, 60, 0, 900, 0.8);
-    lights(G, 30, () => 0.8, 83);
-  },
+  points: (P) => beside(P, P.all('.roll'), 0, true),
+  draw: night(83),
 };
