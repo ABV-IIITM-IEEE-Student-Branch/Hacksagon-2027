@@ -779,10 +779,6 @@ function petal() {
     3,
   );
 }
-function spark() {
-  g.fillStyle = RED;
-  g.fill(new Path2D('M24 2L28 19L46 24L28 29L24 46L20 29L2 24L20 19Z'));
-}
 function enso() {
   const n = 70,
     L = [],
@@ -1034,7 +1030,6 @@ const PEOPLE = [
   ['bamboo', 68, 520, bambooStalk],
   ['leaves', 220, 190, bambooLeaves],
   ['petal', 40, 40, petal],
-  ['spark', 48, 48, spark],
   ['enso', 200, 200, enso],
   ['rod', 300, 38, rod],
   ...SEAL.map((_, i) => ['seal' + i, 150, 150, seal(i)]),

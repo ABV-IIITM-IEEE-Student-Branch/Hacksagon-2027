@@ -15,7 +15,7 @@ const SCALE = {
   pine: 0.7,
   bamboo: 0.76,
   leaves: 0.74,
-  boat: 0.84,
+  boat: 0.8,
   craneUp: 0.82,
   craneMid: 0.82,
   craneDown: 0.82,
@@ -23,28 +23,32 @@ const SCALE = {
   craneNeck: 0.82,
   koi: 0.8,
   koiWhisker: 0.78,
-  koiDragon: 0.78,
-  enso: 0.76,
-  cheer: 0.86,
+  koiDragon: 0.72,
+  enso: 0.72,
+  cheer: 0.82,
   rod: 0.8,
-  tTop: 0.92,
-  tDark: 0.92,
+  tTop: 0.88,
+  tDark: 0.88,
   tUnder: 0.8,
-  tWall: 0.92,
+  tWall: 0.88,
   tBase: 0.86,
   tDoor: 0.92,
   tGable: 0.92,
   spire: 0.86,
-  shirt: 0.94,
-  pouch: 0.94,
-  coin: 0.94,
-  medal: 0.94,
+  shirt: 0.88,
+  pouch: 0.88,
+  coin: 0.88,
+  trophy: 0.88,
+  certificate: 0.88,
   letter: 0.94,
 };
 const scaleOf = (name) => (name.startsWith('seal') ? 0.76 : (SCALE[name] ?? 1));
 
 /* Mountains and castle surfaces are laid edge to edge, so they keep their full box and get no paper edge. */
 const isSurface = (name) => name === 'ridge' || /^t[A-Z]/.test(name);
+
+/* Words painted on cloth. They get no paper edge either. */
+const isSign = (name) => name.startsWith('sign');
 
 const canvas = (width, height) => {
   const c = document.createElement('canvas');
@@ -153,7 +157,7 @@ function drawn([name, width, height, draw]) {
     name,
     scale,
     canvas: c,
-    edge: isSurface(name) ? 0 : 3.3,
+    edge: isSurface(name) || isSign(name) ? 0 : 3.3,
     whole: isSurface(name) || name === 'bamboo',
   };
 }
@@ -270,7 +274,7 @@ function makeSheet({ head, pagoda, cloud: cloudPicture }) {
   const items = [
     dragonHead(head),
     cloud(cloudPicture),
-    ...[...ANIMALS, ...PEOPLE, ...CASTLE, ...REWARDS].map(drawn),
+    ...[...ANIMALS, ...PEOPLE, ...CASTLE, ...REWARDS, ...signs()].map(drawn),
   ];
   return pack(items.map(trim));
 }
