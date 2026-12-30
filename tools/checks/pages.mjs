@@ -10,8 +10,10 @@ const look = `(() => {
   const texts = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT), range = document.createRange();
   while (texts.nextNode()) {
     if (!texts.currentNode.data.trim()) continue;
-    range.selectNodeContents(texts.currentNode);
-    if ([...range.getClientRects()].some((r) => r.width > 1 && (r.left < -1 || r.right > w + 1)))
+    // the pages of a brochure lie side by side in a strip you can swipe, so there the strip itself must fit
+    const strip = texts.currentNode.parentElement.closest('.leaves');
+    if (!strip) range.selectNodeContents(texts.currentNode);
+    if ([...(strip || range).getClientRects()].some((r) => r.width > 1 && (r.left < -1 || r.right > w + 1)))
       found.push('"' + texts.currentNode.data.trim().slice(0, 50) + '" leaves the window');
   }
   return found.concat(window.wrong.splice(0)).slice(0, 3);
