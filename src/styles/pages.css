@@ -99,9 +99,9 @@
   left: 47vw;
   top: max(14.5%, 104px);
   width: 38vw;
-  min-height: 66%;
+  min-height: 75%; /* the longest of them, so the dragon can hold them all */
   padding: calc(var(--s) * 0.05) 2.6vw calc(var(--s) * 0.085);
-  font-size: clamp(13.5px, min(1.16vw, 1.95vh), 18px);
+  font-size: clamp(13px, min(1.1vw, 1.83vh), 18px);
   line-height: 1.5;
   visibility: hidden;
 }
