@@ -3,7 +3,7 @@
 import { DL, first, grid, hi, hv, key, L0, NB, NF, NR, nv, quads, resetBatch, vtx } from './draw/batch';
 import { clamp, F32, H, mix, PI, ss } from './maths';
 import { look } from './now';
-import { ex, ey, f, gl, k0 } from './view';
+import { dpr, ex, ey, f, gl, k0 } from './view';
 import { FX, FY, FZ, HX, HY, HZ, M, PA, PM, PX, PY, PZ, step, UX, UY, UZ } from './path';
 
 /** The head is the team's drawing on a net of points that bulges like a relief. Made once, when the page starts. */
@@ -95,11 +95,12 @@ function blade(k: number) {
     dy = ey + (y + spot[4] * hw - ey) * w1 - sy;
   const l = Math.sqrt(dx * dx + dy * dy) || 1e-3,
     e = (l + 1.2) / l,
-    R = l / px;
+    R = l / px,
+    sharp = px * dpr;
   dx *= e;
   dy *= e;
-  vtx(sx + dx, sy + dy, zz, R * e, d, R, 0, -1, 0, px);
-  vtx(sx - dx, sy - dy, zz, -R * e, d, R, 0, -1, 0, px);
+  vtx(sx + dx, sy + dy, zz, R * e, d, R, 0, -1, 0, sharp);
+  vtx(sx - dx, sy - dy, zz, -R * e, d, R, 0, -1, 0, sharp);
 }
 
 /** Puts every slice of the body on the path, s being how far along it the head is. The body waves a little on the way. */
@@ -188,9 +189,32 @@ function skin(k: number) {
       r = R * k * e,
       w1 = f / (f - Math.min(f * 0.95, Z[j] + sz * r)),
       w2 = f / (f - Math.min(f * 0.95, Z[j] - sz * r)),
-      d = j * DL;
-    vtx(ex + (X[j] + sx * r - ex) * w1, ey + (Y[j] + sy * r - ey) * w1, Z[j], e, d, R, rho, brd[j], tan, px);
-    vtx(ex + (X[j] - sx * r - ex) * w2, ey + (Y[j] - sy * r - ey) * w2, Z[j], -e, d, R, rho, brd[j], tan, px);
+      d = j * DL,
+      sharp = px * dpr;
+    vtx(
+      ex + (X[j] + sx * r - ex) * w1,
+      ey + (Y[j] + sy * r - ey) * w1,
+      Z[j],
+      e,
+      d,
+      R,
+      rho,
+      brd[j],
+      tan,
+      sharp,
+    );
+    vtx(
+      ex + (X[j] - sx * r - ex) * w2,
+      ey + (Y[j] - sy * r - ey) * w2,
+      Z[j],
+      -e,
+      d,
+      R,
+      rho,
+      brd[j],
+      tan,
+      sharp,
+    );
   }
 }
 
