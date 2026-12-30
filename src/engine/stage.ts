@@ -63,8 +63,6 @@ export const G = {
   clamp,
   mix,
   ss,
-  sin: Math.sin,
-  pen: pen2,
   /** Filled by body(): a slice of the dragon on the screen, with its radius. */
   ring: { x: 0, y: 0, z: 0, r: 0, w: 1 },
   /** Anything a screen wants to remember between frames. Emptied when another page opens. */
@@ -242,14 +240,6 @@ export const G = {
     }
     G.style();
   },
-  /** Where a point in space lands in the window: x, y and how much bigger things are there. */
-  spot(x: number, y: number, z: number) {
-    const s = f / (f - Math.min(z, f * 0.93));
-    out[0] = ex + (x - ex) * s;
-    out[1] = ey + (y - ey) * s;
-    out[2] = s;
-    return out;
-  },
   /** A rope from one place to another, w pixels thick, hanging through by sag. */
   rope(col: string, x0: number, y0: number, x1: number, y1: number, w: number, z: number, sag = 0) {
     const n = sag ? 8 : 1;
@@ -338,7 +328,6 @@ export const G = {
   boxes: (name: string) => spots.get(G.i + name) || NONE,
   /** The number of a screen on this page, or -1. */
   find: (id: string) => SECTIONS.findIndex((s) => s.id === id),
-  data: () => secs[G.i].el.dataset,
   photos: () => now.photos,
   /** A line of text by its data-id. */
   word: (id: string) => words.find((t) => t.id === id),
@@ -346,7 +335,6 @@ export const G = {
   /** Every line of a screen. */
   words: (sec: number) => pages[sec + 1].list,
   ground: () => S.g,
-  sun: () => S,
 };
 
 export type Stage = typeof G;
