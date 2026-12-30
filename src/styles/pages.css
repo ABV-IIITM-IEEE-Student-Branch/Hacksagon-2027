@@ -30,22 +30,18 @@
 }
 .strips {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 64px 30px;
-  align-items: start;
-  margin-top: calc(var(--s) * 0.11);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--s) * 0.1) 5vw;
+  margin-top: calc(var(--s) * 0.09);
 }
 .strip {
-  padding: calc(var(--s) * 0.055) 17px calc(var(--s) * 0.07);
-  font-size: 15px;
+  padding: calc(var(--s) * 0.055) 2.2vw calc(var(--s) * 0.065);
+  font-size: clamp(15px, 1.2vw, 19px);
   line-height: 1.5;
 }
-.strip:nth-child(3n + 2) {
-  padding-bottom: calc(var(--s) * 0.13);
-}
 .strip h3 {
-  font-size: clamp(25px, 2.35vw, 38px);
-  margin-bottom: 0.45em;
+  font-size: clamp(28px, 2.9vw, 48px);
+  margin-bottom: 0.4em;
 }
 .whom {
   padding: calc(var(--s) * 0.06) 8vw calc(var(--s) * 0.26);
@@ -132,11 +128,6 @@
   margin-right: 0.58em;
   vertical-align: 0.08em;
 }
-@media (max-width: 1180px) {
-  .strips {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
 @media (max-aspect-ratio: 1/1) {
   .yr {
     font-size: 27vw;
@@ -208,15 +199,32 @@
     width: auto;
     margin-top: 0.7em;
   }
+  /* on phones the reasons share one long paper */
   .strips {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 58px 40px;
-    margin-left: 8px;
-    margin-right: 8px;
+    display: block;
+    margin-left: 6px;
+    margin-right: 6px;
   }
-  .strip,
-  .strip:nth-child(3n + 2) {
-    padding: 36px 13px 40px;
+  .strip {
+    padding: 24px 22px;
+    font-size: 16px;
+    box-shadow:
+      -4px 0 #131313,
+      4px 0 #131313;
+  }
+  .strip:first-child {
+    padding-top: 38px;
+  }
+  .strip:last-child {
+    padding-bottom: 42px;
+  }
+  .strip + .strip > h3 {
+    padding-top: 24px;
+    border-top: 1px solid rgb(19 19 19 / 0.22);
+  }
+  .strip:not(:first-child)::before,
+  .strip:not(:last-child)::after {
+    display: none;
   }
   .whom .big {
     font-size: 9.9vw;
@@ -970,29 +978,4 @@ a:hover .l.big,
   font-family: Montserrat, Arial, sans-serif;
   font-weight: 700;
   font-size: 0.8em;
-}
-/* narrow phones: thinner margins, then one column here too */
-@media (max-width: 400px) {
-  .strips {
-    column-gap: 26px;
-    margin-left: 6px;
-    margin-right: 6px;
-  }
-  .strip,
-  .strip:nth-child(3n + 2) {
-    padding-left: 9px;
-    padding-right: 9px;
-    font-size: 14px;
-  }
-}
-@media (max-width: 349px) {
-  .strips {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .strip,
-  .strip:nth-child(3n + 2) {
-    padding-left: 17px;
-    padding-right: 17px;
-    font-size: 15px;
-  }
 }

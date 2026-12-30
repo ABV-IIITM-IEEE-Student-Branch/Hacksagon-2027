@@ -1,6 +1,5 @@
-import { floor } from '../maths';
 import { INK, PAPER, type Point, type Screen } from '../types';
-import { flock, hills, lights, middle, pass, stars } from './kit';
+import { beside, flock, hills, lights, middle, pass, stars } from './kit';
 
 export const open: Screen = {
   intro: 2.8,
@@ -24,9 +23,11 @@ export const open: Screen = {
     [1216, 505, 40, { N: [1200, 600, 40] }],
     [1120, 545, 60, { v: 0, look: [-1, 0, 0.12], N: [1060, 612, 60] }],
     [1112, 522, 65, { v: 0.5, look: [-1, 0, 0.12], N: [1052, 596, 65] }],
-    [980, 560, 150],
-    [760, 690, 300, { at: 0.2 }],
-    [420, 760, 380, { at: 0.45 }],
+    // back below the title and out on the left, clear of the words
+    [960, 566, 20, { at: 0, P: [196, 600, -40] }],
+    [640, 600, -120, { at: 0, P: [96, 626, -110] }],
+    [260, 560, -140, { at: 0, P: [16, 620, -90] }],
+    [-140, 640, -40, { at: 0.1, P: [-34, 700, 0] }],
   ],
   suns: [
     {
@@ -52,24 +53,31 @@ export const open: Screen = {
 };
 
 export const years: Screen = {
+  // behind the first figures, round the corner of the last, and down the margin to the next year. Every other year the other way round
   points: (P) => {
-    const l: Point[] = [],
-      y = P.all('.yr');
-    y.forEach((e, i) => {
+    const l: Point[] = [];
+    P.all('.yr').forEach((e, i) => {
       const s = i % 2,
+        n = s ? -1 : 1,
         a = (q: number) => (s ? 1 - q : q),
-        side = s ? -1 : 1;
+        margin = (y: number, z: number) => {
+          const p = P.pin(e, 0, y, z);
+          p[0] = 720 + n * (P.tall ? 776 : 676);
+          l.push(p);
+        };
       l.push(
-        P.pin(e, a(-0.16), -0.05, P.tall ? -130 : 190),
-        P.pin(e, a(0.02), 0.42, 60, { n: side }),
-        P.pin(e, a(0.14), 0.72, -120, { n: side }),
-        P.pin(e, a(0.36), 0.98, 40, { v: true, early: 0.42, n: side }),
-        P.pin(e, a(0.58), 0.66, 80, { n: side }),
-        P.pin(e, a(0.66), 0.3, -110, { n: side }),
-        P.pin(e, a(0.88), 0.02, -40, { n: side }),
-        P.pin(e, a(1.12), -0.16, P.tall ? -50 : 120),
-        P.pin(e, a(P.tall ? 1.3 : 1.72), 0.06, P.tall ? -230 : 230),
+        P.pin(e, a(P.tall ? -0.1 : -0.2), 0.02, 20),
+        P.pin(e, a(0.05), 0.48, -70, { n }),
+        P.pin(e, a(0.27), P.tall ? 0.8 : 0.9, -75, { v: true, early: 0.3, n }),
+        P.pin(e, a(0.54), P.tall ? 0.8 : 1.1, 10, { n }),
+        P.pin(e, a(0.82), P.tall ? 0.76 : 1.04, 70, { n }),
+        P.pin(e, a(1.03), 0.68, 90, { n }),
+        P.pin(e, a(P.tall ? 1.08 : 1.12), 0.24, 80, { n }),
+        P.pin(e, a(P.tall ? 1.16 : 1.2), -0.2, 50),
       );
+      if (!P.tall) l.push(P.pin(e, a(1.7), -0.34, 0));
+      margin(P.tall ? 0.3 : 0.16, -40);
+      margin(P.tall ? 1.3 : 1.1, -90);
     });
     return l;
   },
@@ -80,37 +88,29 @@ export const years: Screen = {
 };
 
 export const why: Screen = {
-  points: (P) => {
-    const l: Point[] = [],
-      s = P.all('.strip');
-    s.forEach((e, i) => {
-      const row = floor(i / (P.tall ? 2 : P.pin(s[0], 0, 0, 0)[1] === P.pin(s[3], 0, 0, 0)[1] ? 6 : 3));
-      if (!i) l.push(P.pin(e, -0.32, 0.3, -60), P.pin(e, -0.2, 0.94, 30));
-      l.push(P.pin(e, row % 2 ? 0.1 : 0.5, 1.03, i % 2 ? -140 : 110, i === 0 ? { v: true } : {}));
-    });
-    return l;
-  },
+  points: (P) => beside(P, P.all('.strips')),
   draw(G) {
-    if (middle(G)) {
-      stars(G, 60, 0, 900, 0.8);
-    }
+    if (middle(G)) stars(G, 60, 0, 900, 0.8);
     lights(G, 34, () => 0.8, 21);
   },
 };
 
 export const who: Screen = {
+  // a slow curve on the right, where there is room
   points: (P) => {
-    const e = P.all('.big li');
+    const e = P.all('.big li'),
+      at = (i: number, x: number, y: number, z: number, o = {}) => {
+        const p = P.pin(e[i], 0, y, z, o);
+        p[0] = P.tall ? 1500 : x;
+        return p;
+      };
     return [
-      P.pin(e[0], 1.3, -0.9, 120, { v: true, early: 0.5 }),
-      P.pin(e[0], 1.02, 0.1, -60),
-      P.pin(e[1], 0.8, 0.5, -190),
-      P.pin(e[2], 0.84, 0.8, -190),
-      P.pin(e[2], 1.12, 1.5, -30),
-      P.pin(e[2], 1.5, 1.1, 90),
-      P.pin(e[2], 1.62, -0.1, 140, { v: true, early: 0.12 }),
-      P.pin(e[2], 1.4, -0.8, 100),
-      P.pin(e[2], 0.9, 3.4, -260),
+      at(0, 1330, -0.8, -40, { v: true, early: 0.3 }),
+      at(0, 1130, 0.5, -60),
+      at(2, 1290, 0.2, 30),
+      at(2, 1350, 1.4, 60, { v: true, early: 0.05 }),
+      at(2, 1130, 2.6, 0),
+      P.pin(e[2], 0.5, P.tall ? 5.2 : 3.6, -80),
     ];
   },
   draw(G) {
