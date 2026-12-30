@@ -10,8 +10,7 @@ export const questions: Question[] = [
     answer: [
       { line: 'The finale runs from' },
       { line: '26 to 28 March 2027.', red: true },
-      { line: 'Dates stay tentative until' },
-      { line: 'registration opens.' },
+      { line: 'All dates are tentative.' },
     ],
   },
   {
@@ -21,10 +20,10 @@ export const questions: Question[] = [
   {
     ask: 'How do I join?',
     answer: [
-      { line: 'Register and send your idea' },
-      { line: 'on Unstop from' },
-      { line: '15 January 2027.', red: true },
-      { line: 'Results come on 10 February.' },
+      { line: 'Registrations open soon', red: true },
+      { line: 'on Unstop.', red: true },
+      { line: 'Form a team there and' },
+      { line: 'send in your idea.' },
     ],
   },
   {
@@ -46,14 +45,19 @@ export const questions: Question[] = [
   },
   {
     ask: 'What can I win?',
-    answer: [{ line: 'A share of a prize pool of' }, { line: 'more than 2.5 lakh rupees.', red: true }],
+    answer: [
+      { line: 'A share of a prize pool of' },
+      { line: 'more than 2.5 lakh rupees,', red: true },
+      { line: 'trophies and certificates.' },
+    ],
   },
   {
     ask: 'Who do I ask?',
     answer: [
-      { line: 'Write to the student branch:' },
-      { line: 'ieeestudentbranch', red: true },
-      { line: '@iiitm.ac.in', red: true },
+      { line: 'Jayant Chaudhary or' },
+      { line: 'Lohitaksh Sindhe.' },
+      { line: 'Write to them from the' },
+      { line: 'contact page.', red: true },
     ],
   },
 ];

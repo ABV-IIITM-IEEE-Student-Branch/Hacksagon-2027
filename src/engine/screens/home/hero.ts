@@ -63,7 +63,9 @@ export const hero: Screen = {
     [1680, 540, 300],
     [1540, 660, 330, { n: -1 }],
   ],
-  suns: [{ ground: INK, sun: RED, x: 720, y: 450, r: 387, z: -900, swell: [0.62, 1.22], N: { y: 432, r: 480 } }],
+  suns: [
+    { ground: INK, sun: RED, x: 720, y: 450, r: 387, z: -900, swell: [0.62, 1.22], N: { y: 432, r: 480 } },
+  ],
   draw(G) {
     const { X, Y, u, t } = G,
       k = G.tall ? u * 1.3 : u,
@@ -87,17 +89,18 @@ export const hero: Screen = {
     }
     G.sea(Y(846), 27 * k, -80 * u, { ink: 0.42, drift: t * 5 });
     G.style(0, 1, 1);
-    G.put(
-      'boat',
-      X(G.tall ? 1180 : 1150) - ((t * 5) % 240) * u + 60 * u,
-      Y(853) + sin(t * 1.1) * 3 * u,
-      -60 * u,
-      0.36 * k,
-      sin(t * 0.9 + 0.6) * 0.035,
-      -1,
-      0.5,
-      0.84,
-    );
+    if (!G.tall)
+      G.put(
+        'boat',
+        X(1150) - ((t * 5) % 240) * u + 60 * u,
+        Y(853) + sin(t * 1.1) * 3 * u,
+        -60 * u,
+        0.36 * k,
+        sin(t * 0.9 + 0.6) * 0.035,
+        -1,
+        0.5,
+        0.84,
+      );
     G.sea(Y(870), 34 * k, -40 * u, { ink: 0.6, drift: -t * 7 });
     G.style();
     passCastle(G, 1.3, 2.46, 330, 0.56, -420, 0.5);

@@ -10,7 +10,7 @@ export const site = {
   theme: 'Hacksagon 27',
   email: 'ieeestudentbranch@iiitm.ac.in',
 
-  /** Paste the Unstop link here once registration is live. While it is empty, Register leads to the last sun on the home page. */
+  /** Paste the Unstop link here once registration is live. While it is empty, the site says that registrations open soon. */
   register: '',
 
   sponsorBrochure: 'https://drive.google.com/file/d/1uDyE6Wnq1vqY_0pMNyfqVPZAd2AzR2ii/view?usp=drivesdk',
@@ -47,3 +47,6 @@ export const contacts: ContactPerson[] = [
 ];
 
 export const registerLink = site.register || '/#register';
+export const registerLines = site.register
+  ? ['Register', 'on Unstop']
+  : ['Registrations', 'open soon', 'on Unstop'];

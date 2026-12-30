@@ -1,5 +1,5 @@
-import { max, sin } from '../../maths';
-import { INK, PAPER, type Screen } from '../../types';
+import { max, sin } from '../maths';
+import { INK, PAPER, type Screen } from '../types';
 
 /** Stems of bamboo: across, size, and how far back. */
 const bamboo = [
