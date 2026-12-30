@@ -2,26 +2,25 @@
 import Page from '../layouts/Page.astro';
 import Screen from '../components/Screen.astro';
 import Lines from '../components/Lines.astro';
+import Reader from '../components/Reader.astro';
 import NextPage from '../components/NextPage.astro';
 import { site } from '../content/site';
 
-const files = [
-  {
-    title: 'Sponsors 2027',
-    text: 'High-quality sponsorship brochure. PDF',
-    href: site.sponsorBrochure,
-  },
-  {
-    title: 'Sponsors, light',
-    text: 'Compressed 2027 sponsorship brochure. PDF',
-    href: site.sponsorBrochureLow,
-  },
-];
+// the pages of the finished brochure. While src/pictures/brochure is empty, blank ones hold their place
+const leaves = import.meta.glob<string>('../pictures/brochure/*.webp', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+const pages = Object.keys(leaves)
+  .sort()
+  .map((file) => leaves[file]);
+const blank = ['What Hacksagon is', 'Themes', 'Schedule', 'Prizes', 'How to join'];
 ---
 
 <Page
   title="Brochure, Hacksagon 2027"
-  description="The Hacksagon 2027 sponsorship brochures."
+  description="The Hacksagon 2027 brochure for participants: themes, dates, prizes and how to join."
   ground="paper"
   reading
 >
@@ -29,16 +28,35 @@ const files = [
     <h1 class="at big title left head">
       <Lines of={['Brochure']} />
     </h1>
-    <div class="at book">
-      {files.map(({ title, text, href }) => (
-        <a href={href} target="_blank" rel="noopener">
-          <span class="big l t">{title}</span>
-          <span class="say" data-p>
-            {text}
-          </span>
+    <p class="at lead left low under" data-p style="width:min(84vw,17em)">
+      Themes, dates, prizes and how to join. {pages.length ? 'Leaf through it here.' : 'Coming soon.'}
+    </p>
+  </Screen>
+
+  <Screen name="b-read" ground="paper" inner="hung">
+    <Reader title="Preview of the Hacksagon 2027 brochure" pages={pages}>
+      {!pages.length && (
+        <>
+          <div class="leaf cover">
+            <h2 class="big">Hacksagon 2027</h2>
+            <p>The brochure for participants is coming soon.</p>
+          </div>
+          {blank.map((title) => (
+            <div class="leaf blank">
+              <h2 class="big">{title}</h2>
+              <p>Coming soon</p>
+            </div>
+          ))}
+        </>
+      )}
+    </Reader>
+    {site.brochure && (
+      <p class="after">
+        <a class="plate" href={site.brochure} target="_blank" rel="noopener">
+          Open the PDF
         </a>
-      ))}
-    </div>
+      </p>
+    )}
   </Screen>
 
   <NextPage href="/contact" name="Contact" ground="paper" sun="red" />
