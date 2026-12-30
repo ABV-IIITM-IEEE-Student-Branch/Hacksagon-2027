@@ -29,6 +29,7 @@ builds the site and checks it in about a minute. `npm test -- speed` runs one pa
 | Part | What it checks |
 |---|---|
 | `files` | sizes of everything a visitor downloads, no new library, no broken link, the last sun of a page has the colour of the next page |
+| `flight` | the dragon does not lie on words people are reading, on a phone and on a desktop |
 | `pages` | every page in seven windows: no errors, no sideways scrolling, no text outside the window, colours that follow each other |
 | `touch` | page travel, curtain, menu, and every character that answers a hand |
 | `quiet` | the page sleeps when nobody is there, memory does not grow, battery saver, less motion, no graphics |
@@ -47,7 +48,8 @@ Every character is drawn by a small function in `tools/drawings/`:
 | `animals.js` | cranes, koi, the boat |
 | `people.js` | builders, robot, drone, lanterns, gate, pine, bamboo, mountains, the ten seals |
 | `castle.js` | roofs, walls and stones of the castle |
-| `rewards.js` | shirt, pouch, coin, medal, letter |
+| `rewards.js` | shirt, pouch, coin, trophy, certificate, letter |
+| `signs.js` | words painted on cloth: the banners of the sponsors' road |
 | `pen.js` | the pen they all use |
 
 1. Change a function, or write a new one and add it to the list at the end of the file: name, width, height, function.
@@ -66,3 +68,13 @@ npm run photos -- path/to/folder winners
 ```
 
 It puts the sheet in `src/pictures/` and prints the lines to put on the page. For the winners, also set the number of photographs in `src/content/rewards.ts`.
+
+## Show a brochure
+
+In Canva: Share, Download, PNG, all pages. Put the files in a folder of their own and run
+
+```
+npm run brochure -- path/to/folder sponsor-brochure
+```
+
+It makes one light picture of every page in `src/pictures/sponsor-brochure/`, and the sponsors page shows them. With `brochure` as the name, they appear on the Brochure page. Put the link to the PDF itself in `src/content/site.ts`.

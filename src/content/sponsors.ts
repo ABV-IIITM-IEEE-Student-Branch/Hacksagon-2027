@@ -73,7 +73,7 @@ export const perks: {
         ],
       ],
       ['Logo on the main banner, brochures and prominent places', 5],
-      ['Merchandise for participants', 5],
+      ['Your merchandise for participants', 5],
       ['Social media promotion', 5],
       ['Your own banner at the venue', 4],
       ['Flyers in participant kits, logo on ID cards', 3],
@@ -118,7 +118,7 @@ export const openHand = {
   title: ['This is not', 'all of it'],
   text: 'The packages are only a starting point. We are open to every kind of collaboration: tell us what your company needs, and we shape it around you.',
   ideas: [
-    'Support in kind: software, credits, components or food',
+    'Support in kind, for a shout-out on social media and a place on this page',
     'A workshop, a talk or a challenge of your own',
     'A hiring drive or internships',
     'Something nobody has tried here yet',

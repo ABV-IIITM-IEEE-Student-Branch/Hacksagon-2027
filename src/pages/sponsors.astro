@@ -95,7 +95,9 @@ const letter = writeTo('Sponsoring Hacksagon 2027');
             <td></td>
             {tiers.map(({ name, inr, usd }) => (
               <th scope="col">
-                <b>{name}</b> <span>{inr}</span> <span>{usd}</span>
+                <div>
+                  <b>{name}</b> <span>{inr}</span> <span>{usd}</span>
+                </div>
               </th>
             ))}
           </tr>

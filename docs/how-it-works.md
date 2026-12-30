@@ -69,6 +69,8 @@ This is a whole page:
 | `<Lines of={['One line', 'and another']} />` | lettering on the canvas, one line per entry. The dragon can fly through it |
 | `<p data-p>…</p>` | the same for longer text. It is cut into lines to fit the window |
 | `<div class="paper">…</div>` | ordinary text on hanging paper, for things people read |
+| `<a class="plate" href="…">…</a>` | a wooden plate with red ends, for a link that matters |
+| `<Reader title="…" pages={pictures} />` | a brochure to leaf through |
 
 Type comes in four classes: `big` (League Gothic), `title`, `lead` and `say` (Montserrat). `at` places something freely on the screen, `left`, `right` and `low` move it to the margins.
 
@@ -82,7 +84,7 @@ Type comes in four classes: `big` (League Gothic), `title`, `lead` and `say` (Mo
 | `data-on="0"` | the line keeps one colour whatever is behind it: 0 ink, 1 red, 2 paper |
 | `data-out` | an outline that fills when the light reaches it |
 | `data-digits` | a number that counts: a character sets its `value`. `data-digits="inr"` adds the rupee sign and commas |
-| `data-z="-30"` | on a `paper`: its depth |
+| `data-z="-30"` | on a `paper`: its depth. Without it the paper hangs in front of the dragon, so nothing ever covers what is written on it |
 
 ## What a screen does
 
@@ -144,6 +146,8 @@ Things made with the [building kit](3d-guide.md) stand in space too. The further
 
 A drawing placed with `G.put` stays where and as large as you say. Its depth only decides what covers it.
 
+**Letters step aside.** The dragon never cuts through a letter. Where its flight meets large figures, every one of them lies wholly behind the dragon or wholly in front of it, whichever is nearer to the flight. A title and a line of small text always stay in front as a whole, unless the dragon passes more than about 135 units before them. `weave()` in `lettering.ts` works this out once, when the page is measured. For things you draw yourself, do the same: let the dragon fly at depth 0 and hang one scroll at `-130`, the next at `130`, as in `screens/mentors.ts`.
+
 **The camera** waits. While a screen with a `height` is in the window, the picture stands still and only the dragon and the characters move. Then it glides to the next one. `page.ts` works that out.
 
 ## One frame, step by step
@@ -167,7 +171,7 @@ A drawing placed with `G.put` stays where and as large as you say. Its depth onl
 | `lettering.ts` | the text on the canvas |
 | `stage.ts`, `suns.ts`, `photos.ts` | what characters can use |
 | `frame.ts`, `draw/` | the frame, the list, the programs on the graphics chip, the sheet of drawings |
-| `screens/` | one file per page, plus `kit.ts` (small shared characters), `building.ts` (3D) and `castle.ts` |
+| `screens/` | one file per page, plus `kit.ts` (small shared characters and flights), `building.ts` (3D), `castle.ts` and `reader.ts` (leafing through a brochure) |
 
 ## Recipes
 
@@ -180,13 +184,16 @@ Change the `points` of the screen. Useful options, after the depth:
 | Option | Effect |
 |---|---|
 | `{ v: 0.4 }` | the head is here when the screen has been scrolled 0.4 windows. Points without `v` are timed between their neighbours |
-| `{ N: [x, y, z] }`, `{ S: [x, y, z] }` | another place on phones, and on squarish windows |
+| `{ P: [x, y, z] }` | another place on phones, drawn on a sheet of 390 x 844. A loop keeps its shape there |
+| `{ N: [x, y, z] }`, `{ S: [x, y, z] }` | another place on phones, and on squarish windows, still on the sheet of 1440 x 900. On a phone that sheet is squeezed to a quarter of its width |
 | `{ at: 0.4 }` | read x and y as they look when the screen has come this far, instead of when the head arrives |
 | `{ c: 1 }` | measure from the middle, for circles round a sun |
 | `{ look: [x, y, z] }` | where the head faces while it hovers |
 | `{ m: 0.8 }` | its size |
 
 Never let it pass from in front of a figure to behind it while both are in the window. That cuts it in two. Let it leave the window and come back.
+
+Where people read, use one of the two ready flights from `kit.ts`: `behind(P, things)` goes behind rows of things, once from the left and once from the right, and `beside(P, papers)` goes down the margin. Turns that are too tight for the dragon's body are rounded off by themselves.
 
 To fly it round elements of the page, make `points` a function. It gets the page, and `P.pin(element, across, down, depth)` is a point on that element. `screens/team.ts` does this for every row of people.
 
@@ -244,7 +251,7 @@ Styles are in `src/styles/`, one file per area. They are loaded in the order wri
 | Before you ask others to look | |
 |---|---|
 | `npm run check` | finds typing mistakes in code, pages and content |
-| `npm test` | checks every page in seven window sizes, every link and button, download sizes, and the cost of a frame. About a minute |
+| `npm test` | checks every page in seven window sizes, that the dragon stays off the words, every link and button, download sizes, and the cost of a frame. About a minute |
 | `npm run look -- /team` | puts pictures of a page side by side in `looks/`. Look at the phone first, most visitors use one |
 
 1. Make a branch and commit in small steps. One idea per commit.
@@ -274,6 +281,8 @@ Styles are in `src/styles/`, one file per area. They are loaded in the order wri
 | A character slides while you scroll | `G.Y()` moves with its screen. Places from `G.boxes()` need `- G.oyCam()` |
 | Two things flicker or cut through each other | they have the same depth. Move one by `1` |
 | A drawing covers the dragon, or the other way round | their depths. Compare with the list [above](#places-sizes-and-depth) |
+| A drawing disappears behind a paper | papers hang at depth 290. Put it at 295, or give the paper another `data-z` |
+| The dragon lies on words | its `points`. `npm test -- flight` names the line |
 | Text is there but cannot be seen | lettering (`t`, `Lines`, `data-p`) must be inside a `Screen` |
 | A flash of the wrong colour between screens or pages | the sun before it has another colour. `npm test -- files pages` names the place |
 | Fine on a computer, slow on a phone | `npm test -- speed` names the page and the reason |

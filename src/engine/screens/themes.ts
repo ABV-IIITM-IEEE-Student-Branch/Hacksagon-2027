@@ -40,12 +40,12 @@ export const bench: Screen = {
       p(0.55, 0.24, -300),
       p(0.16, 0.3, -260),
       p(-0.07, 0.42, -130),
-      p(-0.125, 0.7, 40, { n: 1 }),
-      p(-0.02, 0.97, 180, { n: 1 }),
-      p(0.24, 1.065, 210, { n: 1 }),
-      p(0.52, 1.075, 200, { n: 1 }),
-      p(0.84, 1.04, 180, { n: 1 }),
-      p(1.12, 0.92, 150, { n: 1 }),
+      p(-0.13, 0.7, 40, { n: 1 }),
+      p(-0.05, 0.94, 170, { n: 1 }),
+      p(0.2, 1.01, 200, { n: 1 }),
+      p(0.52, 1.02, 200, { n: 1 }),
+      p(0.84, 0.99, 180, { n: 1 }),
+      p(1.12, 0.88, 150, { n: 1 }),
       p(1.24, 0.69, 130, { v: 0, n: 1, look: [-0.86, -0.32, 0.4] }),
       p(1.235, 0.67, 135, { v: 0.5, n: 1, look: [-0.86, -0.32, 0.4] }),
       // round, and down the margin, so it never crosses the list
@@ -115,7 +115,7 @@ export const bench: Screen = {
     const word = (row: Element) => G.words(G.find('t-bench')).find((w) => row.contains(w.el));
 
     const pick = (n: number, first = false) => {
-      G.state.bench = { on: n, at: G.t };
+      G.state.bench = { on: n, at: G.live ? G.t : -9 };
       papers.forEach((paper, i) => {
         paper.classList.toggle('on', i === n);
         paper.classList.toggle('off', i !== n && !stacked());

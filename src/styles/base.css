@@ -149,9 +149,11 @@ section {
     #f4f2ee;
   box-shadow: 0 0 0 2px #f4f2ee;
 }
-.plate:hover {
-  color: #fff;
-  background: #b0121b;
+@media (hover: hover) {
+  .plate:hover {
+    color: #fff;
+    background: #b0121b;
+  }
 }
 a:focus-visible,
 button:focus-visible,

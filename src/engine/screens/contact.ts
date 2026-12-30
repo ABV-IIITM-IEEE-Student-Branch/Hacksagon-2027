@@ -10,6 +10,7 @@ export const open: Screen = {
   rest: 0.2,
   points: (P) => {
     const [a, b] = P.all('.seat'),
+      h = P.all('h2')[0],
       n = P.n; // the castle stands at the end of the screen
     return P.tall
       ? [
@@ -25,9 +26,9 @@ export const open: Screen = {
           [0, 0, 0, { P: [300, 96, 110], at: 0.05 }],
           [0, 0, 0, { P: [380, 70, 120], at: 0.12 }],
           [0, 0, 0, { P: [440, 190, 20], at: 0.18 }],
-          P.pin(a, 1.9, -0.62, -100, { at: 0.2 }),
-          P.pin(a, 0.6, -0.6, -120, { at: 0.2 }),
-          P.pin(a, -0.2, -0.3, -110, { at: 0.24 }),
+          P.pin(h, 1.5, -0.95, -100, { at: 0.2 }),
+          P.pin(h, 0.5, -0.9, -120, { at: 0.2 }),
+          P.pin(h, -0.12, -0.3, -110, { at: 0.24 }),
           P.pin(a, -0.16, 0.7, -110),
           P.pin(b, -0.16, 0.5, -110, { v: true }),
           P.pin(b, 0.4, 1.3, -60),

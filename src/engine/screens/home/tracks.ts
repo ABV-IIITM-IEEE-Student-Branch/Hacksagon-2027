@@ -45,7 +45,7 @@ export const tracks: Screen = {
       all = G.words(G.i),
       want = st.hold >= 0 ? st.hold : floor(t / 2.1) % 10;
     if (want !== st.on) {
-      st.at = st.on < 0 ? t - 1 : t;
+      st.at = st.on < 0 || !G.live ? t - 1 : t;
       st.on = want;
     }
     // the lines are measured again when the window changes, and only then

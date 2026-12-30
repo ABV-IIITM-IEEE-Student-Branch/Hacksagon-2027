@@ -34,13 +34,13 @@ export const open: Screen = {
       [1420, 330, -1200],
       [1620, 460, -500],
       [1600, 590, -40, { P: [432, 430, -30] }],
-      [1430, 588, 0, { n: -1, P: [366, 476, 0] }],
-      [1268, 548, 0, { n: -1, P: [298, 456, 0] }],
-      [1070, 588, 0, { n: -1, P: [246, 482, 0] }],
-      [868, 548, 0, { n: -1, P: [195, 506, 0] }],
-      [668, 604, 0, { n: -1, P: [140, 482, 0] }],
-      [505, 735, 10, { n: -1, P: [84, 462, 0] }],
-      [372, 836, 20, { n: -1, P: [26, 506, 10] }],
+      [1430, 588, 0, { n: -1, P: [366, 492, 0] }],
+      [1268, 548, 0, { n: -1, P: [298, 472, 0] }],
+      [1070, 588, 0, { n: -1, P: [246, 498, 0] }],
+      [868, 548, 0, { n: -1, P: [195, 520, 0] }],
+      [668, 604, 0, { n: -1, P: [140, 498, 0] }],
+      [505, 735, 10, { n: -1, P: [84, 476, 0] }],
+      [372, 836, 20, { n: -1, P: [26, 518, 10] }],
       [236, 816, 30, { n: -1, P: [14, 606, 25] }],
       [192, 728, 40, { n: -1, P: [52, 700, 45] }],
       [256, 668, 50, { n: -1, P: [122, 728, 55] }],
@@ -99,13 +99,15 @@ export const open: Screen = {
     }
     // the scrolls roll down one after the other, once the page is there
     const st = G.state.scrolls || (G.state.scrolls = { t }),
-      since = G.live ? t - st.t : 9;
+      since = G.live ? t - st.t : 9,
+      words = G.boxes('unveil')[0],
+      under = words.y - G.oyCam() + words.h + 34 * u; // on phones they hang below the words
     (G.tall ? tall : wide).forEach(([at, long], i) => {
       const p = ss(0.5 + i * 0.16, 1.5 + i * 0.16, since),
         full = long * u * (G.tall ? 1.12 : 1),
         L = full * p * (1 + sin(max(0, 1 - p) * 9) * 0.03) + 8 * u,
         x = X(at),
-        y = Y(G.tall ? 332 : 64),
+        y = G.tall ? max(Y(332), under) : Y(64),
         sw = sin(t * 0.8 + i * 1.4) * 5 * u * p,
         z = i % 2 ? 130 : -130,
         edge = (m: number, col: string, zz: number) =>
@@ -128,7 +130,7 @@ export const open: Screen = {
       G.put('rod', x + sw, y + L, (z + 0.6) * u, (W * 1.24) / 300);
       if (p < 0.4) return;
       const cx = x + sw * 0.1,
-        cy = y + full * 0.3;
+        cy = y + full * (G.tall ? 0.21 : 0.3);
       G.style(0, ss(0.45, 0.8, p));
       G.put('enso', cx, cy, (z + 0.4) * u, 0.62 * k * u, t * 0.04 * (i % 2 ? 1 : -1));
       G.put('signWho', cx, cy + 4 * k * u, (z + 0.5) * u, 0.86 * k * u);
