@@ -119,11 +119,11 @@ const side = (t: Word, x0: number, x1: number) => {
       sum += t.meets[i];
       n++;
     }
-  // small text is there to be read, so the dragon goes behind it unless it is well in front
-  return !n ? 0 : sum > (t.fs < 150 * u ? 0.9 * n : 0) ? -1 : 1;
+  // titles and small text are there to be read, so the dragon goes behind them unless it is well in front
+  return !n ? 0 : sum > (t.whole ? 0.9 * n : 0) ? -1 : 1;
 };
 
-/** The dragon never cuts through a letter. Where it meets a line, every large letter lies wholly behind it or wholly in front of it, and a line of small text does so as one. */
+/** The dragon never cuts through a letter. Where it meets a line, every large letter lies wholly behind it or wholly in front of it, and a title or a line of small text does so as one. */
 function weave() {
   const range = document.createRange(),
     deep = LIE * u;
@@ -153,13 +153,14 @@ function weave() {
     if (!hits.some(Boolean)) continue;
     for (let j = 0; j < BINS; j++) if (hits[j]) meets[j] = meets[j] / hits[j] || 0.001;
     t.meets = meets;
+    t.whole = t.fs < 150 * u || !!t.el.closest('.title');
     if (t.digits) continue; // figures that count choose for every digit as they draw it
     // the edges of its letters
     const edges = [0],
       cuts = t.el.dataset.cuts;
     if (t.rs > 0) edges.push(t.rs);
     if (cuts) for (const v of cuts.split(' ')) edges.push(+v * t.rw);
-    else if (t.fs >= 150 * u)
+    else if (!t.whole)
       for (const node of t.el.childNodes)
         for (let i = 0; node.nodeType === 3 && i < node.length; i++) {
           range.setStart(node, i);
