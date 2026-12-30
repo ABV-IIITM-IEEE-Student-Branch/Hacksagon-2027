@@ -3,7 +3,7 @@
 import { clamp, H, mix, ss } from './maths';
 import { about, cam, rise, secs, SECTIONS } from './page';
 import type { Point } from './types';
-import { cx, cy, f, fx, fy, slim, tall, u, uc, uk, vh } from './view';
+import { cx, cy, f, fx, fy, slim, tall, u, uc, uk, vh, vw } from './view';
 
 const STEP = 9;
 
@@ -26,6 +26,27 @@ export let M = 0,
   sv,
   s0,
   vmax;
+
+/** No turn may be tighter than the dragon is thick, or its body would fold up like a hose. Narrow windows squeeze the flights, so there it matters most. */
+function ease(soft: (lists: any[], h: number) => void) {
+  const wide = [PX, PY, PZ].map((a) => a.slice()),
+    need = new Float32Array(M),
+    least = (105 * u) / step; // the tightest turn, in steps
+  soft(wide, 9);
+  for (let i = 2; i < M - 2; i++) {
+    const x = PX[i - 2] - 2 * PX[i] + PX[i + 2],
+      y = PY[i - 2] - 2 * PY[i] + PY[i + 2],
+      z = PZ[i - 2] - 2 * PZ[i] + PZ[i + 2];
+    need[i] = ss(0.7, 1.3, ((H(x, y, z) / 4) * least) / step) * 2.5;
+  }
+  soft([need], 9);
+  for (let i = 0; i < M; i++) {
+    const w = Math.min(1, need[i]);
+    PX[i] = mix(PX[i], wide[0][i], w);
+    PY[i] = mix(PY[i], wide[1][i], w);
+    PZ[i] = mix(PZ[i], wide[2][i], w);
+  }
+}
 
 export function route() {
   const pts: Point[] = [],
@@ -68,19 +89,28 @@ export function route() {
     bells = bell.reduce((a, b) => a + b);
   for (let pass = 0; pass < 3; pass++) {
     const P = pts.map((p, i) => {
-      const q = o[i];
-      p = (tall && q.N) || (slim && q.S) || p;
-      const gx = q.w ? uk : q.c === 2 ? Math.min(uc, fx * 1.2) : q.c ? uc : fx * (tall ? 0.88 : 1),
-        gy = q.w ? uk : q.c ? uc : fy,
+      const q = o[i],
+        P = tall && q.P; // on a sheet of its own, the size of a phone
+      p = P || (tall && q.N) || (slim && q.S) || p;
+      const gx = P
+          ? vw / 390
+          : q.w
+            ? uk
+            : q.c === 2
+              ? Math.min(uc, fx * 1.2)
+              : q.c
+                ? uc
+                : fx * (tall ? 0.88 : 1),
+        gy = P ? vh / 844 : q.w ? uk : q.c ? uc : fy,
         z = p[2] * (q.w ? uk : u),
         w = q.w ? 1 : (f - z) / f;
       return [
-        cx + (p[0] - 720) * gx * w,
+        cx + (p[0] - (P ? 195 : 720)) * gx * w,
         (q.fix
           ? secs[q.i].O - rise(secs[q.i].T)
           : (q.at === undefined ? cam(t[i] * vh) : q.at * vh) - rise(t[i] * vh)) +
           cy +
-          (p[1] - 450) * gy * w,
+          (p[1] - (P ? 422 : 450)) * gy * w,
         z,
       ];
     });
@@ -245,6 +275,7 @@ export function route() {
     };
   soft([PX, PY, PZ, LW], 2);
   soft([PM, PA, PN], 3);
+  ease(soft);
   // which way is up for the body, and where the head looks
   let ax = 0,
     ay = -1,

@@ -4,12 +4,13 @@ import { X, Y, Z } from './dragon';
 import { DL, texture } from './draw/batch';
 import { pText, use } from './draw/programs';
 import { fill, flat } from './frame';
-import { $, cos, F32, H, mix, PI, sin } from './maths';
+import { $, clamp, cos, F32, H, mix, PI, sin } from './maths';
 import { now } from './now';
 import { secs } from './page';
+import { M, PX, PY, PZ } from './path';
 import { G } from './stage';
 import { S } from './suns';
-import { calm, COL, dpr, ex, ey, f, gl, tall, u, vh } from './view';
+import { calm, COL, cx, cy, dpr, ex, ey, f, gl, tall, u, vh } from './view';
 import { breath, ready } from './wait';
 
 const wordart = new Image();
@@ -59,6 +60,11 @@ export let spots = new Map<string, any[]>(),
 
 export const NONE = [];
 
+/** How far behind and in front of the dragon letters lie where it flies through them. */
+export const LIE = 300;
+/** The lines the dragon meets. */
+let woven: Word[] = [];
+
 // a paragraph marked data-p is cut into the lines it takes on this screen, so each line can be lettered
 const cut = () => {
   const all = [...document.querySelectorAll<any>('main [data-p]')];
@@ -97,6 +103,87 @@ const cut = () => {
     }
   });
 };
+
+/** Into how many stretches a line is divided to find out where the dragon meets it. */
+const BINS = 64;
+
+/** How the dragon lies to a line between x0 and x1, measured from the line's left: -1 it passes in front, 1 behind, 0 they never meet. */
+const side = (t: Word, x0: number, x1: number) => {
+  const k = BINS / t.rw,
+    b = clamp(Math.ceil(x1 * k), 0, BINS);
+  let sum = 0,
+    n = 0;
+  for (let i = clamp(x0 * k, 0, BINS) | 0; i < b; i++)
+    if (t.meets[i]) {
+      sum += t.meets[i];
+      n++;
+    }
+  // small text is there to be read, so the dragon goes behind it unless it is well in front
+  return !n ? 0 : sum > (t.fs < 150 * u ? 0.9 * n : 0) ? -1 : 1;
+};
+
+/** The dragon never cuts through a letter. Where it meets a line, every large letter lies wholly behind it or wholly in front of it, and a line of small text does so as one. */
+function weave() {
+  const range = document.createRange(),
+    deep = LIE * u;
+  for (const t of words) {
+    if (t.sec < 0 || t.ans !== undefined) continue;
+    const q = secs[t.sec],
+      left = t.x + t.pad,
+      top = t.y + t.pad,
+      c = clamp(top + t.rh / 2 - vh / 2, q.O, Math.max(q.O, q.O + q.h - vh)),
+      meets = new Float32Array(BINS),
+      hits = new Float32Array(BINS);
+    for (let i = 0; i < M; i += 2) {
+      const z = PZ[i];
+      if (z < -deep || z > deep) continue;
+      const w = f / (f - z),
+        r = 38 * u * w,
+        y = cy + (PY[i] - c - cy) * w - top + c;
+      if (y < -r || y > t.rh + r) continue;
+      const x = cx + (PX[i] - cx) * w - left,
+        a = Math.floor(((x - r) * BINS) / t.rw),
+        b = Math.ceil(((x + r) * BINS) / t.rw);
+      for (let j = Math.max(0, a); j < Math.min(BINS, b); j++) {
+        meets[j] += clamp(z / (150 * u), -1, 1);
+        hits[j]++;
+      }
+    }
+    if (!hits.some(Boolean)) continue;
+    for (let j = 0; j < BINS; j++) if (hits[j]) meets[j] = meets[j] / hits[j] || 0.001;
+    t.meets = meets;
+    if (t.digits) continue; // figures that count choose for every digit as they draw it
+    // the edges of its letters
+    const edges = [0],
+      cuts = t.el.dataset.cuts;
+    if (t.rs > 0) edges.push(t.rs);
+    if (cuts) for (const v of cuts.split(' ')) edges.push(+v * t.rw);
+    else if (t.fs >= 150 * u)
+      for (const node of t.el.childNodes)
+        for (let i = 0; node.nodeType === 3 && i < node.length; i++) {
+          range.setStart(node, i);
+          range.setEnd(node, i + 1);
+          const b = range.getBoundingClientRect();
+          if (b.width) edges.push(b.right - t.at);
+        }
+    if (edges.length < 2) edges.push(t.rw);
+    const runs: number[] = [];
+    let last = 0;
+    for (let i = 1; i < edges.length; i++) {
+      const s = side(t, edges[i - 1], edges[i]) || last;
+      // letters the dragon does not touch stay with the ones beside them
+      if (runs.length && (s === last || !last)) {
+        runs[runs.length - 2] = edges[i];
+        runs[runs.length - 1] = s;
+      } else runs.push(edges[i - 1], edges[i], s);
+      last = s;
+    }
+    runs[0] = -t.pad;
+    runs[runs.length - 2] = t.rw + t.pad;
+    t.runs = runs;
+  }
+  woven = words.filter((t) => t.meets);
+}
 
 export function measure() {
   cut();
@@ -137,6 +224,7 @@ export function measure() {
       pad,
       x: r.left - b.left - pad,
       y: r.top - b.top - pad + (sec < 0 ? 0 : secs[sec].O),
+      at: r.left,
       hue: el.dataset.hue,
       on: el.dataset.on === undefined ? undefined : +el.dataset.on,
       ans: el.closest('.ans')
@@ -166,11 +254,12 @@ export function measure() {
           y: r.top - b.top + secs[sec].O,
           w: r.width,
           h: r.height,
-          z: +(el.dataset.z || -30),
+          z: +(el.dataset.z || 290),
           o: was.get(el) || 0,
           read: false,
         };
       });
+  weave();
   spots = new Map();
   document.querySelectorAll<any>('main [data-box]').forEach((el) => {
     const r = el.getBoundingClientRect(),
@@ -399,13 +488,27 @@ const was = F32(12);
 
 const zero = F32(24);
 
-export function type(c: number, bar: number) {
+/** Which lines are needed in this frame besides the ordinary ones: 1 those behind the dragon, 2 those in front of it. */
+export function lying(c: number) {
+  let which = 0;
+  for (const t of woven) {
+    if (!t.done || t.free || t.y - c > vh || t.y - c + t.h < 0) continue;
+    if (t.digits) which = 3;
+    else for (let i = 2; i < t.runs.length; i += 3) which |= t.runs[i] < 0 ? 1 : 2;
+  }
+  return which;
+}
+
+/** Draws the lines that lie at one depth. lie: 0 the ordinary ones, -1 behind the dragon, 1 in front of it. */
+export function type(c: number, bar: number, lie = 0) {
   let p;
   for (const g of pages) {
     if (!g.tex || g.i < 1 !== !!bar) continue;
     let bound = false;
     for (const t of g.list) {
       if (!t.done || t.show <= 0.004 || (t.free && !secs[t.sec].on)) continue;
+      const split = !!t.meets && !t.free;
+      if (!split && lie) continue;
       const sc = t.scale,
         w = t.w * sc,
         h = t.h * sc,
@@ -454,10 +557,22 @@ export function type(c: number, bar: number) {
           const d = t.digits.indexOf(c),
             lean = c === ',' ? st * 0.27 : 0;
           at -= lean;
-          gl.uniform4f(p.uA, (t.ax + d * t.cell) / g.W, t.ay / g.H, t.cell / g.W, t.ph / g.H);
-          gl.uniform4f(p.uB, Math.round(at * dpr) / dpr, Math.round(y * dpr) / dpr, cw, t.h);
-          fill();
+          if (!split || side(t, at - x, at - x + st) === lie) {
+            gl.uniform4f(p.uA, (t.ax + d * t.cell) / g.W, t.ay / g.H, t.cell / g.W, t.ph / g.H);
+            gl.uniform4f(p.uB, Math.round(at * dpr) / dpr, Math.round(y * dpr) / dpr, cw, t.h);
+            fill();
+          }
           at += st - lean;
+        }
+      } else if (split) {
+        // some of its letters
+        for (let i = 0; i < t.runs.length; i += 3) {
+          if (t.runs[i + 2] !== lie) continue;
+          const a = (t.runs[i] + t.pad) / w,
+            b = (t.runs[i + 1] + t.pad) / w;
+          gl.uniform4f(p.uA, (t.ax + a * t.pw) / g.W, t.ay / g.H, ((b - a) * t.pw) / g.W, t.ph / g.H);
+          gl.uniform4f(p.uB, Math.round(x * dpr) / dpr + a * w, Math.round(y * dpr) / dpr, (b - a) * w, h);
+          fill();
         }
       } else {
         gl.uniform4f(p.uA, t.ax / g.W, t.ay / g.H, t.pw / g.W, t.ph / g.H);

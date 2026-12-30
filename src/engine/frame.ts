@@ -4,7 +4,7 @@ import { hd, headKey, HN, KW, pose, sizeAt } from './dragon';
 import { at2, cum, gather, hi, hv, ib, ni, ns, QN, quad, quadI, reach, vb } from './draw/batch';
 import { forget, pDisc, pHead, pInk, pSea, pShot, use } from './draw/programs';
 import { RECT } from './draw/sheet';
-import { papers, type } from './lettering';
+import { LIE, lying, papers, type } from './lettering';
 import { $, clamp, H, mix, PI } from './maths';
 import { look, now, stat } from './now';
 import { cam, rise, secs, SECTIONS } from './page';
@@ -208,6 +208,10 @@ export function paint(v: number, intro: number, dt = 0.016, yc = v * vh) {
     { z: S.z, go: disc },
     { z: 0, go: () => type(c, 0) },
   ];
+  const lies = lying(c);
+  // behind the dragon, but never behind the sun they are written on
+  if (lies & 1) planes.push({ z: Math.max(-LIE * u, S.z + 0.5), go: () => type(c, 0, -1) });
+  if (lies & 2) planes.push({ z: LIE * u, go: () => type(c, 0, 1) });
   for (const o of seas) planes.push({ z: o.z, go: () => sea(o) });
   if (prints.length && now.photos) planes.push({ z: prints[0].z, go: hang });
   planes.sort((a, b) => a.z - b.z);

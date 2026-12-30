@@ -28,6 +28,8 @@ export interface PointOptions {
   /** Another place for squarish windows, and for tall ones such as phones. */
   S?: Place3;
   N?: Place3;
+  /** Another place for tall windows, drawn on a sheet of 390 x 844 like a phone, so that a loop there keeps its shape. */
+  P?: Place3;
   /** The dragon's size here, 1 is normal. */
   m?: number;
   /** How much the body waves here. */
@@ -59,6 +61,8 @@ export interface Sun {
   ball?: number[];
   /** When it starts to swell, and when it fills the window. */
   swell?: number[];
+  /** When it takes over from the sun before it, if that one does not swell. */
+  from?: number;
   /** Changes for tall and for squarish windows. */
   N?: Partial<Sun>;
   S?: Partial<Sun>;

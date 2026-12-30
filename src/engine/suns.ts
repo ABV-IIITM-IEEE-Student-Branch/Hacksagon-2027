@@ -27,7 +27,7 @@ export function setSuns() {
         ...a,
         id: q.id,
         V,
-        from: p ? (p.swell ? p.swell[1] : V - 0.45) : -1e9,
+        from: !p ? -1e9 : p.swell ? p.swell[1] : V + (a.from ?? -0.45),
         ball: a.ball && a.ball.map((x) => x + V),
         swell: a.swell && a.swell.map((x) => x + V),
       });
