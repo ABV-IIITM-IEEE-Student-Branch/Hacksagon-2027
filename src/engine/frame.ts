@@ -37,7 +37,8 @@ function slab(z0: number, z1: number) {
   const mg = Math.max(170 * KW, reach + 2),
     a = z0 < -1e8 ? 0 : at2(z0 - mg),
     b = z1 > 1e8 ? ni : at2(z1 + mg),
-    h = clamp(at2(headKey), a, b),
+    head = hd.mid + hd.deep > z0 && hd.mid - hd.deep < z1, // most of the time it is in one of them only
+    h = head ? clamp(at2(headKey), a, b) : b,
     S4 = (p) => gl.uniform4f(p.uS, z0, z1, KW, 3400 * u);
   const part = (i: number, j: number) => {
     if (cum[j] <= cum[i]) return;
@@ -54,7 +55,7 @@ function slab(z0: number, z1: number) {
     gl.drawElements(gl.TRIANGLES, cum[j] - cum[i], gl.UNSIGNED_SHORT, cum[i] * 2);
   };
   part(a, h);
-  if (hd.z > z0 - 420 * KW && hd.z < z1 + 420 * KW) {
+  if (head) {
     const p = use(pHead);
     gl.bindBuffer(gl.ARRAY_BUFFER, hv);
     gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
@@ -80,7 +81,6 @@ function slab(z0: number, z1: number) {
 }
 
 function disc() {
-  if (S.r < 0.5) return;
   const p = use(pDisc),
     e = S.r * (1 + S.ink * 1.3) + 2;
   flat();
@@ -89,10 +89,15 @@ function disc() {
   fill();
 }
 
-function sea(o) {
+/** How high a sea stands in the window, or 0 where there is nothing to see of it. */
+const height = (o) => {
   const h = (o.end < vh + 60 * u ? o.end : vh + 60 * u + (o.end - vh - 60 * u) * 0.02) - o.y;
-  if (o.y > vh || h <= 4 || o.y + h < 0) return;
-  const p = use(pSea);
+  return o.y > vh || h <= 4 || o.y + h < 0 ? 0 : h;
+};
+
+function sea(o) {
+  const h = height(o),
+    p = use(pSea);
   flat();
   gl.uniform4f(p.uB, 0, o.y, vw, h);
   gl.uniform3fv(p.uC0, COL[S.g]);
@@ -193,22 +198,26 @@ export function paint(v: number, intro: number, dt = 0.016, yc = v * vh) {
   for (const p of papers) if (secs[p.sec].on) unroll(p, c, dt);
   gather();
   stat.cast = ns;
-  const planes = [
-    { z: S.z, go: disc },
-    { z: 0, go: () => type(c, 0) },
-  ];
-  const lies = lying(c);
+  // what is outside the window makes no layer
+  const planes = [{ z: 0, go: () => type(c, 0) }],
+    lies = lying(c),
+    edge = S.r * 1.5 + 2;
+  if (S.r > 0.5 && S.x > -edge && S.x < vw + edge && S.y > -edge && S.y < vh + edge)
+    planes.push({ z: S.z, go: disc });
   // behind the dragon, but never behind the sun they are written on
   if (lies & 1) planes.push({ z: Math.max(-LIE * u, S.z + 0.5), go: () => type(c, 0, -1) });
   if (lies & 2) planes.push({ z: LIE * u, go: () => type(c, 0, 1) });
-  for (const o of seas) planes.push({ z: o.z, go: () => sea(o) });
+  for (const o of seas) if (height(o)) planes.push({ z: o.z, go: () => sea(o) });
   if (prints.n && now.photos) planes.push({ z: prints.z, go: hang });
   planes.sort((a, b) => a.z - b.z);
   let z = -1e9;
   for (const p of planes) {
-    slab(z, p.z);
+    // far back, layers less than a pixel apart share what lies between them
+    if (p.z > -1 || p.z - z > 1) {
+      slab(z, p.z);
+      z = p.z;
+    }
     p.go();
-    z = p.z;
   }
   slab(z, 1e9);
   type(c, 1);

@@ -3,7 +3,7 @@
 import { DL, first, grid, hi, hv, key, L0, NB, NF, NR, nv, quads, resetBatch, vtx } from './draw/batch';
 import { clamp, F32, H, mix, PI, ss } from './maths';
 import { look } from './now';
-import { dpr, ex, ey, f, gl, k0 } from './view';
+import { dpr, ex, ey, f, gl, k0, vh, vw } from './view';
 import { FX, FY, FZ, HX, HY, HZ, M, PA, PM, PX, PY, PZ, step, UX, UY, UZ } from './path';
 
 /** The head is the team's drawing on a net of points that bulges like a relief. Made once, when the page starts. */
@@ -53,7 +53,7 @@ for (let j = 0; j <= NR; j++) {
   brd[j] = Math.acos(1 - 2 * q);
 }
 
-/** The head: where it is, its three directions times its size (forward, up, sideways), pixels per unit, and which half of its net comes first. */
+/** The head: where it is, its three directions times its size (forward, up, sideways), pixels per unit, which half of its net comes first, and the middle of its depth and how far it reaches from there. */
 export const hd = {
   x: 0,
   y: 0,
@@ -63,6 +63,8 @@ export const hd = {
   L: new Float32Array([0, 0, 1]),
   px: 1,
   dir: 0,
+  mid: 0,
+  deep: 0,
 };
 
 /** The dragon's size at this moment, and the depth its head is sorted at. */
@@ -259,6 +261,16 @@ function turnHead(m: number, k: number) {
   hd.L[1] = ly * side;
   hd.L[2] = lz * side;
   hd.dir = az >= 0 ? 0 : 1;
+  // its net goes from -200 to 340 along it, 256 up and down and 80 to its sides, with the jaw open and the mane moving
+  hd.mid = hd.z + 70 * hd.F[2];
+  hd.deep = 270 * Math.abs(hd.F[2]) + 256 * Math.abs(hd.U[2]) + 80 * Math.abs(hd.L[2]);
+  // outside the window it need not be drawn at all
+  const w = f / (f - hd.mid + hd.deep),
+    x = hd.x - ex,
+    y = hd.y - ey,
+    r = 440 * n;
+  if (ex + (x + r) * w < 0 || ex + (x - r) * w > vw || ey + (y + r) * w < 0 || ey + (y - r) * w > vh)
+    hd.deep = -1e9;
   headKey = hd.z + 90 * k;
 }
 
