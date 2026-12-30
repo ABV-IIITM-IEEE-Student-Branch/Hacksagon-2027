@@ -129,6 +129,8 @@ export async function speed(site, check) {
     page = await openPage(browser, site.address + address, windows.phone, { before: spy });
     const { code, reads } = await page.run(measure);
     const waste = await wasteOf(page);
+    // the photographs come last, and they are part of the work
+    await page.until(`!document.querySelector('main').dataset.shots || !!scene.G.photos()`);
     const small = await page.run(count);
     await page.size(...windows.desktop);
     await page.until(`scene.info().vw === ${windows.desktop[0]}`);
@@ -159,7 +161,7 @@ export async function speed(site, check) {
   const reads = list.flatMap((one) => one.reads);
   check('no frame asks the page for its layout', !reads.length, reads.join(', '));
 
-  // the two pages with the most code, and the longest one
+  // the two pages with the most code, and the longest one with papers, where the browser waits for the drawing while it scrolls
   const heavy = [...list].sort((a, b) => b.average - a.average).map((one) => one.address);
   const films = [];
   const roll = async (address) => {
@@ -173,7 +175,7 @@ export async function speed(site, check) {
     await page.close();
     return { address, late, styles };
   };
-  for (const address of new Set(['/', ...heavy.slice(0, 2)])) {
+  for (const address of new Set(['/', ...heavy.slice(0, 2), '/sponsors'])) {
     const first = await roll(address);
     // other programs can make frames late, so a page gets a second try
     const second = first.late > limits.late ? await roll(address) : first;

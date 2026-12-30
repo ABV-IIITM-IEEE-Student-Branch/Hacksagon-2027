@@ -1,4 +1,4 @@
-/* Every page, in every kind of window: it starts without errors, never scrolls sideways, and no text leaves the window. */
+/* Every page, in every kind of window: it starts without errors, never scrolls sideways, no text leaves the window, and nothing floats. */
 import { openBrowser, wait } from '../browser.mjs';
 import { openPage, pages as all, windows } from '../site.mjs';
 
@@ -15,6 +15,22 @@ const look = `(() => {
     if (!strip) range.selectNodeContents(texts.currentNode);
     if ([...(strip || range).getClientRects()].some((r) => r.width > 1 && (r.left < -1 || r.right > w + 1)))
       found.push('"' + texts.currentNode.data.trim().slice(0, 50) + '" leaves the window');
+  }
+  // The drawing follows the scroll a moment after the browser has moved the page. So what can be seen must be part of the drawing, or lie on a paper. Anything else floats
+  const clear = (colour) => colour.endsWith(', 0)');
+  const shows = (el, part) => {
+    const s = getComputedStyle(el, part);
+    if (s.visibility === 'hidden' || (part && /^(none|normal)$/.test(s.content))) return false;
+    return !clear(s.backgroundColor) || s.backgroundImage !== 'none' || s.boxShadow !== 'none'
+      || (parseFloat(s.borderTopWidth) > 0 && !clear(s.borderTopColor))
+      || (s.textDecorationLine !== 'none' && !clear(s.textDecorationColor));
+  };
+  for (const el of document.querySelectorAll('main *')) {
+    const { width, height } = el.getBoundingClientRect();
+    if (width < 2 || height < 2 || el.closest('.paper')) continue;
+    const written = [...el.childNodes].some((node) => node.nodeType === 3 && node.data.trim()) && !clear(getComputedStyle(el).color);
+    if (written || /^(img|svg|iframe|video)$/i.test(el.tagName) || [null, '::before', '::after'].some((part) => shows(el, part)))
+      found.push('<' + el.tagName.toLowerCase() + ' class="' + el.className + '"> floats while you scroll');
   }
   return found.concat(window.wrong.splice(0)).slice(0, 3);
 })()`;

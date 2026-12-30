@@ -30,7 +30,7 @@ builds the site and checks it in about a minute. `npm test -- speed` runs one pa
 |---|---|
 | `files` | sizes of everything a visitor downloads, no new library, no broken link, the last sun of a page has the colour of the next page |
 | `flight` | the dragon does not lie on words people are reading, on a phone and on a desktop |
-| `pages` | every page in seven windows: no errors, no sideways scrolling, no text outside the window, colours that follow each other |
+| `pages` | every page in seven windows: no errors, no sideways scrolling, no text outside the window, nothing that floats while you scroll, colours that follow each other |
 | `touch` | page travel, curtain, menu, and every character that answers a hand |
 | `quiet` | the page sleeps when nobody is there, memory does not grow, battery saver, less motion, no graphics |
 | `speed` | code and throwaway memory per frame, draw calls, shapes, no layout reads, no new styles while scrolling, real frames on a slowed processor, start-up |
