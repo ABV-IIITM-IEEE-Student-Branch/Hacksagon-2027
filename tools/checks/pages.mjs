@@ -7,6 +7,7 @@ const look = `(() => {
   if (!document.body.classList.contains('live')) found.push('is not drawn');
   if (wide > 0) found.push('scrolls sideways by ' + wide + ' px');
   if (document.querySelectorAll('h1').length !== 1) found.push('needs exactly one h1');
+  for (const t of scene.words) if (t.digits && t.pw && t.pw < t.cell * t.digits.length) found.push('the figure "' + t.txt + '" loses its last signs');
   const texts = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT), range = document.createRange();
   while (texts.nextNode()) {
     if (!texts.currentNode.data.trim()) continue;
