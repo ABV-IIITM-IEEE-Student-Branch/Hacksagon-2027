@@ -1,4 +1,5 @@
 import { max, sin } from '../maths';
+import type { about } from '../page';
 import { INK, PAPER, type Place3, type Screen } from '../types';
 import { lights, middle, pass, stars } from './kit';
 
@@ -21,12 +22,17 @@ const tall = [
   [1140, 560],
 ];
 
+/** How much lower the words end in a low window, such as a phone on its side. The sun and the head make room. */
+const lower = (P: ReturnType<typeof about>) =>
+  P.tall ? 0 : max(0, P.pin(P.all('.unveil')[0], 0, 1, 0, { at: 0 })[1] - 480);
+
 /** Empty scrolls, waiting for names. The dragon weaves through them: in front of one, behind the next. */
 export const open: Screen = {
   intro: 2.8,
   rest: 0.3,
   points: (P) => {
-    const look: Place3 = [P.tall ? 1 : -1, 0, 0.12];
+    const look: Place3 = [P.tall ? 1 : -1, 0, 0.12],
+      l = lower(P);
     return [
       [300, 300, -3600],
       [700, 240, -2800],
@@ -40,12 +46,12 @@ export const open: Screen = {
       [868, 548, 0, { n: -1, P: [195, 520, 0] }],
       [668, 604, 0, { n: -1, P: [140, 498, 0] }],
       [505, 735, 10, { n: -1, P: [84, 476, 0] }],
-      [372, 836, 20, { n: -1, P: [26, 518, 10] }],
-      [236, 816, 30, { n: -1, P: [14, 606, 25] }],
-      [192, 728, 40, { n: -1, P: [52, 700, 45] }],
-      [256, 668, 50, { n: -1, P: [122, 728, 55] }],
-      [340, 634, 60, { v: 0, n: -1, look, P: [178, 696, 60] }],
-      [334, 618, 65, { v: 0.5, n: -1, look, P: [184, 684, 65] }],
+      [372, 836 + l, 20, { n: -1, P: [26, 518, 10] }],
+      [236, 816 + l, 30, { n: -1, P: [14, 606, 25] }],
+      [192, 728 + l, 40, { n: -1, P: [52, 700, 45] }],
+      [256, 668 + l, 50, { n: -1, P: [122, 728, 55] }],
+      [340, 634 + l, 60, { v: 0, n: -1, look, P: [178, 696, 60] }],
+      [334, 618 + l, 65, { v: 0.5, n: -1, look, P: [184, 684, 65] }],
       // below the scrolls and out on the right, where the next words leave room
       [300, 730, 190, { P: [250, 700, 150] }],
       [560, 850, 290, { at: 0.1, P: [330, 740, 230] }],
@@ -53,12 +59,12 @@ export const open: Screen = {
       [1560, 800, 200, { at: 0.6, P: [440, 860, 200] }],
     ];
   },
-  suns: [
+  suns: (P) => [
     {
       ground: PAPER,
       sun: INK,
       x: 292,
-      y: 630,
+      y: 630 + lower(P),
       r: 138,
       z: -260,
       swell: [0.62, 1.12],
