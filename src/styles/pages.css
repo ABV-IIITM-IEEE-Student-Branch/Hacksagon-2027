@@ -803,8 +803,10 @@
   }
   .packages thead th {
     width: 33px;
-    height: 132px;
-    padding: 10px 0 0;
+    padding: 0 0 10px;
+  }
+  .packages thead div {
+    height: 122px;
     writing-mode: vertical-rl;
     transform: rotate(180deg);
     text-align: left;
