@@ -37,12 +37,11 @@ import portraits from '../pictures/team.webp?url';
               <i
                 class="seat"
                 data-box="crew"
-                data-with={person.with}
                 data-shot={person.photo}
                 style={
-                  person.photo !== undefined
-                    ? `--x:${person.photo % 4};--y:${Math.floor(person.photo / 4)}`
-                    : undefined
+                  person.photo === undefined
+                    ? undefined
+                    : `--x:${person.photo % 4};--y:${Math.floor(person.photo / 4)};--sheet:url(${portraits})`
                 }
               />
               <h3 class="big" data-p>

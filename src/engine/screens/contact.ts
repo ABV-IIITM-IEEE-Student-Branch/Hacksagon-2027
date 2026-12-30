@@ -1,64 +1,81 @@
-import { cos, PI, sin } from '../maths';
+import { cos, max, PI, sin } from '../maths';
 import { PAPER, RED, type Screen } from '../types';
 import { castle } from './castle';
-import { crane, hills, middle, wrap } from './kit';
+import { crane, flock, hills, wrap } from './kit';
+import { hung } from './team';
 
-/** contact: a crane takes your letter to the castle */
+/** Whom to write to, and a crane that takes your letter to the castle at the foot of the page. */
 export const open: Screen = {
   intro: 2.8,
-  rest: 0.3,
-  points: [
-    [200, 300, -3600],
-    [500, 220, -2900],
-    [900, 200, -2200],
-    [1280, 280, -1500],
-    [1500, 420, -900],
-    [1440, 560, -520, { N: [1420, 660, -520] }],
-    [1220, 610, -300, { N: [1180, 735, -300] }],
-    [980, 560, -180, { N: [900, 720, -180] }],
-    [860, 420, -160, { N: [700, 650, -160] }],
-    [900, 270, -120, { N: [780, 570, -120] }],
-    [1040, 190, -40, { N: [920, 536, -40] }],
-    [1160, 214, 40, { v: 0, look: [0.9, 0.3, 0.3], N: [1040, 560, 40] }],
-    [1166, 198, 45, { v: 0.5, look: [0.9, 0.3, 0.3], N: [1046, 548, 45] }],
-    [1330, 260, 60],
-  ],
-  suns: (P) => [
-    {
-      ground: RED,
-      sun: PAPER,
-      z: -900,
-      way: P.tall
-        ? [
-            [-1, 1090, 640, 170],
-            [0.35, 1090, 640, 170],
-            [0.8, 1090, 560, 0],
-          ]
-        : [
-            [-1, 1130, 400, 222],
-            [0.35, 1130, 400, 222],
-            [0.8, 1130, 340, 0],
-          ],
-    },
-  ],
+  rest: 0.2,
+  points: (P) => {
+    const [a, b] = P.all('.seat'),
+      n = P.n; // the castle stands at the end of the screen
+    return P.tall
+      ? [
+          // it looks in beside the title, then flies down behind the portraits
+          [200, 300, -3600],
+          [900, 200, -2200],
+          [1500, 320, -900],
+          [0, 0, 0, { P: [440, 420, -200], at: 0 }],
+          [0, 0, 0, { P: [398, 330, -20], at: 0 }],
+          [0, 0, 0, { P: [364, 246, 50], at: 0 }],
+          [0, 0, 0, { P: [318, 184, 60], at: 0, v: 0, look: [-1, 0.06, 0.12] }],
+          [0, 0, 0, { P: [312, 178, 62], at: 0, v: 0.06, look: [-1, 0.06, 0.12] }],
+          [0, 0, 0, { P: [300, 96, 110], at: 0.05 }],
+          [0, 0, 0, { P: [380, 70, 120], at: 0.12 }],
+          [0, 0, 0, { P: [440, 190, 20], at: 0.18 }],
+          P.pin(a, 1.9, -0.62, -100, { at: 0.2 }),
+          P.pin(a, 0.6, -0.6, -120, { at: 0.2 }),
+          P.pin(a, -0.2, -0.3, -110, { at: 0.24 }),
+          P.pin(a, -0.16, 0.7, -110),
+          P.pin(b, -0.16, 0.5, -110, { v: true }),
+          P.pin(b, 0.4, 1.3, -60),
+          P.pin(b, 1.9, 1.5, 20),
+          [0, 0, 0, { P: [350, 520, 60], at: n - 1 }],
+          [0, 0, 0, { P: [250, 640, 110], at: n - 1, v: n - 1 }],
+          [0, 0, 0, { P: [60, 660, 120], at: n - 0.9 }],
+        ]
+      : [
+          [200, 300, -3600],
+          [600, 220, -2700],
+          [1100, 200, -1700],
+          [1540, 260, -700],
+          [1620, 440, -260],
+          P.pin(a, 4.4, 1.12, -150, { at: 0 }),
+          P.pin(a, 2.6, 1.07, -140, { at: 0 }),
+          P.pin(a, 1.3, 1.02, -150, { at: 0 }),
+          P.pin(a, 0.5, 0.72, -150, { at: 0 }),
+          P.pin(a, -0.28, 0.82, -100, { at: 0 }),
+          P.pin(b, -0.5, 0.26, -30, { at: 0 }),
+          P.pin(b, -0.48, 0.86, 40, { at: 0, v: 0, look: [-1, 0.1, 0.14] }),
+          P.pin(b, -0.5, 0.82, 45, { at: 0, v: 0.2, look: [-1, 0.1, 0.14] }),
+          [420, 640, 100, { at: n - 1 }],
+          [250, 760, 90, { at: n - 1, v: n - 0.9 }],
+        ];
+  },
+  suns: [{ ground: RED, sun: PAPER, x: 720, y: 450, r: 0, z: -900 }],
   draw(G) {
-    const { X, Y, u, t } = G,
-      k = (G.tall ? 0.42 : 0.5) * u,
-      cx = X(G.tall ? 1100 : 1150),
-      foot = Y(G.tall ? 850 : 842);
-    hills(G, Y(905), 0.86, -4000, 0.8, t * 1.6);
+    const { X, u, t } = G,
+      foot = G.oy + G.sh - 0.085 * G.h,
+      k = (G.tall ? 0.46 : 0.52) * u,
+      cx = X(G.tall ? 720 : 940);
+    hung(G, 'person');
+    flock(G, 3, G.h * 0.12, 0.3, 1, -2400);
+    if (foot > G.h * 1.7) return;
+    hills(G, foot + 60 * u, 0.86, -4000, 0.8, t * 1.6);
     G.style();
-    castle(G, cx, foot, k, { floors: 6, wings: true, turn: -0.42 + sin(t * 0.13) * 0.03, z: -120 * u });
-    G.sea(Y(858), 34 * u, 420 * u, { ink: 0.85, drift: t * 8, last: 1 });
-    // out of the letter box at the left, across the page, down to the castle
+    castle(G, cx, foot, k, { floors: 6, wings: true, turn: -0.42 + sin(t * 0.13) * 0.03, z: -220 * u });
+    G.sea(foot + 14 * u, 34 * u, 420 * u, { ink: 0.85, drift: t * 8 });
+    // in from the left, over the water, down to the castle
     const p = wrap(t * 0.085),
       e = G.ss(0, 1, p),
+      from = max(foot - 250 * u, G.oy + G.sh * 0.62),
       x = G.mix(X(-160), cx - 20 * u, e),
-      y = G.mix(Y(G.tall ? 800 : 700), foot - 330 * k, e) - sin(p * PI) * 250 * u,
-      s = G.mix(0.62, 0.26, e) * u * (G.tall ? 1.15 : 1),
-      a = -0.2 * cos(p * PI);
+      y = G.mix(from, foot - 330 * k, e) - sin(p * PI) * 60 * u,
+      s = G.mix(0.62, 0.26, e) * u * (G.tall ? 1.15 : 1);
     G.style(0, G.clamp(p * 14) * G.clamp((1 - p) * 14));
-    crane(G, x, y, -30 - 60 * e, s, 1, 1, a);
+    crane(G, x, y, -30 - 60 * e, s, 1, 1, -0.12 * cos(p * PI));
     G.put(
       'letter',
       x + 128 * s,
@@ -71,22 +88,5 @@ export const open: Screen = {
       0,
     );
     G.style();
-  },
-};
-
-export const people: Screen = {
-  points: (P) => {
-    const h = P.all('.title .l')[0],
-      cards = P.all('.contact-card'),
-      last = cards[cards.length - 1];
-    return [
-      P.pin(h, 1.3, 0.2, -160),
-      P.pin(last, 1.15, 0.4, -220),
-      P.pin(last, 0.5, 1.15, -180),
-      P.pin(last, -0.25, 1.05, -120),
-    ];
-  },
-  draw(G) {
-    if (middle(G)) hills(G, G.h * 1.01, 0.8, -5000, 0.82, G.t * 1.4);
   },
 };
