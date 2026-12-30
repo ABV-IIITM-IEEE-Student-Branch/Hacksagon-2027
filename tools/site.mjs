@@ -22,6 +22,7 @@ export const pages = readdirSync('src/pages')
 /** Windows the site must work in: width, height, sharpness. */
 export const windows = {
   desktop: [1440, 900, 1],
+  sharp: [1440, 900, 2], // a laptop with a fine screen
   square: [1000, 1000, 1],
   tablet: [820, 1180, 1],
   phone: [390, 844, 2],

@@ -251,7 +251,7 @@ Styles are in `src/styles/`, one file per area. They are loaded in the order wri
 | Before you ask others to look | |
 |---|---|
 | `npm run check` | finds typing mistakes in code, pages and content |
-| `npm test` | checks every page in seven window sizes, that the dragon stays off the words, every link and button, download sizes, and the cost of a frame. About a minute |
+| `npm test` | checks every page in eight window sizes, that the dragon stays off the words, every link and button, download sizes, and the cost of a frame. About a minute |
 | `npm run look -- /team` | puts pictures of a page side by side in `looks/`. Look at the phone first, most visitors use one |
 
 1. Make a branch and commit in small steps. One idea per commit.

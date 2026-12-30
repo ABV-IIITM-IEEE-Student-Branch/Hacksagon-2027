@@ -302,7 +302,7 @@ function open(p) {
   // lay one screen's lines out on a picture of their own
   if (p.tex || !p.list.length) return;
   const q = dpr,
-    max = Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE));
+    max = Math.min(8192, gl.getParameter(gl.MAX_TEXTURE_SIZE)); // large figures on sharp laptops need more than 4096
   for (const t of p.list) {
     t.done = false;
     if (t.digits) {
@@ -316,7 +316,9 @@ function open(p) {
     t.pw = Math.min(max, t.pw);
     t.ph = Math.ceil((t.rh + t.pad * 2) * q);
   }
-  const W = Math.max(...p.list.map((t) => t.pw)) > 2044 ? max : 2048;
+  const widest = Math.max(...p.list.map((t) => t.pw));
+  let W = 2048;
+  while (W < widest) W *= 2;
   let x = 0,
     y = 0,
     row = 0;
