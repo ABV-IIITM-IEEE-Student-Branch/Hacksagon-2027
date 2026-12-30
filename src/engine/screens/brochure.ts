@@ -1,7 +1,6 @@
 import { cos, sin } from '../maths';
 import { PAPER, RED, type Screen } from '../types';
-import { beside, flock, hills, middle } from './kit';
-import { leafThrough } from './reader';
+import { beside, fetchBook, flock, hills, middle } from './kit';
 
 /** the brochure opens and the dragon comes out */
 export const open: Screen = {
@@ -105,11 +104,11 @@ export const open: Screen = {
   },
 };
 
-/** Leafing through it. */
+/** Reading it. */
 export const read: Screen = {
   points: (P) => beside(P, P.all('.reader')),
   draw(G) {
     if (middle(G)) hills(G, G.h * 1.01, 0.8, -5000, 0.82, G.t * 1.4);
   },
-  wire: leafThrough,
+  wire: fetchBook,
 };

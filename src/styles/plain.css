@@ -13,8 +13,7 @@
   background: #fff;
   color: #0d0d0d;
 }
-.flat .caps,
-.flat .turn {
+.flat .caps {
   display: none;
 }
 .flat .answers {

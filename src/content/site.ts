@@ -11,9 +11,9 @@ export const site = {
   /** Paste the Unstop link here once registration is live. While it is empty, the site says that registrations open soon. */
   register: '',
 
-  /** The brochure for participants as a PDF, once it is ready. Its preview is made of the pictures in src/pictures/brochure, see tools/README.md. */
+  /** The brochure for participants: the link of its PDF in Google Drive, shared with everyone who has the link. As soon as it is here, the Brochure page shows it instead of the blank pages. */
   brochure: '',
-  /** The sponsorship brochure as a PDF. The preview on the sponsors page is made of the pictures in src/pictures/sponsor-brochure; make them again when the PDF changes, see tools/README.md. */
+  /** The sponsorship brochure, in the same way. To change it, upload a new version of the same file in Drive, and the link stays right. */
   sponsorBrochure: 'https://drive.google.com/file/d/1GRedIkpbQqKMhYgjnJ-jq8CPqvfGnYu8/view',
 
   address:

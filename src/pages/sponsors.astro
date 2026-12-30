@@ -19,15 +19,6 @@ import {
   whySponsor,
 } from '../content/sponsors';
 
-const leaves = import.meta.glob<string>('../pictures/sponsor-brochure/*.webp', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-});
-const brochure = Object.keys(leaves)
-  .sort()
-  .map((file) => leaves[file]);
-
 // a row of the table: a dot for every package that has it, or words
 const cells = (upTo: (typeof perks)[number]['list'][number][1]) =>
   typeof upTo === 'number'
@@ -151,7 +142,7 @@ const letter = writeTo('Sponsoring Hacksagon 2027');
     <h2 class="big title">
       <Lines of={['The brochure']} />
     </h2>
-    <Reader title="Preview of the sponsorship brochure 2027" pages={brochure} />
+    <Reader title="Preview of the sponsorship brochure 2027" link={site.sponsorBrochure} />
     <p class="after">
       <Plate href={site.sponsorBrochure} target="_blank" rel="noopener">
         Open the PDF

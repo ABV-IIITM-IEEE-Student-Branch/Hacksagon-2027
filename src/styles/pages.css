@@ -525,7 +525,7 @@
 .reader {
   max-width: 940px;
   margin: 0 auto;
-  padding: 26px 26px 12px;
+  padding: 26px;
 }
 .leaves {
   display: flex;
@@ -538,6 +538,12 @@
   background: #131313;
   scrollbar-color: #b0121b #131313;
 }
+iframe.leaves {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+}
 .leaves:focus-visible {
   outline: 3px solid #b0121b;
 }
@@ -548,38 +554,6 @@
   height: auto;
   aspect-ratio: 1000/1414;
   background: #f4f2ee;
-}
-.turn {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 18px;
-  margin-top: 10px;
-  font-weight: 700;
-}
-.turn button {
-  display: grid;
-  place-content: center;
-  width: 46px;
-  height: 46px;
-}
-.turn button:disabled {
-  opacity: 0.25;
-  cursor: default;
-}
-.turn button:not(:disabled):hover {
-  color: #b0121b;
-}
-.turn svg {
-  width: 13px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
-}
-.count {
-  min-width: 5em;
-  text-align: center;
 }
 .after {
   margin-top: calc(var(--s) * 0.07);
@@ -830,7 +804,7 @@
     font-size: 20px;
   }
   .reader {
-    padding: 11px 0 16px;
+    padding: 21px 9px;
     margin: 0 6px;
   }
   .leaves {
@@ -840,6 +814,10 @@
     padding: 14px 10vw;
     overflow: auto hidden;
     scroll-snap-type: x mandatory;
+  }
+  iframe.leaves {
+    height: min(128vw, var(--s) * 0.76); /* a whole page, and room beside it to scroll on */
+    padding: 0;
   }
   .leaf {
     width: 62vw;

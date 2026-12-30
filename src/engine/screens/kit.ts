@@ -270,3 +270,19 @@ export const print = (
   sheet('paper', pad, at + 0.02);
   G.photo(i, sheet('ink', 0, at + 0.03), (z + 1.3) * G.u, hot);
 };
+
+/** Google's viewer is heavy, so the brochure is fetched when somebody stops at it, and never while the page moves. */
+export const fetchBook = () => {
+  const frame = document.querySelector<HTMLIFrameElement>('.reader iframe'),
+    src = frame?.src;
+  if (!src) return;
+  let soon = 0;
+  frame.removeAttribute('src');
+  new IntersectionObserver(
+    ([seen]) => {
+      clearTimeout(soon);
+      if (seen.isIntersecting && !frame.src) soon = window.setTimeout(() => (frame.src = src), 600);
+    },
+    { threshold: 0.6 },
+  ).observe(frame);
+};
