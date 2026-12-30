@@ -4,8 +4,6 @@ export interface Person {
   role?: string;
   /** Index of the portrait in src/pictures/team.webp. Leave it out to show a drawn builder until a photo is ready. */
   photo?: number;
-  /** What the stand-in figure holds when there is no photo. Leave it out for nothing. */
-  with?: 'laptop' | 'robot' | 'drone' | 'lantern' | 'tea' | 'pouch' | 'brush' | 'letter' | 'crane' | 'cheer';
 }
 
 export interface Row {

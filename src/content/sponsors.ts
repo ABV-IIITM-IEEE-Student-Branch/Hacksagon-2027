@@ -23,102 +23,107 @@ export const logoFile = ({ file, name }: Logo) => {
   return found;
 };
 
-export const whySponsor = [
-  'Hacksagon brings together dynamic student talent from across India to build hardware and software solutions over 36 hours at ABV-IIITM Gwalior.',
-  'The 2027 edition builds on 2026: 4,900+ participants, 1,000+ team registrations, 3L+ impressions on Unstop, and 180+ teams in the offline finale.',
-  'Sponsoring puts your brand in front of students, professionals and industry leaders across our campus events and digital campaigns.',
+export const whySponsor =
+  'Hacksagon brings together dynamic student talent from across India to build hardware and software solutions over 36 hours at ABV-IIITM Gwalior.';
+
+/** The 2026 edition in figures. */
+export const reach = [
+  { figure: '4,900+', of: 'participants in 2026' },
+  { figure: '1,000+', of: 'teams registered' },
+  { figure: '3L+', of: 'impressions on Unstop' },
+  { figure: '180+', of: 'teams at the finale' },
 ];
 
 export const sponsorBenefits = [
   {
     title: 'Brand visibility',
-    text: 'Logo placement on brochures, invitations, the official website and event materials.',
+    text: 'Your logo on brochures, invitations, the official website and event materials.',
   },
   {
     title: 'On-campus branding',
-    text: 'Banners, posters and acknowledgment boards at key locations across campus.',
+    text: 'Banners, posters and acknowledgment boards at key places across campus.',
   },
-  {
-    title: 'Main stage recognition',
-    text: 'Your logo displayed on the backdrop flex design during the event.',
-  },
-  {
-    title: 'Social media exposure',
-    text: 'Publicity across associated social channels before, during and after the hackathon.',
-  },
-  {
-    title: 'Recruitment potential',
-    text: 'Engage directly with skilled participants for hiring and internships.',
-  },
-  {
-    title: 'Brand alignment',
-    text: 'Position your organisation as a leader in innovation and technology.',
-  },
+  { title: 'Main stage recognition', text: 'Your logo on the backdrop behind the stage.' },
+  { title: 'Social media exposure', text: 'Posts on our channels before, during and after the event.' },
+  { title: 'Recruitment potential', text: 'Meet skilled participants for hiring and internships.' },
+  { title: 'Brand alignment', text: 'Stand out as a leader in innovation and technology.' },
 ];
 
 export const tiers = [
+  { name: 'Title', inr: '150K INR', usd: '1,650 USD' },
+  { name: 'Platinum', inr: '80K INR', usd: '900 USD' },
+  { name: 'Diamond', inr: '50K INR', usd: '550 USD' },
+  { name: 'Gold', inr: '35K INR', usd: '385 USD' },
+  { name: 'Silver', inr: '25K INR', usd: '275 USD' },
+];
+
+/** What every package holds, as in the sponsorship brochure. The number says how many packages have it, counted from Title: 5 is all of them, 1 only Title. Words in brackets stand in the table instead of a dot; add a number when one of them counts for several packages. */
+export const perks: {
+  group: string;
+  list: [perk: string, upTo: number | [word: string, packages?: number][]][];
+}[] = [
   {
-    name: 'Title',
-    price: '150K INR · 1,650 USD',
-    gets: [
-      'Logo on home page, main banner, brochures and prominent locations',
-      'Dedicated page in the navigation bar, co-host credit and "Powered by"',
-      'Logo on email templates, participant T-shirts and ID cards',
-      'Custom banner, flyers in kits, dedicated booth and merchandise distribution',
-      'Product video on website and creative social media reel',
-      'Opening ceremony recognition, talk, 4 mentors/reps and workshop/event',
-      'Sponsored tracks (if possible), pre- and post-event mail, participant database',
-      'Recruiters: LinkedIn & GitHub profiles, presentations, IIIT Gwalior drive, project repos and interview room',
+    group: 'Branding',
+    list: [
+      [
+        'Logo on our website',
+        [
+          ['Home page', 3],
+          ['Sponsors page', 2],
+        ],
+      ],
+      ['Logo on the main banner, brochures and prominent places', 5],
+      ['Merchandise for participants', 5],
+      ['Social media promotion', 5],
+      ['Your own banner at the venue', 4],
+      ['Flyers in participant kits, logo on ID cards', 3],
+      ['Logo on participant T-shirts', 2],
+      ['Your product video on our website', 2],
+      ['A page of your own in the menu', 1],
+      ['A co-host from your company, and “Powered by”', 1],
+      ['Logo in our emails', 1],
+      ['A booth of your own', 1],
+      ['A creative reel by our team', 1],
     ],
   },
   {
-    name: 'Platinum',
-    price: '80K INR · 900 USD',
-    gets: [
-      'Logo on home page, main banner, brochures and prominent locations',
-      'Logo on participant T-shirts and ID cards',
-      'Custom banner, flyers in kits and merchandise distribution',
-      'Product video on website and social media promotion',
-      'Opening ceremony recognition, talk, 2 mentors/reps and workshop/event',
-      'Sponsored tracks (if possible)',
-      'Recruiters: LinkedIn & GitHub profiles, presentations, IIIT Gwalior drive, project repos and interview room',
+    group: 'Engagement',
+    list: [
+      ['Recognition at the opening ceremony', 5],
+      ['Mentors or representatives you bring', [['4'], ['2'], ['1']]],
+      ['Host a workshop or an event', 3],
+      ['Talk at the opening ceremony', 2],
+      ['Sponsored tracks, if possible', 2],
+      ['Emails before and after the event', 1],
+      ['Participant database', 1],
     ],
   },
   {
-    name: 'Diamond',
-    price: '50K INR · 550 USD',
-    gets: [
-      'Logo on home page, main banner, brochures and prominent locations',
-      'Custom banner, flyers in kits, logo on ID cards and merchandise distribution',
-      'Social media promotion',
-      'Opening ceremony recognition, 1 mentor/rep and workshop/event',
-      'Recruiters: LinkedIn & GitHub profiles, presentations and IIIT Gwalior drive',
-    ],
-  },
-  {
-    name: 'Gold',
-    price: '35K INR · 385 USD',
-    gets: [
-      'Logo on sponsors page, main banner, brochures and prominent locations',
-      'Custom banner at venue and merchandise distribution',
-      'Social media promotion and opening ceremony recognition',
-      'Recruiters: LinkedIn and GitHub profiles',
-    ],
-  },
-  {
-    name: 'Silver',
-    price: '25K INR · 275 USD',
-    gets: [
-      'Logo on sponsors page, main banner, brochures and prominent locations',
-      'Merchandise distribution and social media promotion',
-      'Opening ceremony recognition',
-      'Recruiters: LinkedIn and GitHub profiles',
+    group: 'For recruiters',
+    list: [
+      ['LinkedIn and GitHub profiles', 5],
+      ['The presentations handed in', 3],
+      ['Recruitment drive among our students', 3],
+      ['Project repositories', 2],
+      ['An interview room', 2],
     ],
   },
 ];
 
-export const tierNote =
-  'For in-kind sponsors, we offer a social media shout-out and a feature on the sponsors page. Product videos are provided by the sponsor. Workshops can be online or offline. Emails are sent by organisers and reviewed before sending.';
+export const perksNote =
+  'Product videos come from the sponsor. Workshops can be online or on campus. Emails are sent by the organisers, after a review.';
+
+/** For companies the packages do not fit. */
+export const openHand = {
+  title: ['This is not', 'all of it'],
+  text: 'The packages are only a starting point. We are open to every kind of collaboration: tell us what your company needs, and we shape it around you.',
+  ideas: [
+    'Support in kind: software, credits, components or food',
+    'A workshop, a talk or a challenge of your own',
+    'A hiring drive or internships',
+    'Something nobody has tried here yet',
+  ],
+};
 
 export const partnerKinds = [
   {

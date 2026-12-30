@@ -4,58 +4,75 @@ import Screen from '../components/Screen.astro';
 import Lines from '../components/Lines.astro';
 import NextPage from '../components/NextPage.astro';
 import { contacts, site } from '../content/site';
+import { team } from '../content/team';
+import portraits from '../pictures/contacts.webp?url';
+
+// their roles are written once, in the team
+const everyone = team.flatMap((row) => row.people);
+const people = contacts.map((person) => ({
+  ...person,
+  role: everyone.find(({ name }) => name === person.name)?.role,
+}));
 ---
 
 <Page
   title="Contact, Hacksagon 2027"
-  description="Where to find Hacksagon in Gwalior, and how to write to the ABV-IIITM IEEE Student Branch."
+  description="Where to find Hacksagon in Gwalior, and who to write to."
   ground="red"
   reading
+  photos={{ sheet: portraits, grid: [contacts.length, 1, 1] }}
 >
-  <Screen name="x-open" ground="red" height={1.7}>
-    <h1 class="at big title left head">
-      <Lines of={['Reach us']} />
-    </h1>
-    <address class="at reach" style="font-style:normal">
-      <p class="say" data-p>
-        {site.address}
-      </p>
-      <p class="say" style="margin-top:.7em">
-        <a class="u" href={site.directions} target="_blank" rel="noopener">
-          <Lines of={['Get directions']} />
-        </a>
-      </p>
-      <a href={`mailto:${site.email}`} id="mail">
-        <span class="big l t">{site.email}</span>
-      </a>
-      <ul class="social say">
-        {site.social.map(({ name, href }) => (
+  <Screen name="x-open" ground="red" inner="reach">
+    <div>
+      <h1 class="big title">
+        <Lines of={['Reach us']} />
+      </h1>
+      <address>
+        <p class="say" data-p>
+          {site.address}
+        </p>
+        <p>
+          <a class="plate" href={site.directions} target="_blank" rel="noopener">
+            Get directions
+          </a>
+        </p>
+        <ul class="social say">
+          {site.social.map(({ name, href }) => (
+            <li>
+              <a class="u" href={href} target="_blank" rel="noopener">
+                <span class="l t">{name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </address>
+    </div>
+    <div>
+      <h2 class="big l t">Contact persons</h2>
+      <ul class="persons">
+        {people.map(({ name, role, email }, i) => (
           <li>
-            <a class="u" href={href} target="_blank" rel="noopener">
-              <span class="l t">{name}</span>
-            </a>
+            <i
+              class="seat"
+              data-box="person"
+              data-shot={i}
+              style={`--x:${i};--sheet:url(${portraits});--grid:${contacts.length * 100}% 100%`}
+            />
+            <div>
+              <h3 class="big" data-p>
+                {name}
+              </h3>
+              <p class="say" data-p>
+                {role}
+              </p>
+              <a class="u say" href={`mailto:${email}`}>
+                <span class="l t">{email}</span>
+              </a>
+            </div>
           </li>
         ))}
       </ul>
-    </address>
-  </Screen>
-
-  <Screen name="x-people" ground="red" inner="hung">
-    <h2 class="big title">
-      <Lines of={['Contact us']} />
-    </h2>
-    <p class="lead" data-p style="margin-bottom:calc(var(--s) * 0.06);max-width:34em">
-      Have questions about participating, sponsoring or partnering with Hacksagon 2027? Write directly to us.
-    </p>
-    <ul class="contacts">
-      {contacts.map(({ name, role, email }) => (
-        <li class="paper contact-card">
-          <h3>{name}</h3>
-          <p>{role}</p>
-          <a href={`mailto:${email}`}>{email}</a>
-        </li>
-      ))}
-    </ul>
+    </div>
   </Screen>
 
   <NextPage href="/" name="Start" label="Back to the" ground="red" sun="ink" />

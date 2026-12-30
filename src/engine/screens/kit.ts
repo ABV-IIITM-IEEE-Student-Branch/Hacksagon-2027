@@ -45,6 +45,23 @@ export const behind = (P: About, all: Element[], first = 0, at = 0.48) => {
   return l;
 };
 
+/** A flight down the margin beside things that fill the width, where nobody reads. first: 0 begins on the right, 1 on the left. It crosses to the other side below each one, unless it is the last on the page. */
+export const beside = (P: About, all: Element[], first = 0, last = false) => {
+  const l: Point[] = [];
+  all.forEach((e, i) => {
+    const way = (i + first) % 2 ? -1 : 1,
+      h = e.clientHeight / P.vh,
+      n = max(2, Math.round(h / 0.5));
+    for (let j = 0; j <= n; j++) {
+      const p = P.pin(e, 0, (j + 0.15) / (n + 0.3), j % 2 ? -150 : -70, { v: true, early: 0.08 });
+      p[0] = 720 + way * (P.tall ? 778 : 664 + (j % 2 ? 10 : -10));
+      l.push(p);
+    }
+    if (!last || i < all.length - 1) l.push(P.pin(e, 0.5, 1 + 0.05 / h, 20));
+  });
+  return l;
+};
+
 /** Runs from 0 to 1 and begins again. */
 export const wrap = (x: number) => x - Math.floor(x);
 
