@@ -17,7 +17,7 @@
   flex-direction: row-reverse;
 }
 .yr {
-  font-size: min(calc(var(--s) * 0.44), 27vw);
+  font-size: min(var(--s) * 0.44, 27vw);
   line-height: 0.8;
 }
 .year .lead {
@@ -47,7 +47,7 @@
   padding: calc(var(--s) * 0.06) 8vw calc(var(--s) * 0.26);
 }
 .whom .big {
-  font-size: min(calc(var(--s) * 0.12), 7.4vw);
+  font-size: min(var(--s) * 0.12, 7.4vw);
   line-height: 1;
 }
 .whom ul {
@@ -57,11 +57,11 @@
   width: min(34ch, 60vw);
 }
 .guests {
-  font-size: min(calc(var(--s) * 0.155), 11.4vw);
+  font-size: min(var(--s) * 0.155, 11.4vw);
 }
 .unveil {
-  top: calc(max(13%, 86px) + min(calc(var(--s) * 0.155), 11.4vw) * 1.98);
-  font-size: min(calc(var(--s) * 0.09), 6.6vw);
+  top: calc(max(13%, 86px) + min(var(--s) * 0.155, 11.4vw) * 1.98);
+  font-size: min(var(--s) * 0.09, 6.6vw);
 }
 .next {
   display: grid;
@@ -69,7 +69,7 @@
   gap: 0.35em;
 }
 .next .big {
-  font-size: min(calc(var(--s) * 0.16), 16.5vw);
+  font-size: min(var(--s) * 0.16, 16.5vw);
   line-height: 0.9;
 }
 .bench {
@@ -84,14 +84,14 @@
   justify-content: space-between;
 }
 .list .title {
-  font-size: min(calc(var(--s) * 0.15), 10vw);
+  font-size: min(var(--s) * 0.15, 10vw);
 }
 .list .say {
   font-size: clamp(18px, min(2.1vw, 3.3vh), 32px);
   margin-bottom: 0.35em;
 }
 .list li .big {
-  font-size: min(calc(var(--s) * 0.0585), 4.3vw);
+  font-size: min(var(--s) * 0.0585, 4.3vw);
   line-height: 1.02;
 }
 .track {
@@ -127,11 +127,6 @@
   background: #b0121b;
   margin-right: 0.58em;
   vertical-align: 0.08em;
-}
-@media (max-aspect-ratio: 1/1) {
-  .yr {
-    font-size: 27vw;
-  }
 }
 @media (max-aspect-ratio: 1/1), (max-height: 560px) {
   .bench {
@@ -174,19 +169,18 @@
     scroll-margin-top: 90px;
   }
   .track h3 {
+    padding-right: 0;
     font-size: min(42px, 11vw);
   }
 }
 @media (max-aspect-ratio: 3/4) {
   .guests {
-    font-size: min(calc(var(--s) * 0.105), 17.5vw);
+    font-size: min(var(--s) * 0.105, 17.5vw);
   }
   .unveil {
-    top: calc(max(13%, 86px) + min(calc(var(--s) * 0.105), 17.5vw) * 1.98);
-    font-size: min(calc(var(--s) * 0.062), 10vw);
+    top: calc(max(13%, 86px) + min(var(--s) * 0.105, 17.5vw) * 1.98);
+    font-size: min(var(--s) * 0.062, 10vw);
   }
-}
-@media (max-aspect-ratio: 3/4) {
   .year,
   .year:nth-child(even) {
     display: block;
@@ -251,7 +245,7 @@
 .sum {
   left: 8vw;
   top: max(13%, 86px);
-  font-size: min(calc(var(--s) * 0.46), 24.5vw);
+  font-size: min(var(--s) * 0.46, 24.5vw);
 }
 .hung {
   padding: calc(var(--s) * 0.14) 8vw calc(var(--s) * 0.12);
@@ -271,7 +265,7 @@
   padding-top: calc(var(--s) * 0.32);
 }
 .gifts .big {
-  font-size: min(calc(var(--s) * 0.066), 3.9vw);
+  font-size: min(var(--s) * 0.066, 3.9vw);
   margin-bottom: 0.22em;
 }
 .gifts .say {
@@ -305,7 +299,7 @@
   margin-bottom: 0.16em;
 }
 .when {
-  font-size: min(calc(var(--s) * 0.2), 12vw);
+  font-size: min(var(--s) * 0.2, 12vw);
   line-height: 0.92;
 }
 .floor h3 {
@@ -389,7 +383,7 @@
   margin: calc(var(--s) * 0.1) 0 calc(var(--s) * 0.14);
 }
 .figures .big {
-  font-size: min(calc(var(--s) * 0.17), 8.2vw);
+  font-size: min(var(--s) * 0.17, 8.2vw);
   margin-bottom: 0.06em;
 }
 .benefits {
@@ -399,11 +393,20 @@
   font-size: clamp(15px, 1.12vw, 18px);
   line-height: 1.45;
 }
-.paper .benefits h3,
-.paper.benefits h3 {
-  font-size: clamp(25px, 2.1vw, 36px);
-  margin-bottom: 0.25em;
+.paper.benefits h3,
+.paper .benefits h4 {
+  font:
+    400 clamp(25px, 2.1vw, 36px)/0.96 'League Gothic',
+    Impact,
+    sans-serif;
+  margin: 0 0 0.25em;
   color: #b0121b;
+}
+.partner-kinds {
+  margin-top: calc(var(--s) * 0.2);
+}
+.partner-kinds .benefits {
+  margin-top: calc(var(--s) * 0.05);
 }
 .packages table {
   width: 100%;
@@ -492,7 +495,7 @@
 }
 .hung.hand .title {
   margin: 0;
-  font-size: min(calc(var(--s) * 0.24), 13.4vw);
+  font-size: min(var(--s) * 0.24, 13.4vw);
 }
 .hand ul {
   margin: 1.6em 0 2em;
@@ -524,7 +527,7 @@
   flex-direction: column;
   align-items: center;
   gap: 18px;
-  height: min(calc(var(--s) * 0.76), 1100px);
+  height: min(var(--s) * 0.76, 1100px);
   padding: 18px;
   overflow: hidden auto;
   background: #131313;
@@ -641,7 +644,7 @@
   flex: 1;
 }
 .mate .big {
-  font-size: min(calc(var(--s) * 0.1), 6.2vw);
+  font-size: min(var(--s) * 0.1, 6.2vw);
   margin-bottom: 0.35em;
 }
 .mate .say {
@@ -650,7 +653,7 @@
 }
 /* the team: a row of figures over their names. .seat is where the canvas draws a figure */
 .row {
-  --seat: min(calc(var(--s) * 0.4), calc(84vw / var(--n) * 1.24));
+  --seat: min(var(--s) * 0.4, calc(84vw / var(--n) * 1.24));
 }
 .row + .row {
   margin-top: calc(var(--s) * 0.13);
@@ -660,7 +663,7 @@
   margin-bottom: calc(var(--s) * 0.14);
 }
 .row > .big {
-  font-size: min(calc(var(--s) * 0.11), 6.6vw);
+  font-size: min(var(--s) * 0.11, 6.6vw);
   line-height: 0.95;
   margin: calc(var(--s) * 0.2) 0 calc(var(--s) * 0.04);
 }
@@ -685,12 +688,12 @@
   margin: 0 auto;
 }
 .crew .big {
-  font-size: min(calc(var(--s) * 0.062), calc(84vw / var(--n) * 0.19));
+  font-size: min(var(--s) * 0.062, calc(84vw / var(--n) * 0.19));
   line-height: 1;
   margin-bottom: 0.15em;
 }
 .top .crew .big {
-  font-size: min(calc(var(--s) * 0.075), 5vw);
+  font-size: min(var(--s) * 0.075, 5vw);
 }
 /* where to find us, and whom to write to */
 .reach {
@@ -708,7 +711,7 @@
 }
 .reach h2 {
   margin: calc(var(--s) * 0.035) 0 calc(var(--s) * 0.05);
-  font-size: min(calc(var(--s) * 0.09), 5.6vw);
+  font-size: min(var(--s) * 0.09, 5.6vw);
 }
 .persons li {
   display: grid;
@@ -724,7 +727,7 @@
   width: calc(var(--s) * 0.245);
 }
 .persons .big {
-  font-size: min(calc(var(--s) * 0.068), 4.2vw);
+  font-size: min(var(--s) * 0.068, 4.2vw);
   line-height: 1;
   margin-bottom: 0.15em;
 }
@@ -788,9 +791,6 @@
     table-layout: fixed;
     font-size: 13.5px;
   }
-  .packages thead th {
-    width: 33px;
-  }
   .packages td {
     font-size: 11px;
     line-height: 1.15;
@@ -800,24 +800,20 @@
     height: 13px;
   }
   .packages thead th {
+    width: 33px;
     height: 132px;
-    padding: 0 0 10px;
-  }
-  .packages thead th > * {
-    display: inline;
-    writing-mode: vertical-rl;
-  }
-  .packages thead th {
+    padding: 10px 0 0;
     writing-mode: vertical-rl;
     transform: rotate(180deg);
     text-align: left;
-    padding: 10px 0 0;
     white-space: nowrap;
     font-size: 11px;
     line-height: 1.1;
   }
+  .packages thead span {
+    display: inline;
+  }
   .packages thead b {
-    display: block;
     margin: 0;
     font-size: 20px;
   }
@@ -966,9 +962,6 @@ a:hover .l.big,
 }
 .flat .list {
   display: block;
-}
-.flat .list ul {
-  margin-bottom: 1.5em;
 }
 .flat .rs {
   width: auto;

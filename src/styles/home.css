@@ -13,7 +13,7 @@
   background: none;
 }
 .mark + .say {
-  bottom: calc(16% + var(--gap));
+  bottom: calc(7% + 72px + var(--gap));
 }
 .soon {
   left: 8vw;
@@ -28,7 +28,7 @@
   .mark + .say {
     left: 0;
     right: 0;
-    bottom: calc(15% + var(--gap));
+    bottom: calc(7% + 66px + var(--gap));
     font-size: min(4.2vw, 19px);
   }
   .mark + .say .l {
@@ -43,7 +43,7 @@
 .num {
   right: 8vw;
   top: 13%;
-  font-size: min(calc(var(--s) * 0.46), 28.7vw);
+  font-size: min(var(--s) * 0.46, 28.7vw);
 }
 .sub {
   left: 47vw;
@@ -52,7 +52,7 @@
 .clock {
   left: 8vw;
   top: 37%;
-  font-size: min(calc(var(--s) * 0.31), 20vw);
+  font-size: min(var(--s) * 0.31, 20vw);
 }
 .clocksay {
   left: 24.5vw;
@@ -71,7 +71,7 @@
   justify-content: space-between;
 }
 .tracks li {
-  font-size: min(calc(var(--s) * 0.086), 12vw);
+  font-size: min(var(--s) * 0.086, 12vw);
   line-height: 0.92;
   cursor: pointer;
 }
@@ -82,7 +82,7 @@
   transform: translateY(-50%);
 }
 .day .big {
-  font-size: min(calc(var(--s) * 0.27), 17vw);
+  font-size: min(var(--s) * 0.27, 17vw);
 }
 .day .say {
   margin-top: 0.5em;
@@ -102,7 +102,7 @@
 }
 .road {
   top: 15.5%;
-  font-size: min(calc(var(--s) * 0.15), 13vw);
+  font-size: min(var(--s) * 0.15, 13vw);
 }
 /* the questions hang on a thread, like the pages in the menu. The answer comes on paper that the canvas draws into .answers */
 .asked {
@@ -147,7 +147,7 @@
   transform: scale(1.12);
 }
 .ask .big {
-  font-size: min(calc(var(--s) * 0.066), 9.4vw);
+  font-size: min(var(--s) * 0.066, 9.4vw);
   line-height: 1.02;
 }
 .answers {
@@ -176,7 +176,7 @@
 }
 .sun {
   left: 50%;
-  top: calc(50% + min(calc(var(--s) * 0.0555), 5.97vw));
+  top: calc(50% + min(var(--s) * 0.0555, 5.97vw));
   width: min(59.5vh, 64vw);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
@@ -188,27 +188,27 @@
   margin: 0 auto;
 }
 .signup {
-  font-size: min(calc(var(--s) * 0.108), 11.6vw);
+  font-size: min(var(--s) * 0.108, 11.6vw);
   line-height: 1;
 }
 .bye {
   left: 8vw;
   top: max(55.5%, calc(50% + 74px));
-  font-size: min(calc(var(--s) * 0.15), 11.4vw);
+  font-size: min(var(--s) * 0.15, 11.4vw);
 }
 .who {
   left: 8vw;
-  top: 70.5%;
+  top: calc(max(55.5%, 50% + 74px) + 2 * min(var(--s) * 0.15, 11.4vw));
   font-weight: 700;
   font-size: clamp(14px, 1.35vw, 21px);
   line-height: 1.5;
 }
+.who .plate {
+  margin-top: 1.2em;
+}
 @media (max-aspect-ratio: 1/1) {
-  .who {
-    top: 67%;
-  }
   .num {
-    font-size: min(calc(var(--s) * 0.46), 42vw);
+    font-size: min(var(--s) * 0.46, 42vw);
     top: 50%;
   }
   .sub {
@@ -217,13 +217,13 @@
     bottom: calc(10% + var(--gap));
   }
   .day .big {
-    font-size: min(calc(var(--s) * 0.24), 23vw);
+    font-size: min(var(--s) * 0.24, 23vw);
   }
   .mid {
     top: 56%;
   }
   .clock {
-    font-size: min(calc(var(--s) * 0.26), 32vw);
+    font-size: min(var(--s) * 0.26, 32vw);
     top: 36%;
   }
   .clocksay {
@@ -231,7 +231,7 @@
     top: 45%;
   }
   .ask .big {
-    font-size: min(calc(var(--s) * 0.055), 6vw);
+    font-size: min(var(--s) * 0.055, 6vw);
   }
   .answers {
     left: 52vw;
@@ -251,14 +251,14 @@
 }
 @media (max-aspect-ratio: 3/4) {
   .title {
-    font-size: min(calc(var(--s) * 0.13), 21vw);
+    font-size: min(var(--s) * 0.13, 21vw);
   }
   .tracks {
     top: 35%;
     bottom: calc(5% + var(--gap));
   }
   .tracks li {
-    font-size: min(calc(var(--s) * 0.05), 11.6vw);
+    font-size: min(var(--s) * 0.05, 11.6vw);
   }
   .num {
     top: 52%;
@@ -272,7 +272,7 @@
     top: 47%;
   }
   .asked {
-    font-size: min(calc(var(--s) * 0.11), 20vw);
+    font-size: min(var(--s) * 0.11, 20vw);
   }
   .ask {
     top: 24.5%;
@@ -290,7 +290,7 @@
     border-width: 2.5px;
   }
   .ask .big {
-    font-size: min(calc(var(--s) * 0.042), 8.6vw);
+    font-size: min(var(--s) * 0.042, 8.6vw);
     line-height: 1.06;
   }
   .answers {
@@ -312,7 +312,7 @@
     font-size: min(18vw, calc(var(--s) * 0.083));
   }
   .who {
-    top: 62.4%;
+    top: calc(max(54%, 50% + 70px) + 2 * min(18vw, calc(var(--s) * 0.083)));
     font-size: 15px;
   }
   .since {
@@ -328,5 +328,23 @@
   }
   .purse {
     top: 50%;
+  }
+}
+/* a phone on its side */
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+  .ask {
+    top: 38%;
+  }
+  .ask::before {
+    left: 8px;
+  }
+  .ask button {
+    gap: 16px;
+    padding: 0.05em 0;
+  }
+  .ask button::before {
+    width: 19px;
+    height: 19px;
+    border-width: 2.5px;
   }
 }
