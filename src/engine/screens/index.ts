@@ -14,6 +14,7 @@ import * as about from './about';
 import * as themes from './themes';
 import * as rewards from './rewards';
 import * as schedule from './schedule';
+import * as mentors from './mentors';
 import * as sponsorsPage from './sponsors';
 import * as partners from './partners';
 import * as team from './team';
@@ -45,6 +46,8 @@ export const screens: Record<string, Screen> = {
   'r-gifts': rewards.gifts,
   'r-wall': rewards.wall,
   'c-climb': schedule.climb,
+  'j-open': mentors.open,
+  'j-look': mentors.look,
   's-open': sponsorsPage.open,
   's-tiers': sponsorsPage.tiers,
   's-wall': sponsorsPage.wall,

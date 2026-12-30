@@ -60,6 +60,13 @@
 .whom .lead {
   width: min(34ch, 60vw);
 }
+.guests {
+  font-size: min(calc(var(--s) * 0.155), 11.4vw);
+}
+.unveil {
+  top: calc(max(13%, 86px) + min(calc(var(--s) * 0.155), 11.4vw) * 1.98);
+  font-size: min(calc(var(--s) * 0.09), 6.6vw);
+}
 .next {
   display: grid;
   place-content: center;
@@ -180,6 +187,15 @@
   }
 }
 @media (max-aspect-ratio: 3/4) {
+  .guests {
+    font-size: min(calc(var(--s) * 0.105), 17.5vw);
+  }
+  .unveil {
+    top: calc(max(13%, 86px) + min(calc(var(--s) * 0.105), 17.5vw) * 1.98);
+    font-size: min(calc(var(--s) * 0.062), 10vw);
+  }
+}
+@media (max-aspect-ratio: 3/4) {
   .year,
   .year:nth-child(even) {
     display: block;
@@ -240,14 +256,14 @@
 }
 .gifts {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 4vw;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2.6vw;
 }
 .gifts li {
   padding-top: calc(var(--s) * 0.32);
 }
 .gifts .big {
-  font-size: min(calc(var(--s) * 0.072), 4.6vw);
+  font-size: min(calc(var(--s) * 0.066), 3.9vw);
   margin-bottom: 0.22em;
 }
 .gifts .say {
@@ -304,8 +320,8 @@
     font-size: 14vw;
   }
   .gifts {
-    grid-template-columns: 1fr 1fr;
-    gap: calc(var(--s) * 0.07) 7vw;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--s) * 0.06) 7vw;
   }
   .gifts li {
     padding-top: calc(var(--s) * 0.2);

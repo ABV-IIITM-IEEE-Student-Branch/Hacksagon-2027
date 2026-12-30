@@ -13,6 +13,7 @@ export const pages: PageLink[] = [
   { name: 'Themes', href: '/themes' },
   { name: 'Rewards', href: '/rewards' },
   { name: 'Schedule', href: '/schedule' },
+  { name: 'Mentors and judges', href: '/mentors', more: true },
   { name: 'Sponsors', href: '/sponsors' },
   { name: 'Partners', href: '/partners' },
   { name: 'Meet our team', href: '/team', spare: true },
