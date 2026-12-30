@@ -733,6 +733,9 @@
 .persons .seat {
   width: calc(var(--seat) * 0.845);
 }
+.flat .persons .seat {
+  width: calc(var(--seat) * 0.8);
+}
 .persons .big {
   font-size: min(var(--s) * 0.068, 4.2vw);
   line-height: 1;
@@ -918,6 +921,12 @@
     top: 23%;
     bottom: auto;
   }
+}
+/* or the frame round them would break when they are reached by keyboard */
+.u,
+.list a,
+.logos a {
+  display: block;
 }
 .u .l {
   text-decoration: underline 2px;
