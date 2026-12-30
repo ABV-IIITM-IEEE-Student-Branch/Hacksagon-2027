@@ -4,7 +4,7 @@ import { KW, rad, X, Y, Z } from './dragon';
 import { DL, item, NR, nv, rewind, room, vert, VF, vtx, widen } from './draw/batch';
 import { SH, SW } from './draw/programs';
 import { RECT } from './draw/sheet';
-import { NONE, pages, spots, words } from './lettering';
+import { LIE, NONE, pages, spots, words } from './lettering';
 import { clamp, F32, H, mix, ss } from './maths';
 import { now } from './now';
 import { secs, SECTIONS } from './page';
@@ -449,6 +449,22 @@ function surface(name: string, n: number, bias: number, u0: number, u1: number, 
     widen(Math.max(zh - m, m - zl));
     item(m, n, at);
   }
+}
+
+/** A button: a wooden plate with red ends under its label, red all over while you point at it. */
+export function plank(t, c: number) {
+  const [dx, dy, w, h] = t.plate,
+    x = t.x + t.pad + dx,
+    y = Math.round((t.y - c) * dpr) / dpr + t.pad + dy,
+    z = ((t.runs ? LIE : 0) - 2) * u;
+  if (y > vh + 4 || y + h < -4) return;
+  G.style();
+  G.box('paper', x - 2, y - 2, w + 4, h + 4, z);
+  G.box('ink', x, y, w, h, z + 0.3);
+  G.box(t.on ? 'red' : 'paper', x + 3, y + 3, w - 6, h - 6, z + 0.6);
+  if (t.on) return;
+  G.box('red', x + 3, y + 3, 11, h - 6, z + 0.9);
+  G.box('red', x + w - 14, y + 3, 11, h - 6, z + 0.9);
 }
 
 /** Reading text sits on hanging paper. The paper is cloth in the same space as the dragon, the text on it is ordinary page text. */

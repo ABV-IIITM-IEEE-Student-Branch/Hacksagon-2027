@@ -133,6 +133,9 @@ section {
 .live .t {
   color: transparent;
 }
+.live .t:not(:hover) {
+  text-decoration-color: transparent;
+}
 /* a wooden plate with red ends, like the rods the papers hang from: where a click leads somewhere important */
 .plate {
   display: inline-block;
@@ -154,6 +157,12 @@ section {
     color: #fff;
     background: #b0121b;
   }
+}
+/* the canvas draws it, so that it stays with everything around it */
+.live .plate {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
 }
 a:focus-visible,
 button:focus-visible,

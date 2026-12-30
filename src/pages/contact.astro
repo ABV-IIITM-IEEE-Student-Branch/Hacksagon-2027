@@ -2,6 +2,7 @@
 import Page from '../layouts/Page.astro';
 import Screen from '../components/Screen.astro';
 import Lines from '../components/Lines.astro';
+import Plate from '../components/Plate.astro';
 import NextPage from '../components/NextPage.astro';
 import { contacts, site } from '../content/site';
 import { team } from '../content/team';
@@ -32,9 +33,9 @@ const people = contacts.map((person) => ({
           {site.address}
         </p>
         <p>
-          <a class="plate" href={site.directions} target="_blank" rel="noopener">
+          <Plate href={site.directions} target="_blank" rel="noopener">
             Get directions
-          </a>
+          </Plate>
         </p>
         <ul class="social say">
           {site.social.map(({ name, href }) => (

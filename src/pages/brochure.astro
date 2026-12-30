@@ -2,6 +2,7 @@
 import Page from '../layouts/Page.astro';
 import Screen from '../components/Screen.astro';
 import Lines from '../components/Lines.astro';
+import Plate from '../components/Plate.astro';
 import Reader from '../components/Reader.astro';
 import NextPage from '../components/NextPage.astro';
 import { site } from '../content/site';
@@ -52,9 +53,9 @@ const blank = ['What Hacksagon is', 'Themes', 'Schedule', 'Prizes', 'How to join
     </Reader>
     {site.brochure && (
       <p class="after">
-        <a class="plate" href={site.brochure} target="_blank" rel="noopener">
+        <Plate href={site.brochure} target="_blank" rel="noopener">
           Open the PDF
-        </a>
+        </Plate>
       </p>
     )}
   </Screen>

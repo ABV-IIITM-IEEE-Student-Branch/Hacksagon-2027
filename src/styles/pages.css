@@ -507,8 +507,10 @@
 .hand li + li {
   margin-top: 0.7em;
 }
-.hand li::before {
-  content: '';
+.hand li > span {
+  display: block;
+}
+.hand i {
   position: absolute;
   left: 0;
   top: 0.28em;
@@ -516,6 +518,9 @@
   height: 0.8em;
   border-radius: 50%;
   background: #b0121b;
+}
+.live .hand i {
+  visibility: hidden; /* the canvas draws them */
 }
 .reader {
   max-width: 940px;
@@ -919,11 +924,13 @@
   text-underline-offset: 0.34em;
   text-decoration-color: var(--rod);
 }
-a:hover .l.big,
-.u:hover .l {
+a:hover .l.big {
   text-decoration: underline 4px;
   text-underline-offset: 0.2em;
   text-decoration-color: var(--rod);
+}
+.u:hover .l {
+  text-decoration-thickness: 4px;
 }
 .sun:hover .l.big {
   text-decoration: none;
