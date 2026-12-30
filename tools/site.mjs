@@ -55,17 +55,21 @@ const listen = `
   const say = console.error;
   console.error = (...all) => { wrong.push(all.map((x) => (x && x.stack) || x).join(' ').slice(0, 400)); say(...all); };`;
 
-/** Opens a page and waits until it draws. slow: how many times slower the processor should be. before: code to run first. calm: someone who asked for less motion. */
+/** Opens a page and waits until it draws. slow: how many times slower the processor should be. before: code to run first. calm: someone who asked for less motion. guests: let the brochure come from Google Drive, which no test should depend on. */
 export async function openPage(
   browser,
   address,
   [width, height, sharpness],
-  { slow = 1, before, calm } = {},
+  { slow = 1, before, calm, guests } = {},
 ) {
   const page = await browser.page();
   await page.size(width, height, sharpness);
   await page.before(listen);
   if (before) await page.before(before);
+  if (!guests) {
+    await page.send('Network.enable');
+    await page.send('Network.setBlockedURLs', { urls: ['*://drive.google.com/*'] });
+  }
   if (slow > 1) await page.send('Emulation.setCPUThrottlingRate', { rate: slow });
   if (calm)
     await page.send('Emulation.setEmulatedMedia', {

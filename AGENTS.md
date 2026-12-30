@@ -81,7 +81,7 @@ These are strict. They hold for everything that is reached from `draw(G)`, `tick
 
 **When loading**
 
-10. **No new packages and no outside scripts.** *Checked.*
+10. **No new packages and no outside scripts.** The one guest is Google Drive's preview of a brochure, which the owners asked for. It is heavy, so it is fetched when somebody stops at it and never while the page moves. *Checked.*
 11. **Stay within these sizes,** compressed. *Checked.*
 
     | | At most | Now |
@@ -90,11 +90,10 @@ These are strict. They hold for everything that is reached from `draw(G)`, `tick
     | words and styles of one page | 12 KB | 11.6 KB |
     | the sheet of drawings | 200 KB | 187 KB |
     | one sheet of photographs | 300 KB | 260 KB |
-    | one page of a brochure | 210 KB | 198 KB |
     | one logo | 16 KB | 14 KB |
     | a first visit to the home page, everything | 450 KB | 424 KB |
 
-    The engine and the sponsors page are full: when something comes, something else has to go.
+    The engine is full: when something comes, something else has to go.
 
 12. **Pictures are WebP,** as large as they are shown and no larger, with `width`, `height` and `loading="lazy"`. They live in `src/pictures/` and are imported with `?url`, never in `public/`: browsers keep files for a year, and only an imported picture gets a new address when it changes. *Checked.*
 13. **The first screen comes first.** What it does not need waits until it is near. Cut long work into pieces with `breath()`.

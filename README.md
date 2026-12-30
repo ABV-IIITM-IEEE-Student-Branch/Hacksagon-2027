@@ -33,9 +33,9 @@ Then open http://localhost:4321. Pages refresh by themselves when you save.
 | `npm run look -- /team` | takes pictures of a page on a desktop and a phone, in `looks/` |
 | `npm run build`, `npm run preview` | makes the finished site in `dist/`, and shows it |
 | `npm run format` | tidies the code |
-| `npm run drawings`, `npm run photos`, `npm run brochure` | remake the sheet of characters, the sheets of photographs and the pages of a brochure |
+| `npm run drawings`, `npm run photos` | remake the sheet of characters and the sheets of photographs |
 
-`npm test`, `look`, `drawings`, `photos` and `brochure` use the Chrome or Edge you already have.
+`npm test`, `look`, `drawings` and `photos` use the Chrome or Edge you already have.
 
 ## Change the content
 
@@ -43,7 +43,7 @@ Everything a team member is likely to change is in `src/content/`. Open the file
 
 | To change | Open |
 |---|---|
-| the Unstop link, who to write to, the PDFs, social links | `site.ts` |
+| the Unstop link, who to write to, the brochures, social links | `site.ts` |
 | dates and what happens on them | `schedule.ts` |
 | the ten tracks | `tracks.ts` |
 | the team | `team.ts` |
@@ -64,7 +64,7 @@ Everything a team member is likely to change is in `src/content/`. Open the file
 
 **When registration opens,** paste the Unstop link into `register` in `site.ts`. "Registrations open soon on Unstop" turns into "Register on Unstop" everywhere, with the link.
 
-**A brochure** is shown as pictures, one for every page, because they load quickly and need nothing from outside. Export its pages from Canva as PNG into a folder and run `npm run brochure -- path/to/folder brochure`. The pages appear on the Brochure page by themselves. For the sponsors' one, write `sponsor-brochure` instead. The links to the PDFs are in `site.ts`.
+**When the participants' brochure is ready,** upload the PDF to Google Drive, share it with "Anyone with the link", and paste the link into `brochure` in `site.ts`. The Brochure page then shows Drive's own preview instead of the blank pages. The sponsors' one is `sponsorBrochure`. To replace a PDF later, use "Manage versions" on the same file in Drive, and the link stays right.
 
 **To replace a picture,** such as the wordmark or a logo, put the new file in `src/pictures/` under the old name. It gets a new address when the site is built, so everyone sees it at once, even people whose browser has kept the old one.
 

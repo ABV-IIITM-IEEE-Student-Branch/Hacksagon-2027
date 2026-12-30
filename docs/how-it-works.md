@@ -171,7 +171,7 @@ A drawing placed with `G.put` stays where and as large as you say. Its depth onl
 | `lettering.ts` | the text on the canvas |
 | `stage.ts`, `suns.ts`, `photos.ts` | what characters can use |
 | `frame.ts`, `draw/` | the frame, the list, the programs on the graphics chip, the sheet of drawings |
-| `screens/` | one file per page, plus `kit.ts` (small shared characters and flights), `building.ts` (3D), `castle.ts` and `reader.ts` (leafing through a brochure) |
+| `screens/` | one file per page, plus `kit.ts` (small shared characters and flights), `building.ts` (3D) and `castle.ts` |
 
 ## Recipes
 
