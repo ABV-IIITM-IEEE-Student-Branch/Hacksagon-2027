@@ -23,7 +23,7 @@ Everything on the screen follows from those two numbers. Nothing has to be start
 
 ```js
 scene.at(1.4, 3)            // the page scrolled 1.4 windows down, 3 seconds in
-scene.in('prize', 0.6, 3)   // the same, counted from the screen called "prize"
+scene.stops()               // every screen with the scroll it starts at
 scene.go()                  // carry on
 ```
 

@@ -19,7 +19,7 @@ export const fetchPhotos = () => {
     now.photos = null;
   }
   if (!src) return;
-  now.album = (m.album || '2,2,.668').split(',').map(Number);
+  now.album = m.album!.split(',').map(Number);
   const i = new Image();
   i.src = src;
   ready(i).then(() => {

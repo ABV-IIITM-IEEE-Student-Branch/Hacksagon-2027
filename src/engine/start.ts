@@ -123,10 +123,6 @@ export function start() {
           paint(v, intro);
           return Math.round(sAt(v));
         },
-        in(id: string, q: number, t) {
-          const i = SECTIONS.findIndex((s) => s.id === id);
-          return (window as any).scene.at(secs[i].T / vh + q, t);
-        },
         go() {
           now.held = null;
           wakeUp();

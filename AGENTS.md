@@ -87,7 +87,7 @@ These are strict. They hold for everything that is reached from `draw(G)`, `tick
     |---|---|---|
     | the engine, all JavaScript | 45 KB | 44.7 KB |
     | words and styles of one page | 12 KB | 11.9 KB |
-    | the sheet of drawings | 200 KB | 187 KB |
+    | the sheet of drawings | 200 KB | 186 KB |
     | one sheet of photographs | 300 KB | 260 KB |
     | one page of a brochure | 210 KB | 198 KB |
     | one logo | 16 KB | 14 KB |

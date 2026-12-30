@@ -24,6 +24,7 @@ export let vb: WebGLBuffer,
   quad: WebGLBuffer,
   quadI: WebGLBuffer,
   hv: WebGLBuffer,
+  pb: WebGLBuffer,
   hi: WebGLBuffer[];
 
 /** A flat net of triangles, nx by ny. put(x, y) says where each knot goes. */
@@ -47,7 +48,7 @@ export const grid = (
 export const QN = 24 * 6 * 6;
 
 export function makeBuffers() {
-  [vb, ib, quad, quadI, hv] = Array.from({ length: 5 }, () => gl.createBuffer()!);
+  [vb, ib, quad, quadI, hv, pb] = Array.from({ length: 6 }, () => gl.createBuffer()!);
   hi = [gl.createBuffer()!, gl.createBuffer()!];
   gl.bindBuffer(gl.ARRAY_BUFFER, vb);
   gl.bufferData(gl.ARRAY_BUFFER, vert.byteLength, gl.DYNAMIC_DRAW);

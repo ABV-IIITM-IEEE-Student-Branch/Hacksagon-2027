@@ -96,10 +96,10 @@ export function buildPrograms() {
   );
   // photographs printed in ink and red on paper. They turn back into the real picture when you point at them
   pShot = prog(
-    `attribute vec2 a;uniform vec4 uA;uniform vec2 uR,uP[4];varying vec2 v;void main(){v=uA.xy+a*uA.zw;vec2 p=mix(mix(uP[0],uP[1],a.x),mix(uP[2],uP[3],a.x),a.y);${PLACE}}`,
+    `attribute vec4 a;attribute float b;uniform vec2 uR;varying vec3 v;void main(){v=vec3(a.zw,b);vec2 p=a.xy;${PLACE}}`,
     INKP +
-      'uniform sampler2D uT;uniform float uH;varying vec2 v;void main(){vec3 c=texture2D(uT,v).rgb;float l=smoothstep(.02,.95,dot(c,vec3(.3,.59,.11)));gl_FragColor=vec4(mix(mix(mix(INK,RED,smoothstep(0.,.5,l)),PAPER,smoothstep(.4,.95,l)),c,uH),1.);}',
-    ['a'],
+      'uniform sampler2D uT;varying vec3 v;void main(){vec3 c=texture2D(uT,v.xy).rgb;float l=smoothstep(.02,.95,dot(c,vec3(.3,.59,.11)));gl_FragColor=vec4(mix(mix(mix(INK,RED,smoothstep(0.,.5,l)),PAPER,smoothstep(.4,.95,l)),c,v.z),1.);}',
+    ['a', 'b'],
   );
 }
 

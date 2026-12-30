@@ -62,7 +62,7 @@ export function travel() {
       if (d && e) d.content = e.content;
       mark();
       G.state = {};
-      seas.length = prints.length = 0;
+      seas.length = prints.n = 0;
       await wordmark();
       enlist();
       layOutPage();

@@ -1,7 +1,7 @@
 import { abs, cos, max, min, PI, sin } from '../../maths';
 import { INK, PAPER, type Screen } from '../../types';
 import { passCastle } from '../castle';
-import { crane, hills, pass, stars } from '../kit';
+import { crane, hills, pass, print, stars } from '../kit';
 
 /** the dragon carries the photographs through */
 export const prints: Screen = {
@@ -97,48 +97,22 @@ export const prints: Screen = {
         if (cap) cap.show = 0;
         return;
       }
-      const z = 20 + i * 0.1,
-        big = 1 + s.h * 0.06,
-        bw = (w / 2) * big,
-        bh = h * big,
-        pad = 9 * k,
-        ln = 3.2 * u,
-        sheet = (col: string, m: number, zz: number) => {
-          const a0 = P(-bw - m, L - m),
-            b0 = P(bw + m, L - m),
-            c0 = P(-bw - m, L + bh + m),
-            d0 = P(bw + m, L + bh + m);
-          G.cloth(
-            col,
-            1,
-            (j, o: number[]) => {
-              const l = j ? c0 : a0,
-                e = j ? d0 : b0;
-              o[0] = l[0];
-              o[1] = l[1];
-              o[2] = e[0];
-              o[3] = e[1];
-            },
-            zz * u,
-          );
-          return [...a0, ...b0, ...c0, ...d0];
-        };
+      const big = 1 + s.h * 0.06,
+        pad = 9 * k;
       G.style();
       for (const e of [-0.36, 0.36]) {
         const p = P(w * e, L - pad),
           b = G.body((G.tall ? 560 : 640) + i * (G.tall ? 880 : 560) - ((e * w) / u) * 1.5);
-        G.rope('paper', b.x, b.y, p[0], p[1], 2 * u, (z - 0.4) * u);
+        G.rope('paper', b.x, b.y, p[0], p[1], 2 * u, 19.6 * u);
       }
-      sheet('ink', pad + ln, z);
-      sheet('paper', pad, z + 0.02);
-      G.photo(i, sheet('ink', 0, z + 0.03), 20.9 * u, s.h);
+      print(G, i, P, (w / 2) * big, L, h * big, pad, 20, s.h);
       for (const e of [-0.36, 0.36]) {
         const p = P(w * e, L - pad);
         G.box('red', p[0] - 4.5 * k, p[1] - 5 * k, 9 * k, 17 * k, 21.5 * u);
       }
       const cap = G.word('cap' + i);
       if (cap) {
-        const p = P(0, L + bh + pad + 22 * k);
+        const p = P(0, L + h * big + pad + 22 * k);
         cap.free = p;
         cap.show = grow;
         cap.to = over ? 1 : 0;
