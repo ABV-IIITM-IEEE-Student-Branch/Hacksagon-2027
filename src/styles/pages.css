@@ -700,7 +700,7 @@
   display: grid;
   grid-template-columns: 1fr 1.12fr;
   gap: 5vw;
-  padding: calc(var(--s) * 0.13) 8vw calc(var(--s) * 0.66);
+  padding: max(calc(var(--s) * 0.13), 92px) 8vw calc(var(--s) * 0.66);
 }
 .reach address {
   display: grid;
@@ -761,8 +761,8 @@
     #f4f2ee;
 }
 .social {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: max-content max-content;
   gap: 0.5em 2.2em;
 }
 @media (max-aspect-ratio: 3/4) {
@@ -940,6 +940,12 @@ a:hover .l.big,
   }
   .floor {
     height: calc(var(--s) * 1.15);
+  }
+  .persons li {
+    align-items: start;
+  }
+  .persons li + li {
+    margin-top: 48px;
   }
 }
 @media (min-width: 700px) and (max-aspect-ratio: 3/4) {
