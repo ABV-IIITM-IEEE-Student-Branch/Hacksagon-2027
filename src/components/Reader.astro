@@ -1,40 +1,27 @@
 ---
-/** A brochure to leaf through: one page under the other on wide windows, side by side on phones. Without pictures it shows what is in the slot, one <div class="leaf"> for every page. What the buttons do is in src/engine/screens/reader. */
+/** A brochure on a hanging paper: Google Drive's own preview of the PDF, fetched when somebody comes near. Without a link it shows what is in the slot, one <div class="leaf"> for every page. */
 interface Props {
   /** What is being read, for people who cannot see it. */
   title: string;
-  /** The pictures, page by page. */
-  pages?: string[];
+  /** The link of the PDF in Google Drive, shared with everyone who has the link. */
+  link: string;
 }
-const { title, pages = [] } = Astro.props;
+const { title, link } = Astro.props;
+const file = link.match(/\/d\/([\w-]+)/)?.[1];
 ---
 
 <div class="paper reader">
-  <div class="leaves" tabindex="0" role="region" aria-label={title}>
-    {pages.map((page, i) => (
-      <img
-        class="leaf"
-        src={page}
-        width="1000"
-        height="1414"
-        alt={`Page ${i + 1} of ${pages.length}`}
-        loading="lazy"
-        decoding="async"
-      />
-    ))}
-    <slot />
-  </div>
-  <p class="turn">
-    <button data-turn="-1" aria-label="Page before">
-      <svg viewBox="0 0 12 18" aria-hidden="true">
-        <path d="M10 1.5L2.5 9L10 16.5"></path>
-      </svg>
-    </button>
-    <span class="count" aria-live="polite"></span>
-    <button data-turn="1" aria-label="Next page">
-      <svg viewBox="0 0 12 18" aria-hidden="true">
-        <path d="M2 1.5L9.5 9L2 16.5"></path>
-      </svg>
-    </button>
-  </p>
+  {file ? (
+    <iframe
+      class="leaves"
+      src={`https://drive.google.com/file/d/${file}/preview`}
+      title={title}
+      loading="lazy"
+      allowfullscreen
+    />
+  ) : (
+    <div class="leaves" tabindex="0" role="region" aria-label={title}>
+      <slot />
+    </div>
+  )}
 </div>

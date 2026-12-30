@@ -14,8 +14,7 @@
     "look": "astro build --silent && node tools/look.mjs",
     "format": "prettier --write src \"tools/**/*.{js,mjs}\"",
     "drawings": "node tools/drawings/make.mjs",
-    "photos": "node tools/photos.mjs",
-    "brochure": "node tools/brochure.mjs"
+    "photos": "node tools/photos.mjs"
   },
   "dependencies": {
     "astro": "^7.5.3"

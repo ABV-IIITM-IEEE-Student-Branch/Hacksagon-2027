@@ -139,6 +139,11 @@
   transform: scale(0.72);
   transition: transform 0.2s;
 }
+/* the canvas draws thread and beads, so that they stay with the letters */
+.live .ask::before,
+.live .ask button::before {
+  visibility: hidden;
+}
 .ask button:hover::before {
   transform: scale(0.9);
 }

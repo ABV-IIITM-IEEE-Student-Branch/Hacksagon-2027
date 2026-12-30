@@ -41,6 +41,9 @@ const SCALE = {
   trophy: 0.88,
   certificate: 0.88,
   letter: 0.94,
+  bead: 0.8,
+  beadOn: 0.8,
+  dot: 0.6,
 };
 const scaleOf = (name) => (name.startsWith('seal') ? 0.76 : (SCALE[name] ?? 1));
 

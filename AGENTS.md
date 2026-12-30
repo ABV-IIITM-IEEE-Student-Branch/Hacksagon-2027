@@ -58,6 +58,7 @@ Two things matter most to the owners, in this order: **it is smooth on every dev
 7. Few things, each with room around it. When a screen feels empty, first ask what it could do without.
 8. The last screen of the home page (`end`) has the castle, the dragon, cranes and water. No people and no robots. The owners asked for that.
 9. The menu lists real pages only, in one straight line, and opens from the top on phones.
+10. **Nothing floats.** The drawing follows the scroll a moment after the browser has moved the page. So whatever can be seen is part of the drawing, or lies on a paper. Buttons are `<Plate>`, underlines belong to the lettering, and beads or bullets are drawn in `draw(G)`. *Checked.*
 
 ## Rules for speed
 
@@ -80,20 +81,19 @@ These are strict. They hold for everything that is reached from `draw(G)`, `tick
 
 **When loading**
 
-10. **No new packages and no outside scripts.** *Checked.*
+10. **No new packages and no outside scripts.** The one guest is Google Drive's preview of a brochure, which the owners asked for. It is heavy, so it is fetched when somebody stops at it and never while the page moves. *Checked.*
 11. **Stay within these sizes,** compressed. *Checked.*
 
     | | At most | Now |
     |---|---|---|
-    | the engine, all JavaScript | 45 KB | 44.7 KB |
-    | words and styles of one page | 12 KB | 11.9 KB |
-    | the sheet of drawings | 200 KB | 186 KB |
+    | the engine, all JavaScript | 45 KB | 45.0 KB |
+    | words and styles of one page | 12 KB | 11.6 KB |
+    | the sheet of drawings | 200 KB | 187 KB |
     | one sheet of photographs | 300 KB | 260 KB |
-    | one page of a brochure | 210 KB | 198 KB |
     | one logo | 16 KB | 14 KB |
     | a first visit to the home page, everything | 450 KB | 424 KB |
 
-    The engine and the sponsors page are full: when something comes, something else has to go.
+    The engine is full: when something comes, something else has to go.
 
 12. **Pictures are WebP,** as large as they are shown and no larger, with `width`, `height` and `loading="lazy"`. They live in `src/pictures/` and are imported with `?url`, never in `public/`: browsers keep files for a year, and only an imported picture gets a new address when it changes. *Checked.*
 13. **The first screen comes first.** What it does not need waits until it is near. Cut long work into pieces with `breath()`.
@@ -148,6 +148,7 @@ A new flight for the dragon needs no 3D code at all: change the `points` of the 
 - **`G.put` and the dragon's `points` use places as you see them** in the window, whatever the depth. Models and `strip3` stand in space: the further away, the closer to the middle of the window they appear.
 - **On a phone the sheet of 1440 x 900 is squeezed to a quarter of its width,** so a round loop becomes a hairpin. Give points a place of their own there with `P: [x, y, z]`, on a sheet of 390 x 844.
 - **`at` counts how far the camera has moved, not the scroll.** While a screen waits, the camera stands still, so `at: 0` holds until the screen begins to leave.
+- **`main::after` in `paper.css` looks useless and is not.** Its attached background makes the browser move the page and the drawing in the same step. Without it the text runs up to 30 pixels ahead of its paper while you scroll.
 - **Papers hang at depth 290,** in front of the dragon. What lies on a paper needs 295, or the paper a `data-z` of its own.
 - **`G.boxes()` gives places in the long picture.** Subtract `G.oyCam()` to get the place in the window.
 - **Places are measured when the page opens and when the window changes its size,** not later. Do not move marked elements by script.

@@ -1,0 +1,13 @@
+---
+/** A button: a wooden plate with red ends, for where a click leads somewhere important. The canvas draws it, so it stays with everything around it while you scroll. See `plank` in src/engine/stage. */
+interface Props {
+  href: string;
+  [attribute: string]: unknown;
+}
+---
+
+<a class="plate" {...Astro.props}>
+  <span class="l t" data-on="0">
+    <slot />
+  </span>
+</a>

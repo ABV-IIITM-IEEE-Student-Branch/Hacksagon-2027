@@ -30,7 +30,7 @@ for (const name of option('on', 'desktop,phone').split(',')) {
   const size = windows[name] ?? [...name.split('x').map(Number), 1];
   const rows = [];
   for (const address of list) {
-    const page = await openPage(browser, site.address + address, size);
+    const page = await openPage(browser, site.address + address, size, { guests: true });
     const row = [];
     for (const moment of moments.length ? moments : evenly(list.length > 1 ? 5 : 8)) {
       const show = `scene.at(${moment} * (document.documentElement.scrollHeight / innerHeight - 1), ${seconds})`;

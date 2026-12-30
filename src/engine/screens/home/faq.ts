@@ -64,10 +64,21 @@ export const faq: Screen = {
     const rod = min(((x1 - x0) * 1.12) / 300, 2);
     G.put('rod', (x0 + x1) / 2, y0, -28 * u, rod);
     G.put('rod', (x0 + x1) / 2 + sway, y0 + H, -28 * u, rod);
+    // every question has its bead on the thread
+    let first = NaN;
     for (const w of G.words(G.i)) {
       if (w.ans !== undefined) w.show = w.ans === st.on ? read : 0;
-      else if (w.ask !== undefined)
-        w.show += ((w.ask === st.on || w.to ? 1 : 0.62) - w.show) * min(1, G.dt * 9);
+      else if (w.ask !== undefined) {
+        const on = w.ask === st.on,
+          x = w.x + w.pad - 38,
+          y = w.y - G.oyCam() + w.h / 2;
+        w.show += ((on || w.to ? 1 : 0.62) - w.show) * min(1, G.dt * 9);
+        w.bead ??= 0.72;
+        w.bead += ((on ? 1.12 : w.to ? 0.9 : 0.72) - w.bead) * min(1, G.dt * 12);
+        G.put(on ? 'beadOn' : 'bead', x, y, -4 * u, w.bead / 2);
+        if (!w.ask) first = y;
+        else G.box('ink', x - 1.5, first, 3, y - first, -6 * u);
+      }
     }
     if (!G.tall) {
       const k = 0.98 * u,

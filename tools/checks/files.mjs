@@ -8,7 +8,6 @@ const limits = {
   fonts: 60,
   drawings: 200, // the sheet with every character
   photographs: 300, // one sheet of photographs
-  leaf: 210, // one page of a brochure
   logo: 16,
   visit: 450, // a first visit to the home page, everything included
 };
@@ -38,8 +37,6 @@ export async function files(site, check) {
   within('the drawings', size(named('ink')), limits.drawings);
   for (const sheet of ['prints', 'winners'])
     within(`photographs, ${sheet}`, size(named(sheet)), limits.photographs);
-  const leaves = all.filter((file) => /^_astro\/\d\d\.[\w-]{8}\.webp$/.test(file));
-  within('the heaviest page of a brochure', Math.max(0, ...leaves.map(size)), limits.leaf);
   const weight = (file) => statSync(`src/pictures/logos/${file}`).size;
   const heaviest = readdirSync('src/pictures/logos').sort((a, b) => weight(b) - weight(a))[0];
   within(`the heaviest logo, ${heaviest}`, weight(heaviest), limits.logo);
@@ -69,6 +66,19 @@ export async function files(site, check) {
       if (!all.includes(name) || (id && !markup[name].includes(`id="${id}"`)))
         lost.push(`${address} in ${file}`);
     }
+  // the brochure in Google Drive is the one guest, and it waits until somebody comes near
+  const guests = Object.entries(markup).flatMap(([file, text]) =>
+    [...text.matchAll(/<(?:script|link|img|iframe|source)\b[^>]*(?:src|href)="(?:https?:)?\/\/[^>]*>/g)]
+      .map(([tag]) => tag)
+      .filter(
+        (tag) =>
+          !/^<iframe[^>]* src="https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/preview"[^>]* loading="lazy"/.test(
+            tag,
+          ),
+      )
+      .map((tag) => `${tag.slice(0, 80)} in ${file}`),
+  );
+  check('nothing comes from outside but the brochure', !guests.length, guests.slice(0, 3).join(', '));
   // the sun at the end of a page fills the window, so the next page must open on its colour
   const wrong = [];
   const opening = (text) => text.match(/<body[^>]* data-g="(\d)"/)?.[1];

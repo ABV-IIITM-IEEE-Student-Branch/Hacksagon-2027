@@ -56,7 +56,7 @@ This is a whole page:
 </Page>
 ```
 
-- **`Page`** is what every page shares. `ground` is the colour it opens on. Set `reading` when the page has ordinary text lying over the canvas, so the drawing follows the scroll exactly.
+- **`Page`** is what every page shares. `ground` is the colour it opens on. Set `reading` when the page has papers with ordinary text, so the drawing follows the scroll exactly. On the home page it follows softly, so there everything you see must be drawn.
 - **`Screen`** is one picture. `height={1.7}` keeps it in the window for 1.7 windows of scrolling. Without a height it is as long as its text and scrolls like any page. `name` says which object in `src/engine/screens/` draws it.
 - **`NextPage`** is the last screen of every page: a sun that leads on.
 
@@ -69,8 +69,8 @@ This is a whole page:
 | `<Lines of={['One line', 'and another']} />` | lettering on the canvas, one line per entry. The dragon can fly through it |
 | `<p data-p>…</p>` | the same for longer text. It is cut into lines to fit the window |
 | `<div class="paper">…</div>` | ordinary text on hanging paper, for things people read |
-| `<a class="plate" href="…">…</a>` | a wooden plate with red ends, for a link that matters |
-| `<Reader title="…" pages={pictures} />` | a brochure to leaf through |
+| `<Plate href="…">…</Plate>` | a button: a wooden plate with red ends, for a link that matters. The canvas draws it, so it stays with everything around it |
+| `<Reader title="…" link={site.brochure} />` | Google Drive's preview of a PDF, on a paper. Without a link it shows the pages you put inside |
 
 Type comes in four classes: `big` (League Gothic), `title`, `lead` and `say` (Montserrat). `at` places something freely on the screen, `left`, `right` and `low` move it to the margins.
 
@@ -171,7 +171,7 @@ A drawing placed with `G.put` stays where and as large as you say. Its depth onl
 | `lettering.ts` | the text on the canvas |
 | `stage.ts`, `suns.ts`, `photos.ts` | what characters can use |
 | `frame.ts`, `draw/` | the frame, the list, the programs on the graphics chip, the sheet of drawings |
-| `screens/` | one file per page, plus `kit.ts` (small shared characters and flights), `building.ts` (3D), `castle.ts` and `reader.ts` (leafing through a brochure) |
+| `screens/` | one file per page, plus `kit.ts` (small shared characters and flights), `building.ts` (3D) and `castle.ts` |
 
 ## Recipes
 
@@ -283,6 +283,7 @@ Styles are in `src/styles/`, one file per area. They are loaded in the order wri
 | A drawing covers the dragon, or the other way round | their depths. Compare with the list [above](#places-sizes-and-depth) |
 | A drawing disappears behind a paper | papers hang at depth 290. Put it at 295, or give the paper another `data-z` |
 | The dragon lies on words | its `points`. `npm test -- flight` names the line |
+| A button or a line floats while you scroll | it is ordinary page content. Use `<Plate>`, draw it, or put it on a paper. `npm test -- pages` names it |
 | Text is there but cannot be seen | lettering (`t`, `Lines`, `data-p`) must be inside a `Screen` |
 | A flash of the wrong colour between screens or pages | the sun before it has another colour. `npm test -- files pages` names the place |
 | Fine on a computer, slow on a phone | `npm test -- speed` names the page and the reason |

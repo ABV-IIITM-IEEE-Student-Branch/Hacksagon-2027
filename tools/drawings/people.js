@@ -779,6 +779,20 @@ function petal() {
     3,
   );
 }
+const round = (r, fill) => {
+  g.fillStyle = fill;
+  g.beginPath();
+  g.arc(32, 32, r, 0, 7);
+  g.fill();
+};
+/* A bead on a thread. The chosen one shows its red heart. */
+const bead = (chosen) => () => {
+  round(29, INK);
+  round(23, PAPER);
+  if (!chosen) return;
+  round(19.5, INK);
+  round(15.8, RED);
+};
 function enso() {
   const n = 70,
     L = [],
@@ -1030,6 +1044,9 @@ const PEOPLE = [
   ['bamboo', 68, 520, bambooStalk],
   ['leaves', 220, 190, bambooLeaves],
   ['petal', 40, 40, petal],
+  ['bead', 64, 64, bead(false)],
+  ['beadOn', 64, 64, bead(true)],
+  ['dot', 64, 64, () => round(26, RED)],
   ['enso', 200, 200, enso],
   ['rod', 300, 38, rod],
   ...SEAL.map((_, i) => ['seal' + i, 150, 150, seal(i)]),

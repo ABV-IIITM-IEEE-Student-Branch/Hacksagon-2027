@@ -2,6 +2,7 @@
 import Page from '../layouts/Page.astro';
 import Screen from '../components/Screen.astro';
 import Lines from '../components/Lines.astro';
+import Plate from '../components/Plate.astro';
 import LogoItem from '../components/LogoItem.astro';
 import Reader from '../components/Reader.astro';
 import NextPage from '../components/NextPage.astro';
@@ -17,15 +18,6 @@ import {
   tiers,
   whySponsor,
 } from '../content/sponsors';
-
-const leaves = import.meta.glob<string>('../pictures/sponsor-brochure/*.webp', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-});
-const brochure = Object.keys(leaves)
-  .sort()
-  .map((file) => leaves[file]);
 
 // a row of the table: a dot for every package that has it, or words
 const cells = (upTo: (typeof perks)[number]['list'][number][1]) =>
@@ -136,14 +128,13 @@ const letter = writeTo('Sponsoring Hacksagon 2027');
       </p>
       <ul>
         {openHand.ideas.map((idea) => (
-          <li class="say" data-p>
-            {idea}
+          <li class="say">
+            <i data-box="dot" />
+            <span data-p>{idea}</span>
           </li>
         ))}
       </ul>
-      <a class="plate" href={letter}>
-        Plan it with us
-      </a>
+      <Plate href={letter}>Plan it with us</Plate>
     </div>
   </Screen>
 
@@ -151,11 +142,11 @@ const letter = writeTo('Sponsoring Hacksagon 2027');
     <h2 class="big title">
       <Lines of={['The brochure']} />
     </h2>
-    <Reader title="Preview of the sponsorship brochure 2027" pages={brochure} />
+    <Reader title="Preview of the sponsorship brochure 2027" link={site.sponsorBrochure} />
     <p class="after">
-      <a class="plate" href={site.sponsorBrochure} target="_blank" rel="noopener">
+      <Plate href={site.sponsorBrochure} target="_blank" rel="noopener">
         Open the PDF
-      </a>
+      </Plate>
     </p>
   </Screen>
 

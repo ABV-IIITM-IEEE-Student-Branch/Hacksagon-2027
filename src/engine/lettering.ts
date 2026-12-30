@@ -64,6 +64,8 @@ export const NONE = [];
 export const LIE = 300;
 /** The lines the dragon meets. */
 let woven: Word[] = [];
+/** The labels of buttons. */
+export let plates: Word[] = [];
 
 // a paragraph marked data-p is cut into the lines it takes on this screen, so each line can be lettered
 const cut = () => {
@@ -139,7 +141,7 @@ function weave() {
       const z = PZ[i];
       if (z < -deep || z > deep) continue;
       const w = f / (f - z),
-        r = 38 * u * w,
+        r = 38 * u * w + (t.plate ? 24 : 0),
         y = cy + (PY[i] - c - cy) * w - top + c;
       if (y < -r || y > t.rh + r) continue;
       const x = cx + (PX[i] - cx) * w - left,
@@ -153,6 +155,11 @@ function weave() {
     if (!hits.some(Boolean)) continue;
     for (let j = 0; j < BINS; j++) if (hits[j]) meets[j] = meets[j] / hits[j] || 0.001;
     t.meets = meets;
+    if (t.plate) {
+      // buttons are always there to be seen
+      t.runs = [-t.pad, t.rw + t.pad, 1];
+      continue;
+    }
     t.whole = t.fs < 150 * u || !!t.el.closest('.title');
     if (t.digits) continue; // figures that count choose for every digit as they draw it
     // the edges of its letters
@@ -216,10 +223,11 @@ export function measure() {
       out: el.dataset.out !== undefined,
       digits:
         el.dataset.digits === undefined ? '' : '0123456789' + (el.dataset.digits === 'inr' ? ',\u20b9' : ''),
-      txt: el.dataset.text || el.textContent,
+      txt: el.dataset.text || el.textContent.trim(),
       fs,
       font: [cs.fontWeight, cs.fontFamily],
       lead: parseFloat(cs.lineHeight),
+      line: cs.textDecorationLine !== 'none',
       top: parseFloat(cs.paddingTop),
       rw: r.width,
       rh: r.height,
@@ -242,6 +250,16 @@ export function measure() {
       done: false,
     };
   });
+  plates = words.filter((t) => t.el.parentNode.matches('.plate'));
+  for (const t of plates) {
+    const a = t.el.parentNode,
+      r = a.getBoundingClientRect();
+    // where the plate lies, measured from its label
+    t.plate = [r.left - t.at, r.top - t.el.getBoundingClientRect().top, r.width, r.height];
+    a.onpointerenter = a.onpointerleave = (e: Event) => {
+      t.on = e.type === 'pointerenter' ? 2 : 0;
+    };
+  }
   const was = new Map(papers.map((p) => [p.el, p.o]));
   papers = tall
     ? []
@@ -432,6 +450,8 @@ function paint({ g, paper }: Pen, t: Word, digit: number) {
           g.fillText(text, x, base);
         }
       }
+      if (t.line)
+        g.fillRect(x - w / 2, base + fs * 0.34 * q - w / 2, g.measureText(text).width + w, 2 * q + w);
       if (rupee) {
         // drawn by hand, because the display typeface has none
         g.save();

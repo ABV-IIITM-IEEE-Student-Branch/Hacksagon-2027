@@ -1,3 +1,9 @@
+/* The canvas draws a part of the page and the browser moves the rest. A background that is attached to the window, even one without size, makes the browser do both in the same step. Without it papers and their text run ahead of everything that is drawn while you scroll */
+.live main[data-tight]::after {
+  content: '';
+  position: absolute;
+  background: linear-gradient(#0000, #0000) fixed;
+}
 /* hanging paper for reading text. On wide screens the canvas draws the paper, so the dragon can fly round it. On phones it is drawn here */
 .paper {
   position: relative;

@@ -1,7 +1,6 @@
 import type { Stage } from '../stage';
 import { INK, PAPER, type Screen } from '../types';
-import { beside, flock, hills, lantern, lights, middle, pass, stars } from './kit';
-import { leafThrough } from './reader';
+import { beside, fetchBook, flock, hills, lantern, lights, middle, pass, stars } from './kit';
 
 export const open: Screen = {
   intro: 2.8,
@@ -71,8 +70,16 @@ const read = (side: number, seed: number): Screen => ({
 
 export const why = read(0, 61);
 export const tiers = read(1, 71);
-export const hand = read(0, 77);
-export const book: Screen = { ...read(1, 79), wire: leafThrough };
+export const hand: Screen = {
+  ...read(0, 77),
+  draw(G) {
+    night(77)(G);
+    G.style();
+    for (const q of G.boxes('dot'))
+      G.put('dot', q.x + q.w / 2, q.y - G.oyCam() + q.h / 2, -4 * G.u, q.w / 52);
+  },
+};
+export const book: Screen = { ...read(1, 79), wire: fetchBook };
 export const wall: Screen = {
   points: (P) => beside(P, P.all('.roll'), 0, true),
   draw: night(83),

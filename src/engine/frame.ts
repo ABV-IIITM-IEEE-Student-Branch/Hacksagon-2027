@@ -4,11 +4,11 @@ import { hd, headKey, HN, KW, pose, sizeAt } from './dragon';
 import { at2, cum, gather, hi, hv, ib, ni, ns, pb, QN, quad, quadI, reach, vb } from './draw/batch';
 import { forget, pDisc, pHead, pInk, pSea, pShot, use } from './draw/programs';
 import { RECT } from './draw/sheet';
-import { LIE, lying, papers, type } from './lettering';
+import { LIE, lying, papers, plates, type } from './lettering';
 import { $, clamp, H, mix, PI } from './maths';
 import { look, now, stat } from './now';
 import { cam, rise, secs, SECTIONS } from './page';
-import { G, prints, seas, unroll } from './stage';
+import { G, plank, prints, seas, unroll } from './stage';
 import { S, sunAt } from './suns';
 import { calm, COL, cv, cx, cy, dpr, ex, ey, f, gl, lookFrom, slim, tall, u, vh, vw } from './view';
 import { s0, sAt } from './path';
@@ -196,6 +196,7 @@ export function paint(v: number, intro: number, dt = 0.016, yc = v * vh) {
     }
   }
   for (const p of papers) if (secs[p.sec].on) unroll(p, c, dt);
+  for (const t of plates) if (secs[t.sec].on) plank(t, c);
   gather();
   stat.cast = ns;
   // what is outside the window makes no layer
