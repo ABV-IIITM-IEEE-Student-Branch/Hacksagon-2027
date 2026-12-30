@@ -240,3 +240,33 @@ export const swing = (st, i: number, push: number, dt: number, live: number) => 
 /** a rope right across the window, to hang things from */
 export const line = (G: Stage, y: number, x0 = -20, x1 = G.w + 20, sag = 26) =>
   G.rope(G.ground() === PAPER ? 'ink' : 'paper', x0, y, x1, y, 2.6 * G.u, -24 * G.u, sag * G.u);
+
+/** Photograph i on a white card with an ink edge. P turns a place on the card into one in the window, because it hangs at an angle. w: half its width. y: its upper edge. The cards of one screen share the depth z. */
+export const print = (
+  G: Stage,
+  i: number,
+  P: (x: number, y: number) => number[],
+  w: number,
+  y: number,
+  h: number,
+  pad: number,
+  z: number,
+  hot: number,
+) => {
+  const at = z + i * 0.1,
+    sheet = (col: string, m: number, z: number) => {
+      const p = [...P(-w - m, y - m), ...P(w + m, y - m), ...P(-w - m, y + h + m), ...P(w + m, y + h + m)];
+      G.cloth(
+        col,
+        1,
+        (j: number, o: number[]) => {
+          for (let n = 0; n < 4; n++) o[n] = p[j * 4 + n];
+        },
+        z * G.u,
+      );
+      return p;
+    };
+  sheet('ink', pad + 3.2 * G.u, at);
+  sheet('paper', pad, at + 0.02);
+  G.photo(i, sheet('ink', 0, at + 0.03), (z + 1.3) * G.u, hot);
+};

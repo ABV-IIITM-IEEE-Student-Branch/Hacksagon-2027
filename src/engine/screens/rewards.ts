@@ -1,6 +1,6 @@
 import { abs, cos, floor, min, sin } from '../maths';
 import { PAPER, RED, type Screen } from '../types';
-import { behind, flock, hills, line, middle, pass, swing } from './kit';
+import { behind, flock, hills, line, middle, pass, print, swing } from './kit';
 
 export const open: Screen = {
   intro: 2.8,
@@ -119,32 +119,12 @@ export const wall: Screen = {
           (hand.on && abs(hand.x - x) < w && hand.y > y && hand.y < y + q.h) ||
           (G.tall && abs(y + q.h / 2 - G.h * 0.5) < q.h * 0.62);
       st[i].h = (st[i].h || 0) + ((over ? 1 : 0) - (st[i].h || 0)) * min(1, G.dt * 6);
-      const sheet = (col: string, m: number, z: number) => {
-        const p = [
-          ...P(-w - m, d - m),
-          ...P(w + m, d - m),
-          ...P(-w - m, d + q.h + m),
-          ...P(w + m, d + q.h + m),
-        ];
-        G.cloth(
-          col,
-          1,
-          (j: number, o: number[]) => {
-            for (let n = 0; n < 4; n++) o[n] = p[j * 4 + n];
-          },
-          z * u,
-        );
-        return p;
-      };
-      const z = 8 + i * 0.1;
       G.style();
       for (const e of [-0.62, 0.62]) {
         const p = P(w * e, d - pad);
-        G.rope('paper', x + w * e, y0 - 2 * u, p[0], p[1], 2 * u, (z - 0.4) * u);
+        G.rope('paper', x + w * e, y0 - 2 * u, p[0], p[1], 2 * u, 7.6 * u);
       }
-      sheet('ink', pad + 3.2 * u, z);
-      sheet('paper', pad, z + 0.02);
-      G.photo(i, sheet('ink', 0, z + 0.03), 9.9 * u, st[i].h);
+      print(G, i, P, w, d, q.h, pad, 8, st[i].h);
       for (const e of [-0.62, 0.62]) {
         const p = P(w * e, d - pad);
         G.box('red', p[0] - 4 * u, p[1] - 5 * u, 8 * u, 15 * u, 10.5 * u);

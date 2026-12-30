@@ -1,7 +1,7 @@
 /** Draws one frame. */
 
 import { hd, headKey, HN, KW, pose, sizeAt } from './dragon';
-import { at2, cum, gather, hi, hv, ib, ni, ns, QN, quad, quadI, reach, vb } from './draw/batch';
+import { at2, cum, gather, hi, hv, ib, ni, ns, pb, QN, quad, quadI, reach, vb } from './draw/batch';
 import { forget, pDisc, pHead, pInk, pSea, pShot, use } from './draw/programs';
 import { RECT } from './draw/sheet';
 import { LIE, lying, papers, type } from './lettering';
@@ -104,22 +104,16 @@ function sea(o) {
   fill();
 }
 
+/** All photographs at once. */
 function hang() {
-  const p = use(pShot);
-  flat();
+  use(pShot);
+  gl.bindBuffer(gl.ARRAY_BUFFER, pb);
+  gl.bufferData(gl.ARRAY_BUFFER, prints.at.subarray(0, prints.n * 30), gl.DYNAMIC_DRAW);
+  gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 20, 0);
+  gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 20, 16);
   gl.bindTexture(gl.TEXTURE_2D, now.photos);
-  for (const o of prints) {
-    gl.uniform2fv(p.uP, o.p);
-    gl.uniform4f(
-      p.uA,
-      ((o.i % now.album[0]) + 0.004) / now.album[0],
-      (((o.i / now.album[0]) | 0) + 0.004) / now.album[1],
-      0.992 / now.album[0],
-      (now.album[2] - 0.008) / now.album[1],
-    );
-    gl.uniform1f(p.uH, o.hot);
-    fill();
-  }
+  stat.calls++;
+  gl.drawArrays(gl.TRIANGLES, 0, prints.n * 6);
 }
 
 function swallow() {
@@ -163,7 +157,7 @@ export function paint(v: number, intro: number, dt = 0.016, yc = v * vh) {
   if (intro < 1) s = mix(s0, s, 1 - (1 - intro) ** 2.4);
   sizeAt(s);
   stat.calls = 0;
-  seas.length = prints.length = 0;
+  seas.length = prints.n = 0;
   sunAt(v, s, cw);
   if (S.g !== shown) paintGround();
   forget();
@@ -208,7 +202,7 @@ export function paint(v: number, intro: number, dt = 0.016, yc = v * vh) {
   if (lies & 1) planes.push({ z: Math.max(-LIE * u, S.z + 0.5), go: () => type(c, 0, -1) });
   if (lies & 2) planes.push({ z: LIE * u, go: () => type(c, 0, 1) });
   for (const o of seas) planes.push({ z: o.z, go: () => sea(o) });
-  if (prints.length && now.photos) planes.push({ z: prints[0].z, go: hang });
+  if (prints.n && now.photos) planes.push({ z: prints.z, go: hang });
   planes.sort((a, b) => a.z - b.z);
   let z = -1e9;
   for (const p of planes) {

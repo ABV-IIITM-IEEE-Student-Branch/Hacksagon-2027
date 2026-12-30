@@ -5,7 +5,7 @@ import { DL, item, NR, nv, rewind, room, vert, VF, vtx, widen } from './draw/bat
 import { SH, SW } from './draw/programs';
 import { RECT } from './draw/sheet';
 import { NONE, pages, spots, words } from './lettering';
-import { clamp, H, mix, ss } from './maths';
+import { clamp, F32, H, mix, ss } from './maths';
 import { now } from './now';
 import { secs, SECTIONS } from './page';
 import { S } from './suns';
@@ -19,7 +19,8 @@ const PT = {
 };
 
 export const seas: any[] = [];
-export const prints: any[] = [];
+/** The photographs of this frame, two triangles each. Every corner has its place in the window, its place on the sheet, and how much it is a photograph. */
+export const prints = { n: 0, z: 0, at: F32(60 * 30) };
 
 const out = [0, 0, 0, 0];
 const o6 = [0, 0, 0, 0, 0, 0];
@@ -297,8 +298,21 @@ export const G = {
     });
   },
   /** Photograph i of the page on the four corners p. hot: 0 a print in ink and red, 1 the real picture. */
-  photo(i: number, p: number[], z: number, hot) {
-    prints.push({ i, p: [...p], z, hot });
+  photo(i: number, p: number[], z: number, hot: number) {
+    const [w, h, part] = now.album,
+      { at, n } = prints;
+    if (n > 59) return;
+    for (let j = 0; j < 6; j++) {
+      const k = j < 3 ? j : 6 - j,
+        o = (n * 6 + j) * 5;
+      at[o] = p[k * 2];
+      at[o + 1] = p[k * 2 + 1];
+      at[o + 2] = ((i % w) + (k % 2 ? 0.996 : 0.004)) / w;
+      at[o + 3] = (((i / w) | 0) + (k > 1 ? part - 0.004 : 0.004)) / h;
+      at[o + 4] = hot;
+    }
+    prints.n++;
+    prints.z = z;
   },
   /** The dragon's body, d drawing units behind its head: where it is in the window, its depth and its radius. For things that hang from it. */
   body(d: number) {
