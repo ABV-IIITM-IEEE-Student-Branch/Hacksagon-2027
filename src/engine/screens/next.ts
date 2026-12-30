@@ -8,7 +8,7 @@ export const next: Screen = {
   points: (P) => {
     const rx = P.tall ? 318 : 470,
       ry = P.tall ? 205 : 190,
-      l: Point[] = [[330, 40, -500, { at: 0, c: 1 }]];
+      l: Point[] = [[250, 190, -480, { at: 0, c: 1 }]];
     for (let i = 0; i <= 15; i++) {
       const a = ((-138 + i * 18.4) * PI) / 180,
         o: PointOptions = { at: 0, c: 1, m: 0.82, a: 0.5 };

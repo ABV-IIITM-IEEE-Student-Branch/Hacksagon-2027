@@ -7,7 +7,6 @@ export interface ContactPerson {
 export const site = {
   name: 'Hacksagon 2027',
   theme: 'Hacksagon 27',
-  email: 'ieeestudentbranch@iiitm.ac.in',
 
   /** Paste the Unstop link here once registration is live. While it is empty, the site says that registrations open soon. */
   register: '',

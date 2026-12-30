@@ -106,7 +106,7 @@ section {
   line-height: 0.84;
 }
 .title {
-  font-size: min(calc(var(--s) * 0.185), 13vw);
+  font-size: min(var(--s) * 0.185, 13vw);
   line-height: 0.9;
 }
 .say {

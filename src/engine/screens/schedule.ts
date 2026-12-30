@@ -15,9 +15,9 @@ const tallness = (o, uk: number) => (104 + o.floors * 108 + 210) * o.k * uk;
 /** Clouds round the castle: across, width, depth, and how far up. */
 const clouds = {
   tall: [
-    [1330, 700, -2100, 0.3],
+    [1430, 700, -2100, 0.3],
     [1500, 620, 480, 0.5],
-    [980, 520, -1900, 0.74],
+    [1330, 520, -1900, 0.74],
     [1420, 640, 520, 0.97],
   ],
   wide: [

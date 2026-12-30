@@ -48,9 +48,12 @@ export const bench: Screen = {
       p(1.12, 0.92, 150, { n: 1 }),
       p(1.24, 0.69, 130, { v: 0, n: 1, look: [-0.86, -0.32, 0.4] }),
       p(1.235, 0.67, 135, { v: 0.5, n: 1, look: [-0.86, -0.32, 0.4] }),
-      p(1.2, 0.36, 160),
-      p(1.0, 0.06, 220),
-      p(0.5, -0.1, 200, { at: 0.2 }),
+      // round, and down the margin, so it never crosses the list
+      p(1.29, 0.5, 150),
+      p(1.4, 0.6, 120),
+      p(1.38, 0.92, 60),
+      [1390, 860, 0, { at: 0.35 }],
+      [1100, 980, -60, { at: 0.7 }],
     ];
   },
   suns: (P) => [
@@ -122,6 +125,7 @@ export const bench: Screen = {
         const w = word(row);
         if (w) {
           w.track = i;
+          w.still = true;
           w.to = i === n && !stacked() ? 1 : 0;
         }
       });
