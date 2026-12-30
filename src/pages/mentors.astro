@@ -1,0 +1,37 @@
+---
+import Page from '../layouts/Page.astro';
+import Screen from '../components/Screen.astro';
+import Lines from '../components/Lines.astro';
+import NextPage from '../components/NextPage.astro';
+import { juryLooksFor, mentoring, revealed } from '../content/mentors';
+---
+
+<Page
+  title="Mentors and judges, Hacksagon 2027"
+  description="The mentors and judges of Hacksagon 2027 are revealed soon. What they do, and what the judges look for."
+  ground="paper"
+  reading
+>
+  <Screen name="j-open" ground="paper" height={2.2}>
+    <h1 class="at big title left head guests">
+      <Lines of={['Mentors', 'and judges']} />
+    </h1>
+    <p class="at big left unveil l t" data-hue="red">
+      {revealed}
+    </p>
+  </Screen>
+
+  <Screen name="j-look" inner="whom">
+    <h2 class="lead l t">What the judges look for</h2>
+    <ul class="big">
+      {juryLooksFor.map((line) => (
+        <li class="l t">{line}</li>
+      ))}
+    </ul>
+    <p class="lead" data-p>
+      {mentoring}
+    </p>
+  </Screen>
+
+  <NextPage href="/sponsors" name="Sponsors" ground="ink" sun="paper" />
+</Page>
