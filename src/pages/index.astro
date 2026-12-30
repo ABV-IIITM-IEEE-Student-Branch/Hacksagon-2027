@@ -114,7 +114,7 @@ const outside = site.register ? { target: '_blank', rel: 'noopener' } : {};
   </Screen>
 
   <Screen name="faq" ground="red" class="faq" height={2.4} stop={{ id: 'questions', at: 0.5 }}>
-    <h2 class="at big title left" style="top:max(12%,78px)">
+    <h2 class="at big title left asked">
       <Lines of={['Questions']} />
     </h2>
     <div class="at ask">
@@ -124,15 +124,20 @@ const outside = site.register ? { target: '_blank', rel: 'noopener' } : {};
         </button>
       ))}
     </div>
-    <div aria-live="polite">
+    <div class="at answers" data-box="answers" aria-live="polite">
       {questions.map((question, i) => (
-        <p class:list={['ans', { on: i === 0 }]} id={`a${i}`}>
-          {question.answer.map(({ line, red }) => (
-            <span class="l t" data-on={red ? '1' : '0'}>
-              {line}
-            </span>
-          ))}
-        </p>
+        <div class:list={['at ans', { on: i === 0 }]} id={`a${i}`}>
+          <h3 class="big l t" data-on="1">
+            {question.ask}
+          </h3>
+          <p>
+            {question.answer.map(({ line, red }) => (
+              <span class="l t" data-on={red ? '1' : '0'}>
+                {line}
+              </span>
+            ))}
+          </p>
+        </div>
       ))}
     </div>
   </Screen>

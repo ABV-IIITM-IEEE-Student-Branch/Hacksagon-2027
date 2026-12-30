@@ -34,38 +34,41 @@ export const faq: Screen = {
   draw(G) {
     const { X, Y, u, t, q } = G,
       st = G.state.faq || (G.state.faq = { on: 0, at: -9 }),
-      open = G.ss(-0.35, 0.15, q),
-      nod = G.ss(0, 0.18, t - st.at) * (1 - G.ss(0.25, 0.7, t - st.at));
+      e = t - st.at,
+      // the paper rolls up, and down again with the next answer
+      open = G.ss(-0.35, 0.15, q) * (1 - 0.86 * G.ss(0, 0.13, e) * (1 - G.ss(0.13, 0.5, e))),
+      nod = G.ss(0, 0.18, e) * (1 - G.ss(0.25, 0.7, e)),
+      read = G.ss(0.36, 0.52, e) * G.ss(-0.2, 0.15, q);
     hills(G, Y(905), 0.6, -6500, 0.8, t * 1.5);
-    const L = G.tall
-        ? [G.w * 0.08, G.w * 0.92, 556, 786]
-        : G.slim
-          ? [G.w * 0.52, G.w * 0.95, 330, 720]
-          : [X(742), X(1196), 300, 716],
-      x0 = L[0],
-      x1 = L[1],
-      y0 = Y(L[2]),
-      H = (Y(L[3]) - y0) * open,
-      lift = sin((t - st.at) * 14) * 5 * u * nod;
+    const b = G.boxes('answers')[0],
+      x0 = b.x,
+      x1 = b.x + b.w,
+      y0 = b.y - G.oyCam(),
+      H = b.h * open,
+      sway = sin(t * 0.9) * 2.5 * u * open;
     const sheet = (m: number, col: string, z: number) =>
       G.cloth(
         col,
-        6,
+        8,
         (j: number, o: number[]) => {
-          const e = j / 6;
-          o[0] = x0 - m;
-          o[2] = x1 + m;
-          o[1] = o[3] = y0 + H * e + (j === 6 ? lift : 0);
+          const p = j / 8,
+            s = sway * p * p;
+          o[0] = x0 - m + s;
+          o[2] = x1 + m + s;
+          o[1] = o[3] = y0 + H * p;
         },
         z * u,
       );
     sheet(4.5 * u, 'ink', -30);
     sheet(0, 'paper', -29);
-    const rk = ((x1 - x0) * 1.14) / 300;
-    G.put('rod', (x0 + x1) / 2, y0, -28 * u, min(rk, 2), 0, 1);
-    G.put('rod', (x0 + x1) / 2, y0 + H + lift, -28 * u, min(rk, 2), 0, 1);
-    for (const w of G.words(G.i))
-      if (w.ans !== undefined) w.show = (w.ans === st.on ? G.ss(0.1, 0.3, t - st.at) : 0) * open;
+    const rod = min(((x1 - x0) * 1.12) / 300, 2);
+    G.put('rod', (x0 + x1) / 2, y0, -28 * u, rod);
+    G.put('rod', (x0 + x1) / 2 + sway, y0 + H, -28 * u, rod);
+    for (const w of G.words(G.i)) {
+      if (w.ans !== undefined) w.show = w.ans === st.on ? read : 0;
+      else if (w.ask !== undefined)
+        w.show += ((w.ask === st.on || w.to ? 1 : 0.62) - w.show) * min(1, G.dt * 9);
+    }
     if (!G.tall) {
       const k = 0.98 * u,
         x = X(G.slim ? 1340 : 1296),
@@ -74,11 +77,11 @@ export const faq: Screen = {
       G.style();
       G.put(
         'craneNeck',
-        x + (115 - 138) * k * 1 * -1 * -1 * -1,
-        y - (300 - 96) * k + b,
+        x - 23 * k,
+        y - 204 * k + b,
         -20 * u,
         k,
-        (sin(t * 0.8) * 0.04 + nod * 0.32 + G.clamp((G.hand.y - y + 260 * u) / 900, -0.1, 0.1)) * -1,
+        -(sin(t * 0.8) * 0.04 + nod * 0.32 + G.clamp((G.hand.y - y + 260 * u) / 900, -0.1, 0.1)),
         -1,
         40 / 170,
         168 / 190,
@@ -89,15 +92,17 @@ export const faq: Screen = {
 
   /** Choosing a question brings its answer. */
   wire(G, wake) {
-    const buttons = [...document.querySelectorAll<HTMLElement>('.ask button')];
-    const answers = [...document.querySelectorAll('.ans')];
+    const buttons = [...document.querySelectorAll<HTMLElement>('.ask button')],
+      answers = [...document.querySelectorAll('.ans')];
     const mark = () =>
-      buttons.forEach((button) => {
+      buttons.forEach((button, i) => {
         const word = G.words(G.find('faq')).find((w) => button.contains(w.el));
-        if (word)
-          word.to = button.getAttribute('aria-expanded') === 'true' || button.matches(':hover') ? 1 : 0;
+        if (!word) return;
+        word.ask = i;
+        word.still = true;
+        word.to = button.matches(':hover') ? 1 : 0;
       });
-    const pick = (n: number) => {
+    const pick = (n: number, first = false) => {
       const state = G.state.faq || (G.state.faq = { on: 0, at: -9 });
       if (state.on !== n) {
         state.on = n;
@@ -106,7 +111,7 @@ export const faq: Screen = {
       buttons.forEach((button, i) => button.setAttribute('aria-expanded', String(i === n)));
       answers.forEach((answer, i) => answer.classList.toggle('on', i === n));
       mark();
-      wake();
+      if (!first) wake();
     };
     buttons.forEach((button, i) => {
       button.onclick = () => pick(i);
@@ -115,6 +120,7 @@ export const faq: Screen = {
         wake();
       };
     });
-    pick(0);
+    pick(0, true);
+    addEventListener('resize', () => setTimeout(() => buttons[0].isConnected && mark(), 80));
   },
 };
