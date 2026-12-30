@@ -3,12 +3,46 @@
 import { RECT } from '../draw/sheet';
 import { abs, cos, floor, H, max, min, PI, sin } from '../maths';
 import type { Stage } from '../stage';
-import { PAPER } from '../types';
+import { type About, PAPER, type Point } from '../types';
 
 /** Looks random from 0 to 1, but the same n always gives the same number. */
 export const rnd = (n: number) => {
   const x = Math.sin(n * 127.1 + 3.7) * 43758.5453;
   return x - Math.floor(x);
+};
+
+/** Elements that stand side by side, row by row, whatever the window makes of them. */
+export const sideBySide = (all: Element[]) => {
+  const rows: Element[][] = [];
+  let top = NaN;
+  for (const e of all) {
+    const y = e.getBoundingClientRect().top;
+    if (!(abs(y - top) < 4)) rows.push([]);
+    top = y;
+    rows[rows.length - 1].push(e);
+  }
+  return rows;
+};
+
+/** A flight behind rows of things, once from the left and once from the right. first: 1 begins on the right. at: how far down the things it passes, from 0 to 1. */
+export const behind = (P: About, all: Element[], first = 0, at = 0.48) => {
+  const l: Point[] = [];
+  sideBySide(all).forEach((row, r) => {
+    const back = (r + first) % 2,
+      way = back ? [...row].reverse() : row,
+      last = way[way.length - 1],
+      // in and out beyond the edge of the window
+      edge = (e: Element, out: boolean, y: number, z: number, o = {}) => {
+        const p = P.pin(e, 0, y, z, o);
+        p[0] = out === !back ? 1590 : -150;
+        l.push(p);
+      };
+    edge(way[0], false, at - 0.18, -60, { v: true, early: 0.24 });
+    way.forEach((e, i) => l.push(P.pin(e, 0.5, at + (i % 2 ? -0.1 : 0.1), -135)));
+    edge(last, true, at + 0.14, -80);
+    edge(last, true, at + 0.6, 20);
+  });
+  return l;
 };
 
 /** Runs from 0 to 1 and begins again. */

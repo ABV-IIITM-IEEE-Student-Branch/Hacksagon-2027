@@ -306,7 +306,7 @@ export const G = {
       h: o.h,
     });
   },
-  /** Photograph i of the page on the four corners p. hot: 0 a three-colour print, 1 the real picture. */
+  /** Photograph i of the page on the four corners p. hot: 0 a print in ink and red, 1 the real picture. */
   photo(i: number, p: number[], z: number, hot) {
     prints.push({ i, p: [...p], z, hot });
   },

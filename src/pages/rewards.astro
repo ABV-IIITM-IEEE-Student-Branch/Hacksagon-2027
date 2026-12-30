@@ -25,7 +25,7 @@ const shots = Array.from({ length: winners.photos }, (_, i) => ({
       <Rupee />
       {prizePool}
     </h1>
-    <p class="at lead left low" data-p>
+    <p class="at lead left low" data-p style="width:min(84vw,16.5em)">
       is where the prize pool starts. Cash prizes, gadgets, goodies and more.
     </p>
   </Screen>
@@ -35,8 +35,8 @@ const shots = Array.from({ length: winners.photos }, (_, i) => ({
       <Lines of={['What you can win']} />
     </h2>
     <ul class="gifts">
-      {gifts.map(({ title, text }) => (
-        <li data-box="gift">
+      {gifts.map(({ title, text, drawing }) => (
+        <li data-box="gift" data-with={drawing}>
           <h3 class="big l t">{title}</h3>
           <p class="say" data-p>
             {text}

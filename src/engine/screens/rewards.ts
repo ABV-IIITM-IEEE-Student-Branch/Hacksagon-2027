@@ -1,46 +1,45 @@
 import { abs, cos, floor, min, sin } from '../maths';
-import { PAPER, type Point, type PointOptions, RED, type Screen } from '../types';
-import { flock, hills, line, middle, pass, swing } from './kit';
+import { PAPER, RED, type Screen } from '../types';
+import { behind, flock, hills, line, middle, pass, swing } from './kit';
 
 export const open: Screen = {
   intro: 2.8,
   rest: 0.3,
-  points: (P) => {
-    const e = P.all('.sum')[0],
-      p = (x: number, y: number, z: number, o?: PointOptions) => P.pin(e, x, y, z, { at: 0, ...o });
-    return [
-      [-100, 700, -3400],
-      [260, 760, -2600],
-      [760, 740, -1700],
-      [1240, 640, -900],
-      [1560, 420, -300],
-      p(1.12, 0.1, 20),
-      p(1.0, 0.32, -90, { n: 1 }),
-      p(0.94, 0.76, -80, { n: 1 }),
-      p(0.85, 1.02, 50, { n: 1 }),
-      p(0.73, 0.8, -100, { n: 1 }),
-      p(0.67, 0.3, -130, { n: 1 }),
-      p(0.58, 0.02, -60, { n: 1 }),
-      p(0.47, 0.3, -130, { n: 1 }),
-      p(0.42, 0.76, -110, { n: 1 }),
-      p(0.36, 1.08, 40, { n: 1 }),
-      p(P.vh < 560 ? 0.8 : 0.42, 1.32, 90, { v: 0, look: [1, 0.05, 0.15], N: [900, 640, 60] }),
-      p(P.vh < 560 ? 0.81 : 0.43, 1.29, 95, { v: 0.5, look: [1, 0.05, 0.15], N: [905, 625, 65] }),
-      p(0.7, 1.45, 200, { at: 0.05 }),
-      p(1.0, 1.3, 260, { at: 0.3 }),
-      p(1.2, 1.0, 200, { at: 0.6 }),
-    ];
-  },
+  // the sum stays clear: the dragon flies below it and curls round the sun
+  points: [
+    [1500, 330, -3600],
+    [1100, 300, -2600],
+    [500, 380, -1600],
+    [60, 460, -800],
+    [-160, 520, -300],
+    [-90, 566, 10, { P: [-60, 300, 10] }],
+    [110, 560, 60, { P: [10, 306, 50] }],
+    [330, 528, 60, { P: [90, 292, 60] }],
+    [560, 545, 50, { P: [190, 276, 60] }],
+    [800, 535, 50, { P: [286, 296, 60] }],
+    [1010, 512, 55, { P: [350, 366, 60] }],
+    [1190, 525, 60, { P: [362, 458, 60] }],
+    [1290, 610, 65, { P: [326, 548, 60] }],
+    [1285, 720, 70, { P: [246, 606, 60] }],
+    [1195, 805, 75, { P: [150, 612, 70] }],
+    [1070, 812, 80, { P: [72, 566, 80] }],
+    [985, 748, 85, { P: [52, 494, 90] }],
+    [962, 668, 90, { v: 0, look: [-1, 0.02, 0.15], P: [120, 430, 90] }],
+    [956, 655, 95, { v: 0.5, look: [-1, 0.02, 0.15], P: [125, 420, 95] }],
+    [860, 700, 190, { at: 0.05, P: [200, 400, 170] }],
+    [900, 820, 270, { at: 0.3, P: [320, 460, 220] }],
+    [1300, 760, 240, { at: 0.6, P: [400, 560, 200] }],
+  ],
   suns: [
     {
       ground: PAPER,
       sun: RED,
-      x: 900,
-      y: 610,
-      r: 170,
+      x: 1128,
+      y: 665,
+      r: 116,
       z: -300,
       swell: [0.62, 1.12],
-      N: { x: 1010, y: 560, r: 165 },
+      N: { x: 800, y: 490, r: 210 },
     },
   ],
   draw(G) {
@@ -52,7 +51,7 @@ export const open: Screen = {
       w.value = floor(250000 * e);
     }
     if (G.ground() === PAPER) hills(G, Y(905), 0.8, -4000, 0.8, t * 1.6);
-    flock(G, 3, Y(560), 0.3, -1);
+    flock(G, 3, Y(640), 0.3, -1);
     G.style();
     pass(G, 'cloud', 0.75, 1.7, 420, 640, 420, 80);
   },
@@ -60,74 +59,35 @@ export const open: Screen = {
 
 /** the rewards hang on a line. Push them */
 export const gifts: Screen = {
-  points: (P) => {
-    const g = P.all('.gifts li'),
-      h = P.all('.title .l')[0],
-      l = [P.pin(h, 1.3, -1.1, -40), P.pin(h, 0.98, 0.2, -190)];
-    g.forEach((e, i) => {
-      if (P.tall && i % 2) return;
-      l.push(
-        P.pin(
-          e,
-          P.tall ? 1.6 : 0.9,
-          P.tall ? 0.1 : i % 2 ? 0.06 : 0.3,
-          -160,
-          i === 0 ? { v: true, early: 0.1 } : {},
-        ),
-        P.pin(e, P.tall ? 1.1 : 1.05, P.tall ? 0.42 : i % 2 ? 0.34 : 0.08, -170),
-      );
-    });
-    return l;
-  },
+  points: (P) => behind(P, P.all('.gifts li'), 1, 0.3),
   draw(G) {
     const { u, t, hand } = G,
-      st = G.state.gifts || (G.state.gifts = []),
-      names = ['shirt', 'pouch', 'coin', 'medal'],
-      b = G.boxes('gift'),
-      cols = G.tall ? 2 : 4;
+      st = G.state.gifts || (G.state.gifts = []);
     if (middle(G)) hills(G, G.h * 1.01, 0.8, -5000, 0.82, t * 1.4);
     G.style();
-    for (let r = 0; r < b.length / cols; r++) line(G, b[r * cols].y - G.oyCam() + 8 * u);
-    b.forEach((q, i) => {
-      const k = (G.tall ? 1.12 : 1.42) * u,
-        x = q.x + (G.tall ? 0.4 : 0.32) * q.w,
+    let rope = NaN;
+    G.boxes('gift').forEach((q, i) => {
+      const y0 = q.y - G.oyCam() + 8 * u;
+      if (y0 > G.h + 60 || y0 < -340 * u) return;
+      if (q.y !== rope) line(G, y0);
+      rope = q.y;
+      const k = min(1.22 * u * (G.tall ? 1.15 : 1), q.w / 178),
+        x = q.x + 0.42 * q.w,
         m = (x / G.w) * 2 - 1,
-        y = q.y - G.oyCam() + 8 * u + 26 * u * (1 - m * m),
-        top = y + 34 * u,
+        y = y0 + 26 * u * (1 - m * m),
         over = abs(hand.x - x) < 90 * u && hand.y > y && hand.y < y + 260 * u,
-        a = swing(st, i, (over ? -hand.vx * 0.02 : 0) + sin(t * 1.1 + i * 1.8) * 0.05, G.dt, G.live);
-      if (y > G.h + 60 || y < -340 * u) return;
-      const dx = -sin(a) * 34 * u;
-      G.rope(G.ground() === PAPER ? 'ink' : 'paper', x, y, x + dx, y + cos(a) * 34 * u, 2 * u, -23 * u);
+        a = swing(st, i, (over ? -hand.vx * 0.02 : 0) + sin(t * 1.1 + i * 1.8) * 0.05, G.dt, G.live),
+        dx = -sin(a) * 34 * u;
+      G.rope('paper', x, y, x + dx, y + cos(a) * 34 * u, 2 * u, -23 * u);
       G.box('red', x - 5 * u, y - 7 * u, 10 * u, 18 * u, -21 * u);
-      G.put(names[i], x + dx, top, -22 * u, k, a, 1, 0.5, 0.02);
+      G.put(q.el.dataset.with, x + dx, y + 34 * u, -22 * u, k, a, 1, 0.5, 0.02);
     });
   },
 };
 
 /** prints that turn back into photographs when you point at them. On phones the ones in the middle do it by themselves */
 export const wall: Screen = {
-  points: (P) => {
-    const w = P.all('.wall li'),
-      c = P.tall ? 2 : 4,
-      l: Point[] = [];
-    for (let r = 0; r < 12 / c; r++) {
-      const a = w[r * c],
-        b = w[r * c + c - 1],
-        f = r % 2 ? [b, a] : [a, b],
-        s = r % 2 ? 1 : 0;
-      l.push(
-        P.pin(f[0], s ? 1.25 : -0.25, -0.3, r ? 40 : -190, { v: true, early: 0.22 }),
-        P.pin(f[0], 0.5, 1.0, -150),
-        ...(c > 2
-          ? [P.pin(w[r * c + (s ? 2 : 1)], 0.5, -0.1, -160), P.pin(w[r * c + (s ? 1 : 2)], 0.5, 1.05, -160)]
-          : []),
-        P.pin(f[1], 0.5, P.tall ? 0.1 : -0.05, -150),
-        P.pin(f[1], s ? -0.3 : 1.3, 0.55, 60),
-      );
-    }
-    return l;
-  },
+  points: (P) => behind(P, P.all('.wall li')),
   draw(G) {
     const { u, t, hand } = G,
       st = G.state.wall || (G.state.wall = []),

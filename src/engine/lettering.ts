@@ -74,8 +74,9 @@ const cut = () => {
       el.textContent = '';
       return el.words.map((w: string) => {
         const s = document.createElement('span');
-        s.textContent = w + ' ';
-        el.append(s);
+        s.textContent = w;
+        s.style.whiteSpace = 'nowrap'; // or "T-shirts" would begin on one line and end on the next
+        el.append(s, ' ');
         return s;
       });
     }),

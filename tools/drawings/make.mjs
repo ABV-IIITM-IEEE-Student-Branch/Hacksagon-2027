@@ -4,7 +4,16 @@ import { fileURLToPath } from 'node:url';
 import { openBrowser, savePicture } from '../browser.mjs';
 
 const here = (file) => fileURLToPath(new URL(file, import.meta.url));
-const code = ['pen.js', 'animals.js', 'people.js', 'castle.js', 'rewards.js', 'sheet.js', 'catalogue.js']
+const code = [
+  'pen.js',
+  'animals.js',
+  'people.js',
+  'castle.js',
+  'rewards.js',
+  'signs.js',
+  'sheet.js',
+  'catalogue.js',
+]
   .map((file) => readFileSync(here(file), 'utf8'))
   .join('\n');
 const pictures = Object.fromEntries(
@@ -14,9 +23,12 @@ const pictures = Object.fromEntries(
   ]),
 );
 
+const typeface = readFileSync(here('../../src/fonts/league-gothic.woff2')).toString('base64');
+
 const browser = await openBrowser();
 const { sheet, places, left, full, catalogue } = await browser.run(`(async () => {
   ${code}
+  document.fonts.add(await new FontFace('League Gothic', 'url(data:font/woff2;base64,${typeface})').load());
   const pictures = {};
   for (const [name, address] of Object.entries(${JSON.stringify(pictures)})) {
     pictures[name] = new Image();

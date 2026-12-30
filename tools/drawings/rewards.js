@@ -288,66 +288,169 @@ function coin() {
   g.restore();
   shape(new Path2D('M58 8H74V20H58Z'), PAPER, 3.4);
 }
-function medal() {
-  shape(new Path2D('M14 0H46L66 62L44 78Z'), RED, 4);
-  shape(new Path2D('M106 0H74L54 62L76 78Z'), INK, 4);
+/* A cup on a little swing, so that it can hang on the line like everything else. */
+function trophy() {
   line(
     [
-      [30, 2],
-      [52, 68],
+      [64, 0],
+      [10, 146],
     ],
     3,
-    PAPER,
   );
   line(
     [
-      [92, 2],
-      [72, 60],
+      [64, 0],
+      [118, 146],
     ],
     3,
+  );
+  shape(new Path2D('M4 144H124V157H4Z'), INK, 0);
+  line(
+    [
+      [12, 150],
+      [116, 150],
+    ],
+    2,
     PAPER,
   );
-  shape(
-    blob([
-      [60, 58],
-      [78, 64],
-      [96, 68],
-      [102, 86],
-      [110, 102],
-      [102, 118],
-      [96, 136],
-      [78, 140],
-      [60, 148],
-      [42, 140],
-      [24, 136],
-      [18, 118],
-      [10, 102],
-      [18, 86],
-      [24, 68],
-      [42, 64],
-    ]),
-    INK,
-    0,
+  // the foot and the stem
+  shape(new Path2D('M38 128H90V144H38Z'), INK, 0);
+  line(
+    [
+      [45, 136],
+      [83, 136],
+    ],
+    2.4,
+    PAPER,
   );
-  g.fillStyle = PAPER;
-  g.beginPath();
-  g.arc(60, 103, 33, 0, 7);
-  g.fill();
+  shape(new Path2D('M46 116H82V129H46Z'), RED, 4);
+  shape(new Path2D('M58 98H70L73 117H55Z'), PAPER, 4);
+  // the handles
+  for (const s of [-1, 1])
+    line(
+      [
+        [64 + s * 33, 47],
+        [64 + s * 54, 43],
+        [64 + s * 54, 64],
+        [64 + s * 40, 80],
+        [64 + s * 27, 84],
+      ],
+      6.5,
+    );
+  // the cup
+  shape(new Path2D('M28 38H100C101 70 90 99 64 101C38 99 27 70 28 38Z'), PAPER, 5);
   g.fillStyle = RED;
   g.beginPath();
-  g.arc(60, 103, 25, 0, 7);
+  g.arc(64, 65, 16.5, 0, 7);
   g.fill();
-  {
-    g.fillStyle = PAPER;
-    g.beginPath();
-    for (let i = 0; i < 10; i++) {
-      const q = -Math.PI / 2 + (i * Math.PI) / 5,
-        r = i % 2 ? 7.6 : 18.5;
-      g.lineTo(60 + Math.cos(q) * r, 104 + Math.sin(q) * r);
-    }
-    g.closePath();
-    g.fill();
+  g.strokeStyle = INK;
+  g.lineWidth = 3;
+  g.stroke();
+  line(
+    [
+      [52, 70],
+      [59, 64],
+      [66, 69],
+      [76, 62],
+    ],
+    3.4,
+    PAPER,
+  );
+  for (const [x, y, d] of [
+    [91, 50, 22],
+    [85, 50, 32],
+  ])
+    line(
+      [
+        [x, y],
+        [x - 3, y + d * 0.55],
+        [x - 10, y + d],
+      ],
+      2.4,
+    );
+  shape(new Path2D('M23 29H105V41H23Z'), PAPER, 4.6);
+}
+/* A certificate on a cord, with a seal and its ribbon. */
+function certificate() {
+  line(
+    [
+      [82, 0],
+      [22, 28],
+    ],
+    3,
+  );
+  line(
+    [
+      [82, 0],
+      [142, 28],
+    ],
+    3,
+  );
+  shape(new Path2D('M5 28H159V128H5Z'), PAPER, 5);
+  g.strokeStyle = INK;
+  g.lineWidth = 2.2;
+  g.strokeRect(14, 37, 136, 82);
+  for (const [x, y] of [
+    [14, 37],
+    [150, 37],
+    [14, 119],
+    [150, 119],
+  ]) {
+    g.fillStyle = INK;
+    g.fillRect(x - 4, y - 4, 8, 8);
   }
+  line(
+    [
+      [50, 53],
+      [114, 53],
+    ],
+    7,
+  );
+  line(
+    [
+      [30, 69],
+      [134, 69],
+    ],
+    2.6,
+  );
+  line(
+    [
+      [38, 80],
+      [126, 80],
+    ],
+    2.6,
+  );
+  line(
+    [
+      [27, 104],
+      [35, 97],
+      [39, 106],
+      [48, 98],
+      [53, 105],
+      [66, 100],
+    ],
+    2.6,
+  );
+  line(
+    [
+      [25, 111],
+      [70, 111],
+    ],
+    2,
+  );
+  shape(new Path2D('M112 100L105 141L116 134L122 143L124 104Z'), RED, 3.4);
+  shape(new Path2D('M130 100L140 140L129 134L122 143L118 104Z'), RED, 3.4);
+  const rays = [];
+  for (let i = 0; i < 24; i++) {
+    const a = (i * Math.PI) / 12,
+      r = i % 2 ? 18 : 14.5;
+    rays.push([122 + Math.cos(a) * r, 99 + Math.sin(a) * r]);
+  }
+  shape(blob(rays), RED, 3.4);
+  g.fillStyle = PAPER;
+  g.beginPath();
+  g.arc(122, 99, 6.5, 0, 7);
+  g.fill();
 }
 function letter() {
   shape(new Path2D('M5 9H121V83H5Z'), PAPER, 5);
@@ -401,6 +504,7 @@ const REWARDS = [
   ['shirt', 172, 156, shirt],
   ['pouch', 120, 158, pouch],
   ['coin', 132, 144, coin],
-  ['medal', 120, 152, medal],
+  ['trophy', 128, 160, trophy],
+  ['certificate', 164, 146, certificate],
   ['letter', 126, 90, letter],
 ];
