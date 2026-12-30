@@ -1,7 +1,7 @@
-import { abs, cos, floor, min, sin } from '../maths';
+import { abs, cos, floor, max, min, sin } from '../maths';
 import type { Stage } from '../stage';
-import { INK, type Point, RED, type Screen } from '../types';
-import { flock, hills, lantern, middle, pass, stars } from './kit';
+import { INK, RED, type Screen } from '../types';
+import { behind, flock, hills, lantern, middle, pass, sideBySide, stars } from './kit';
 
 /** A builder in a straw hat, used on the opening screen and for anyone whose photo is not up yet. */
 const person = (
@@ -85,7 +85,7 @@ const things: Record<string, (G: Stage, x: number, y: number, k: number, i: numb
 
 const card = [0, 0, 0, 0, 0, 0, 0, 0];
 
-/** Draws a framed 4:5 portrait print that develops into full colour when pointed at. */
+/** A framed portrait, printed in ink and red until you point at it. */
 const portrait = (G: Stage, shot: number, x: number, bottom: number, w: number, h: number, hot: number) => {
   const { u } = G,
     pad = max(5, 7 * u),
@@ -111,8 +111,6 @@ const portrait = (G: Stage, shot: number, x: number, bottom: number, w: number, 
   G.box('red', x - 5.5 * u, py - pad - edge - 4.5 * u, 11 * u, 15 * u, z + 0.9 * u);
 };
 
-const max = (a: number, b: number) => (a > b ? a : b);
-
 export const open: Screen = {
   intro: 2.8,
   rest: 0.3,
@@ -132,10 +130,8 @@ export const open: Screen = {
     [1140, 270, 90, { v: 0, look: [0.72, 0.55, 0.42], N: [1040, 440, 90] }],
     [1142, 255, 95, { v: 0.5, look: [0.72, 0.55, 0.42], N: [1042, 428, 95] }],
     [1300, 420, 260],
-    // out of the window and back, so it is behind the first row before that row comes into view
-    [1620, 700, -60, { at: 0.2, N: [1650, 700, -60] }],
-    [1100, 880, -200, { at: 0.4, N: [1150, 860, -190] }],
-    [300, 760, -260, { at: 0.6, N: [240, 720, -260] }],
+    // out of the window, and back behind the first row
+    [1640, 700, 60, { at: 0.2 }],
   ],
   suns: [
     {
@@ -174,34 +170,16 @@ export const open: Screen = {
   },
 };
 
-/** Elements that stand side by side, row by row, whatever the window makes of them. */
-const sideBySide = (all: Element[]) => {
-  const rows: Element[][] = [];
-  let top = NaN;
-  for (const e of all) {
-    const y = e.getBoundingClientRect().top;
-    if (!(Math.abs(y - top) < 4)) rows.push([]);
-    top = y;
-    rows[rows.length - 1].push(e);
-  }
-  return rows;
-};
-
 export const crew: Screen = {
   // behind every row of portraits and figures, once from the left, once from the right
   points: (P) => {
-    const l: Point[] = [];
-    sideBySide(P.all('.seat')).forEach((row, r, all) => {
-      const way = r % 2 ? [...row].reverse() : row,
-        x = (q: number) => (r % 2 ? 1 - q : q),
-        last = way[way.length - 1];
-      l.push(P.pin(way[0], x(-0.34), 0.3, -40, { v: true, early: 0.24 }));
-      way.forEach((seat, i) => l.push(P.pin(seat, 0.5, i % 2 ? 0.34 : 0.62, -280)));
-      l.push(P.pin(last, x(1.34), 0.62, -60), P.pin(last, x(1.3), 1.15, 60));
-      if (r < all.length - 1) return;
-      const list = last.closest('ul')!;
-      l.push(P.pin(list, x(1.04), 1 + (0.15 * P.vh) / list.clientHeight, 0)); // on its way out it stays below the last names
-    });
+    const seats = P.all('.seat'),
+      l = behind(P, seats, 1),
+      list = P.all('.crew').pop()!;
+    // on its way out it stays below the last names
+    l.push(
+      P.pin(list, sideBySide(seats).length % 2 ? -0.04 : 1.04, 1 + (0.15 * P.vh) / list.clientHeight, 0),
+    );
     return l;
   },
   draw(G) {
