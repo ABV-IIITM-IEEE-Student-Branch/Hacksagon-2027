@@ -10,7 +10,8 @@ export const questions: Question[] = [
     answer: [
       { line: 'The finale runs from' },
       { line: '26 to 28 March 2027.', red: true },
-      { line: 'All dates are tentative.' },
+      { line: 'All dates are tentative' },
+      { line: 'and may change.' },
     ],
   },
   {

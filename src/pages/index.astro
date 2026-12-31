@@ -7,7 +7,7 @@ import Rupee from '../components/Rupee.astro';
 import prints from '../pictures/prints.webp?url';
 import wordmark from '../pictures/wordmark.webp?url';
 import { registerLines, site } from '../content/site';
-import { stages } from '../content/schedule';
+import { stages, tentative } from '../content/schedule';
 import { tracks } from '../content/tracks';
 import { questions } from '../content/questions';
 
@@ -94,6 +94,11 @@ const outside = site.register ? { href: site.register, target: '_blank', rel: 'n
           {stage.home!.date ?? stage.date}
         </p>
         <p class="say l t">{stage.home!.text}</p>
+        {i === dates.length - 1 && (
+          <p class="say change" data-p>
+            {tentative}
+          </p>
+        )}
       </div>
     ))}
   </Screen>

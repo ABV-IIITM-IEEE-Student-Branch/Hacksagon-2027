@@ -3,7 +3,7 @@ import Page from '../layouts/Page.astro';
 import Screen from '../components/Screen.astro';
 import Lines from '../components/Lines.astro';
 import NextPage from '../components/NextPage.astro';
-import { stages } from '../content/schedule';
+import { stages, tentative } from '../content/schedule';
 ---
 
 <Page
@@ -18,7 +18,10 @@ import { stages } from '../content/schedule';
         <Lines of={['Schedule']} />
       </h1>
       <p class="lead" data-p>
-        From registration to the finale, one floor at a time. All dates are tentative.
+        From registration to the finale, one floor at a time.
+      </p>
+      <p class="say" data-p>
+        {tentative}
       </p>
     </div>
     {stages.map(({ date, title, text, notes }) => (

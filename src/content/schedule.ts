@@ -1,4 +1,4 @@
-/** All dates are tentative. The schedule page shows every stage, the home page the ones with a `home` line. */
+/** The schedule page shows every stage, the home page the ones with a `home` line. Both say that the dates are `tentative`. */
 export interface Stage {
   date: string;
   title: string;
@@ -6,6 +6,8 @@ export interface Stage {
   notes?: string[];
   home?: { date?: string; text: string };
 }
+
+export const tentative = 'All dates are tentative and may change at the organisers’ discretion.';
 
 export const stages: Stage[] = [
   {
