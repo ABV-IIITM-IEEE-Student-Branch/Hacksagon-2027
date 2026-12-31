@@ -10,7 +10,8 @@ export const questions: Question[] = [
     answer: [
       { line: 'The finale runs from' },
       { line: '26 to 28 March 2027.', red: true },
-      { line: 'All dates are tentative.' },
+      { line: 'All dates are tentative' },
+      { line: 'and may change.' },
     ],
   },
   {
@@ -30,7 +31,7 @@ export const questions: Question[] = [
     ask: 'What happens after that?',
     answer: [
       { line: 'Chosen teams register for' },
-      { line: 'round 2 on 14 February,', red: true },
+      { line: 'round 2 on 7 February,', red: true },
       { line: 'then build their prototype' },
       { line: 'at the finale.' },
     ],

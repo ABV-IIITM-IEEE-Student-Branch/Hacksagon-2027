@@ -313,6 +313,9 @@
 .floor li {
   margin-top: 0.8em;
 }
+.floor .lead + .say {
+  margin-top: 1.1em;
+}
 @media (max-aspect-ratio: 3/4) {
   .sum {
     font-size: 24.4vw;
@@ -340,6 +343,10 @@
   }
   .floor {
     width: 57vw;
+  }
+  .floor:first-child {
+    padding-bottom: calc(var(--s) * 0.13);
+    width: 49vw;
   }
   .floor .title {
     font-size: 19vw;

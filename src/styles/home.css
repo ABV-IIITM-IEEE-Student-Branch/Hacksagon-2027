@@ -87,6 +87,15 @@
 .day .say {
   margin-top: 0.5em;
 }
+.day .change {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 21em;
+  margin-top: 1.4em;
+  font-size: clamp(13px, 1.1vw, 17px);
+  line-height: 1.45;
+}
 .mid {
   left: 0;
   right: 0;
@@ -255,6 +264,9 @@
   text-align: center;
 }
 @media (max-aspect-ratio: 3/4) {
+  .day .change {
+    width: 13.5em;
+  }
   .title {
     font-size: min(var(--s) * 0.13, 21vw);
   }

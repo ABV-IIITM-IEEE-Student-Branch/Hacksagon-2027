@@ -97,4 +97,4 @@ Everything a team member is likely to change is in `src/content/`. Open the file
 - **Themes:** the tracks are the 2026 ones.
 - **Sponsors:** the logos are from 2026 and earlier, and are labelled so.
 - **Wordmark:** the bulb still reads "Hacksagon 2025". It is `src/pictures/wordmark.webp`. Keep its proportions, 1822 to 348, or change them for `.mark` in `src/styles/home.css` too.
-- **Dates:** all tentative.
+- **Dates:** all tentative. They are in `src/content/schedule.ts`, with the note that they may change; the date of round 2 is also in `src/content/questions.ts`.
