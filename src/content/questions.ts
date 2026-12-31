@@ -30,7 +30,7 @@ export const questions: Question[] = [
     ask: 'What happens after that?',
     answer: [
       { line: 'Chosen teams register for' },
-      { line: 'round 2 on 14 February,', red: true },
+      { line: 'round 2 on 7 February,', red: true },
       { line: 'then build their prototype' },
       { line: 'at the finale.' },
     ],
